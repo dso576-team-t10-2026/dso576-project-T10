@@ -19,6 +19,13 @@ skips the two big EC2 files and gets only the nine small ones, about 57 MB.
 Useful on a slow connection, or when you only need the Bedrock, S3, Lambda,
 RDS and SageMaker price sheets.
 
+If this script fails. Some networks and some servers block scripted
+requests. If any file prints FAILED, an HTTP error, or "no answer", do not
+debug it. Download the same eleven files yourself in the browser, using
+Route A in section 4 of the data overview document, rename each one to the
+name shown there, and put them in the data folder next to this script. The
+two routes produce exactly the same eleven files.
+
 A note on the word "current" in these addresses. Amazon republishes a price
 list whenever any price in it changes, so the file behind
 .../current/... is whatever Amazon published most recently. The fingerprints
@@ -114,6 +121,9 @@ def remote_size(url):
         return int(length)
     except Exception as error:
         print("  could not reach the server: " + str(error))
+        print("  If this keeps happening, the network is probably blocking "
+              "scripted requests. Use Route A in section 4 of the data "
+              "overview document and download the files in the browser.")
         return None
 
 
@@ -141,6 +151,10 @@ def download_one(url, target, expected_bytes, expected_hash):
         response.close()
     except Exception as error:
         print(label + ": FAILED, " + str(error))
+        print("  Some networks and servers block scripted requests. Download "
+              "this file in the browser instead, using Route A in section 4 "
+              "of the data overview document, rename it to " + label +
+              " and put it in the data folder.")
         return False
 
     elapsed = round(time.time() - started, 1)
@@ -218,6 +232,12 @@ def main():
     print("")
     print("Done: " + str(done) + " files in place, " + str(failed) +
           " failed, " + str(minutes) + " minutes.")
+    if failed:
+        print("")
+        print("Some files did not arrive. Download those in the browser "
+              "instead: Route A in section 4 of the data overview document "
+              "lists all eleven links and the name to save each one as. Put "
+              "them in the data folder and every snippet still works.")
 
 
 if __name__ == "__main__":

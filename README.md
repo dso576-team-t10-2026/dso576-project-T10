@@ -28,7 +28,7 @@ cd dataset_aws-price-list
 uv run python download_data.py
 ```
 
-If `git clone` asks for a username and password, you have not been added to the repo yet: use Route A and tell the professor. Route A is the browser download, described in section 4 of the data overview document.
+If `git clone` asks for a username and password, you have not been added to the repo yet: use Route A and tell the professor. Route A is the browser download, described in section 4 of the data overview document. Use Route A as well if `download_data.py` fails or prints an HTTP error: some networks block scripted requests, and the browser route produces the same eleven files with the same names.
 
 That downloads 643 MB. Section 4 of the data overview document explains what it downloads, how long it takes,
 how much disk space you need, why one address on this endpoint is a 6 GB file you must not click, and how to
