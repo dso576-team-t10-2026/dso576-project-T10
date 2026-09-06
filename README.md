@@ -3,15 +3,18 @@
 This repo holds everything your team needs to start on the AWS Price List Bulk API offer files, the
 machine-readable price sheet that Amazon Web Services publishes for everything it sells. One row is one
 price: one product, under one purchase term, at one rate, in one region, on the day the file was published.
-The EC2 compute price sheet for Northern Virginia alone is 394,515 rows by 93 columns, and Amazon keeps every
-version it has ever published back to December 2015. This repo holds the data overview document, a small
-sample of every table so you can start reading code before anything finishes downloading, and a script that
-downloads the real files.
+The EC2 compute price sheet for Northern Virginia alone is 394,515 rows by 93 columns, and Amazon's EC2
+version index lists 122 past versions of that sheet, the oldest in force from 1 December 2015. This repo
+holds the data overview document, a small sample of every table so you can start reading code before
+anything finishes downloading, and a script that downloads the real files.
+
+**A note on accuracy.** The documents here were written with AI assistance and then checked against the linked official sources. Linked sources are authoritative. Unlinked statements, and anything marked "(unverified)", should be checked before you rely on them. Report mistakes to the professor.
 
 ## Files
 
-- `data_overview_aws-price-list.md`: the dataset description, covering industry context, example
-  stakeholders, what is already known, download instructions, the full data dictionary and the traps.
+- `data_overview_aws-price-list.md`: the dataset description, covering industry context, possible
+  stakeholders and decisions (illustrative examples only), what is already known, download instructions,
+  the full data dictionary and the traps.
 - `download_data.py`: downloads the eleven data files into a `data` folder next to the script.
 - `sample/`: eleven small files, one per table, plus a README saying how they were drawn.
 - `.gitignore`: keeps the downloaded `data` folder out of Git.

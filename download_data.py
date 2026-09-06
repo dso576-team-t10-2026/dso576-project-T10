@@ -51,9 +51,10 @@ CHUNK = 1024 * 256
 #
 # The address pattern is BASE + "/{serviceCode}/{version}/{regionCode}/index.csv".
 # Leave out the region code and you get the all-region file for that service,
-# which for EC2 is 5.96 GB. That is why the two EC2 entries below name a
-# region and the other six do not: EC2 and RDS are far too big to take whole,
-# while the SageMaker, S3, Lambda and Bedrock offers are small enough that the
+# which for EC2 was 5.96 GB on 5 September 2026. That is why the two EC2
+# entries and the RDS entry below name a region and the other five do not:
+# the all-region EC2 and RDS files are far too big to take whole, while the
+# SageMaker, S3, Lambda and Bedrock offers are small enough that the
 # all-region file is the convenient one.
 FILES = [
     # The three index files. Small, and they tell you what else exists.

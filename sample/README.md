@@ -68,8 +68,9 @@ file** and nothing is lost. Two columns were added at the front so you can tell 
 - `source_file`, the name of the archived file, for example `ec2_us-east-1_20180910235641.csv`
 - `price_list_version`, the 14-digit version stamp, for example `20180910235641`
 
-That is why this file has 94 columns rather than 91. Every other sample has exactly the columns of its
-source.
+Between them the eight versions use 92 distinct column names, and those two were added in front, which is
+why this file has 94 columns rather than the 91 of the 2025 file. Every other sample has exactly the columns
+of its source.
 
 Empty cells in this file therefore mean two different things: either the value was empty in that version's
 file, or that version had no such column at all. The column-by-version table in section 5 of
@@ -84,7 +85,7 @@ into the download address. Section 4 of the data overview document shows how.
 
 ## Reading a sample
 
-`pd.read_csv(path)` opens all eleven files with no parse errors. Pass `dtype=str` and
+`pd.read_csv(path)` opens all eleven files with no parse errors and no dtype warnings. Pass `dtype=str` and
 `keep_default_na=False` if you want the raw strings preserved exactly, which matters because `EndingRange`
 contains the literal `Inf`, several columns contain the literal string `NA` that pandas would otherwise treat
 as missing, and `PricePerUnit` is a fixed-decimal string such as `0.1920000000`.
