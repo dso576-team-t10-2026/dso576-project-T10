@@ -102,7 +102,19 @@ class LoadedSlice:
 def load_slice(manifest_path: Path, request: LoadRequest) -> LoadedSlice: ...
 ```
 
-Query Parquet using **DuckDB** projection and region predicates, materializing only bounded pandas slices. For `comparison`, retain records with `record_status='comparison_eligible'`; `inspection` may expose retained noncomparable records, with quarantine in diagnostics only. Return requested columns plus `source_row_id`, `source_file`, `offer_version`, `publication_date`, `record_status`, `flag_reason`; do not multiply rows while attaching provenance. Reject unknown columns, invalid regions and broken hashes with actionable messages. For a valid filter with zero matches return an empty DataFrame with the same schema.
+Query Parquet using **DuckDB** projection and region predicates, materializing only bounded pandas slices. For `comparison`, retain records with `record_status='comparison_eligible'`; `inspection` may expose retained noncomparable records, with quarantine in diagnostics only.
+
+For `purpose="comparison"`, return the union of `request.columns` and the mandatory comparison columns below, in a deterministic order. Keep this required-column definition in one shared contract used by Loader and Filter:
+
+- Identity and matching: `source_row_id`, `source_file`, `source_type`, `offer_version`, `model_raw`, `region_normalized`, `pricing_mode`, `service_tier_raw`, `feature_raw`, `cache_status`, `commitment_context`, `rate_code`, `sku`.
+- Rates: `token_direction`, `price_usd_per_1m_tokens`.
+- Audit: `publication_date`, `record_status`, `flag_reason`.
+
+Mandatory columns cannot be dropped by a display-only projection. Validate their presence before returning the slice; if the prepared schema lacks one, reject the comparison load with an actionable schema error. Never replace an absent matching field or rate with an assumed default. Presence checks do not make ambiguous values eligible: Filter must still enforce the existing exact-pair rules. For `inspection`, return requested columns plus `source_row_id`, `source_file`, `offer_version`, `publication_date`, `record_status`, and `flag_reason`.
+
+Do not multiply rows while attaching provenance. Reject unknown requested columns, invalid regions and broken hashes with actionable messages. For a valid zero-match request, return an empty DataFrame with the same required schema.
+
+Done when: (1) a comparison request asking only for `model_raw` still returns every mandatory comparison field; (2) removing `token_direction` or `price_usd_per_1m_tokens` from the prepared schema raises a clear error before Filter runs; (3) a valid zero-match comparison preserves the required columns. Use the existing source-aware matching fixture to confirm that the returned slice can be passed directly to Filter without guessed fields.
 
 Cache read-only slices on `(dataset_revision, schema_revision, file_hashes, sorted(regions), columns, purpose)` with a small bounded cache. Changes to token usage, budget or chart scenarios must not reopen raw files or rescan Parquet. Set a configurable `MAX_LOADED_ROWS=100000` safety limit initially; show a request-to-narrow message if exceeded, and benchmark memory on actual data instead of assuming safety. An explicit prepare/activate action alone can change the dataset revision.
 
