@@ -1,7 +1,5 @@
 # Bedrock Tool — Design Trade-offs
 
-Discussion notes based on the team's current `00-vision.md` and `one-shot-prompt.md`. Use these comparisons to develop your own design analysis.
-
 ## 1. Clear pieces
 
 Does each piece do one job that can be built and checked alone?
