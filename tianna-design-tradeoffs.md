@@ -1,5 +1,5 @@
 # Bedrock Tool — Design Trade-offs
-# Team T10 — Project Vision
+## Part1: Project Vision
 ## AWS Bedrock Model Cost Comparison Tool
 
 **Audience:** AI product managers at software companies choosing a production Amazon Bedrock model and AWS deployment region.
@@ -27,7 +27,7 @@ The user cares about **estimated cost, budget fit, service/region availability, 
 - **Evidence rule:** List prices are not actual invoices. Keep marketplace and Amazon-billed sources identifiable; show the price-file version and missing or excluded evidence. Do not merge distinct service tiers, caching modes, or model versions just because their names resemble one another.
 
 
-
+## Part2
 ## 1. Clear pieces
 
 Does each piece do one job that can be built and checked alone?
