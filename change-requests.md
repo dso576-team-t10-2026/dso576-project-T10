@@ -64,3 +64,21 @@ A filled request (from the class lottery app):
   available only in each specific region.
 - **Priority:** medium
 - **Status:** open
+
+### CR-03: Show maximum monthly requests supported by the budget
+
+- **From:** Siyao, 2026-10-26
+- **Part:** Maximum monthly USD filter and Compare results
+- **Evidence:** In us-east-1 with 1,000 input and 1,000 output tokens/request, 1,000 requests/month, Nova Micro's independently verified cost is $0.175/month. Budgets $0.17, $0.175 and $0.18 returned 5, 6 and 6 configurations respectively. The filter evaluates the entered request volume, but the result table provides no maximum request capacity for the entered budget. I want to know how much usage a fixed budget can support. At $0.18 and the same tokens/request, Nova Micro supports 1,028 whole requests: 1,028 cost $0.1799, while 1,029 cost $0.180075.
+- **Change:** Add maximum whole monthly requests supported by the entered budget for each displayed configuration, using its exact unrounded per-request cost and rounding down. Keep tokens/request fixed and show the assumptions. Handle zero per-request cost explicitly rather than dividing by zero; a missing budget should leave capacity unset. This is an enhancement, not a correction to the verified cost calculation.
+- **Priority:** medium
+- **Status:** open
+
+### CR-04: Show a traceable monthly token and cost breakdown
+
+- **From:** Siyao, 2026-10-26
+- **Part:** Compare monthly USD and calculation details
+- **Evidence:** The Compare table shows normalized input/output rates and the final monthly amount. Its publisher details expose rate identifiers and offer metadata, but do not show monthly input/output token totals and the two component charges. During my Nova Micro check, I initially confused per-token and per-million units and estimated $175,000, then corrected my expectation to $0.175 before running the independent check. The check confirmed 1,000,000 input tokens costing $0.035 plus 1,000,000 output tokens costing $0.140; the displayed total is $0.18. I found this calculation breakdown useful for understanding the number.
+- **Change:** Add per-configuration calculation details showing requests/month times input/output tokens per request, both monthly token totals, rates with explicit units, separate input/output charges, and the exact total alongside the rounded displayed total. Use the same active workload and preserve exact monetary values so users can trace unit conversion and reproduce the estimate.
+- **Priority:** medium
+- **Status:** open
