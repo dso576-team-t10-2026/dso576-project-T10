@@ -109,3 +109,21 @@ A filled request (from the class lottery app):
 - **Change:** Make each Sensitivity series open or reveal a details view containing the model, region, tier, inference/pricing context, input/output rates, source offer, and matching Compare row. Keep the short configuration ID for traceability. This would let the PM verify a scenario's price basis and distinguish configurations that otherwise look like duplicate model choices.
 - **Priority:** medium
 - **Status:** open
+
+### CR-08: Include the active workload in Sensitivity automatically
+
+- **From:** Canxi Li, 2026-10-27
+- **Part:** Sensitivity chart and scenario inputs
+- **Evidence:** I entered `us-east-1`, 1,000 input and 10,000 output tokens/request, and 100,000 Requests/month. With the unchanged Sensitivity field `500, 1000, 2000`, the chart stopped at 2,000 and omitted the workload used for the Compare shortlist. After I manually entered `1000, 10000, 100000`, that current workload appeared on the chart.
+- **Change:** Always add the active Requests/month value to the plotted scenarios and mark it as the base case, while retaining user-entered scenario values. Keep the chart and Compare shortlist tied to the same workload even when the scenario field is left at its default.
+- **Priority:** medium
+- **Status:** open
+
+### CR-09: Show numeric Sensitivity results beside the chart
+
+- **From:** Canxi Li, 2026-10-27
+- **Part:** Sensitivity monthly USD values
+- **Evidence:** For Llama 3.2 1B in `us-east-1` at 50,000 requests/month, 1,000 input and 10,000 output tokens/request, the app calculated $55.00. My separate check of the original AWS input and output rates returned $5.00 plus $50.00, also $55.00. The Sensitivity view plots scenario amounts as lines but provides no table of exact values or differences from the active workload, making comparisons across overlapping lines depend on hovering each point.
+- **Change:** Add a scenario results table for the plotted configurations, with the request volume, exact estimated monthly USD, and change in USD from the active workload. Keep the chart for trends and the table for reading and comparing actual amounts.
+- **Priority:** medium
+- **Status:** open
