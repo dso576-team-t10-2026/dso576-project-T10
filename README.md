@@ -1,3 +1,30 @@
+# Team T10 — AWS Bedrock Model Cost Comparison
+
+Our app helps AI product managers compare published AWS Bedrock token costs for a workload. Select regions, input/output tokens per request, monthly request volume, and an optional budget. The Compare tab lists compatible model configurations; Sensitivity shows costs at other request volumes.
+
+This is the team's editable working copy, adopted from the [professor's starting build](https://github.com/USC-DSO-576-PS/project-prof-build-T10). Change `app.py` and the modules in `src/`; existing tests are in `tests/`.
+
+## Run locally
+
+From the team repository folder, run one command per line:
+
+```text
+uv sync
+uv run streamlit run app.py
+```
+
+To check the existing tests:
+
+```text
+uv run pytest -q
+```
+
+The app includes a processed real AWS price snapshot in `data/snapshot/`, with source dates and provenance in its manifest. Startup uses this snapshot without downloading data. These are published list-price estimates; quality, latency, discounts, credits, and taxes are not included. See [the starting build's detailed instructions](PROF-BUILD-README.md) for preparation and refresh steps.
+
+This repository contains the app source. A public deployment link has not been added yet.
+
+## Original dataset documentation
+
 # dataset_aws-price-list
 
 This repo holds everything your team needs to start on the AWS Price List Bulk API offer files, the
