@@ -101,11 +101,11 @@ A filled request (from the class lottery app):
 - **Priority:** low
 - **Status:** declined — live UI test confirmed the feature already exists.
 
-### CR-07: Identify pricing context in Sensitivity series
+### CR-07: Make Sensitivity candidates identifiable and auditable
 
 - **From:** hsinyuanyu, 2026-10-26
-- **Part:** Sensitivity chart labels and hover details
-- **Evidence:** In the default `us-east-1` shortlist, Gemma 3 4B appears as two configurations with the same displayed `$0.12/month` cost but different tier context (`standard` and `standard (explicit on-demand context)`). Sensitivity showed two Gemma 3 4B lines whose labels ended in short hashes `59fcf6` and `c4847f`; the labels and hover details did not identify the tier/context difference. I expected to tell which priced configuration each line represents without matching opaque hashes back to the Compare table.
-- **Change:** Include tier and explicit pricing/commitment context in each Sensitivity series label or hover details, while retaining the short configuration ID for exact traceability.
+- **Part:** Sensitivity chart candidate details
+- **Evidence:** In the default `us-east-1` shortlist, Gemma 3 4B appears as two configurations with the same displayed `$0.12/month` cost but different tier context (`standard` and `standard (explicit on-demand context)`). Sensitivity showed two Gemma 3 4B lines whose labels ended in hashes `59fcf6` and `c4847f`; the line labels and hover details did not identify the tier/context difference. A PM cannot tell which priced configuration a scenario represents from the chart alone, even though the comparison table contains the distinguishing context.
+- **Change:** Make each Sensitivity series open or reveal a details view containing the model, region, tier, inference/pricing context, input/output rates, source offer, and matching Compare row. Keep the short configuration ID for traceability. This would let the PM verify a scenario's price basis and distinguish configurations that otherwise look like duplicate model choices.
 - **Priority:** medium
 - **Status:** open
