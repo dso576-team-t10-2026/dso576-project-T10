@@ -82,3 +82,30 @@ A filled request (from the class lottery app):
 - **Change:** Add per-configuration calculation details showing requests/month times input/output tokens per request, both monthly token totals, rates with explicit units, separate input/output charges, and the exact total alongside the rounded displayed total. Use the same active workload and preserve exact monetary values so users can trace unit conversion and reproduce the estimate.
 - **Priority:** medium
 - **Status:** open
+
+### CR-05: Let the user pin candidates for sensitivity analysis
+
+- **From:** hsinyuanyu, 2026-10-26
+- **Part:** Compare shortlist and Sensitivity chart
+- **Evidence:** With the default `us-east-1` workload, Compare returned 147 eligible configurations. Sensitivity said it uses the lowest-cost 10 and provided no control to select rows. I expected to stress-test candidates chosen for product evaluation, including a candidate that may not rank in the cheapest ten; the app only plotted its automatic low-cost subset.
+- **Change:** Add a user-controlled selection or pin action to Compare and use those selected configurations in Sensitivity. Keep the full Compare results available and state any chart limit.
+- **Priority:** medium
+- **Status:** open
+
+### CR-06: Allow workload-specific sensitivity volumes
+
+- **From:** hsinyuanyu, 2026-10-26
+- **Part:** Sensitivity scenario inputs
+- **Evidence:** This request was drafted before the professor build was available. Live testing showed that the `Sensitivity requests/month` field accepts custom whole-number volumes: I entered `500, 1000, 2000, 5000`, pressed Enter, and the chart updated through 5,000 requests/month.
+- **Change:** No change needed; the requested custom-volume behavior is already present.
+- **Priority:** low
+- **Status:** declined — live UI test confirmed the feature already exists.
+
+### CR-07: Identify pricing context in Sensitivity series
+
+- **From:** hsinyuanyu, 2026-10-26
+- **Part:** Sensitivity chart labels and hover details
+- **Evidence:** In the default `us-east-1` shortlist, Gemma 3 4B appears as two configurations with the same displayed `$0.12/month` cost but different tier context (`standard` and `standard (explicit on-demand context)`). Sensitivity showed two Gemma 3 4B lines whose labels ended in short hashes `59fcf6` and `c4847f`; the labels and hover details did not identify the tier/context difference. I expected to tell which priced configuration each line represents without matching opaque hashes back to the Compare table.
+- **Change:** Include tier and explicit pricing/commitment context in each Sensitivity series label or hover details, while retaining the short configuration ID for exact traceability.
+- **Priority:** medium
+- **Status:** open
