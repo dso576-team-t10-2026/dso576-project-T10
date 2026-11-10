@@ -1,0 +1,2 @@
+# Preserve PDF bytes and disable text whitespace/line-ending handling.
+*.pdf binary

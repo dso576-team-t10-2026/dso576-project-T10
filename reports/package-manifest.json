@@ -3,6 +3,11 @@
   "sophie_case_unchanged": true,
   "files": [
     {
+      "path": ".gitattributes",
+      "bytes": 84,
+      "sha256": "d80e87033ef9a538a03c98e1fa7527e7822eaaadea28a8feacfae3a4247c6a9f"
+    },
+    {
       "path": ".gitignore",
       "bytes": 321,
       "sha256": "7df2ab7bc65e34c7760b0c25673364b7d781c9c5c908e932793a6d9e56c30c9b"
