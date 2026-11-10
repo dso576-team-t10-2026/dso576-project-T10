@@ -21,3 +21,6 @@ reports/measurements.json
 .env
 .env.*
 !.env.example
+
+# Generated submission archive
+team-repo.zip

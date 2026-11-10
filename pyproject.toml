@@ -5,6 +5,7 @@ requires-python = ">=3.11"
 dependencies = ["pandas", "duckdb", "pyarrow", "streamlit", "plotly"]
 [dependency-groups]
 dev = ["pytest", "psutil"]
+docs = ["reportlab==4.4.3", "pymupdf==1.26.3"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

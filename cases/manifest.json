@@ -1,0 +1,18 @@
+{
+  "elena.pdf": {
+    "sha256": "41d1e96b105ca072dc0a63122e505cc0e7d00ed759e3d15a67244312d381972a",
+    "preserved_without_editing": true
+  },
+  "amy.pdf": {
+    "sha256": "fe0ec18a4177282a22e57e5f6a2f21da76deca34bd6ee2b526fae84481acdd29",
+    "preserved_without_editing": true
+  },
+  "marta.pdf": {
+    "sha256": "802f9580285f733954e3487d71c4564bef3bf7dba23fffcdf61564bd05f60df4",
+    "preserved_without_editing": true
+  },
+  "sophie.pdf": {
+    "sha256": "ab7f5449a23529078d6c60a1c94033e34a72b0cb119f6aa332a97458ab614543",
+    "preserved_without_editing": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "dataset_revision": "25cea5fdf07ef420553666eb8e58b38949adbc48291ae24b6bc1c234af737d0d",
+  "stored_price_rows": 20341,
+  "complete_configurations_all_regions": 2048,
+  "us_east_configurations": 147,
+  "us_east_distinct_model_labels": 97,
+  "eu_pair_configurations": 214,
+  "voxtral_default_monthly_usd": "0.0800000000",
+  "sophie": [
+    {
+      "requests": 10000,
+      "monthly_usd": "0.8000000000",
+      "configurations_within_5_usd": 32
+    },
+    {
+      "requests": 50000,
+      "monthly_usd": "4.0000000000",
+      "configurations_within_5_usd": 2
+    },
+    {
+      "requests": 100000,
+      "monthly_usd": "8.0000000000",
+      "configurations_within_5_usd": 0
+    }
+  ],
+  "marta": [
+    {
+      "region": "eu-west-1",
+      "monthly_usd": "0.2400000000"
+    },
+    {
+      "region": "eu-central-1",
+      "monthly_usd": "0.2400000000"
+    }
+  ],
+  "amy": [
+    {
+      "output_tokens": 250,
+      "input_usd": "0.0500000000",
+      "output_usd": "0.0225000000",
+      "total_usd": "0.0725000000"
+    },
+    {
+      "output_tokens": 500,
+      "input_usd": "0.0500000000",
+      "output_usd": "0.0450000000",
+      "total_usd": "0.0950000000"
+    },
+    {
+      "output_tokens": 1000,
+      "input_usd": "0.0500000000",
+      "output_usd": "0.0900000000",
+      "total_usd": "0.1400000000"
+    }
+  ],
+  "scope": "Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices."
+}

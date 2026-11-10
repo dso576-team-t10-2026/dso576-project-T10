@@ -1,0 +1,6 @@
+Command: uv run pytest -q
+Date: 2026-11-10
+......................................................                   [100%]
+54 passed in 6.51s
+
+Includes 41 starting-build checks, 11 new decision-view checks, and 2 pre-existing local downloader checks.

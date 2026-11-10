@@ -35,7 +35,7 @@ A filled request (from the class lottery app):
   so each chance is 1. `odds` gave 0.4 and 1.6.
 - **Change:** select each person at most once (without replacement), so no chance passes 1.
 - **Priority:** high
-- **Status:** open
+- **Status:** implemented locally with a precise distinct-model-label count; verified unique model identity is not inferred; public deployment pending (2026-11-10).
 ```
 
 ## Requests
@@ -81,7 +81,7 @@ A filled request (from the class lottery app):
 - **Evidence:** The Compare table shows normalized input/output rates and the final monthly amount. Its publisher details expose rate identifiers and offer metadata, but do not show monthly input/output token totals and the two component charges. During my Nova Micro check, I initially confused per-token and per-million units and estimated $175,000, then corrected my expectation to $0.175 before running the independent check. The check confirmed 1,000,000 input tokens costing $0.035 plus 1,000,000 output tokens costing $0.140; the displayed total is $0.18. I found this calculation breakdown useful for understanding the number.
 - **Change:** Add per-configuration calculation details showing requests/month times input/output tokens per request, both monthly token totals, rates with explicit units, separate input/output charges, and the exact total alongside the rounded displayed total. Use the same active workload and preserve exact monetary values so users can trace unit conversion and reproduce the estimate.
 - **Priority:** medium
-- **Status:** open
+- **Status:** implemented locally: selectable exact input/output token and cost breakdown; public deployment pending (2026-11-10).
 
 ### CR-05: Let the user pin candidates for sensitivity analysis
 
@@ -108,7 +108,7 @@ A filled request (from the class lottery app):
 - **Evidence:** In the default `us-east-1` shortlist, Gemma 3 4B appears as two configurations with the same displayed `$0.12/month` cost but different tier context (`standard` and `standard (explicit on-demand context)`). Sensitivity showed two Gemma 3 4B lines whose labels ended in hashes `59fcf6` and `c4847f`; the line labels and hover details did not identify the tier/context difference. A PM cannot tell which priced configuration a scenario represents from the chart alone, even though the comparison table contains the distinguishing context.
 - **Change:** Make each Sensitivity series open or reveal a details view containing the model, region, tier, inference/pricing context, input/output rates, source offer, and matching Compare row. Keep the short configuration ID for traceability. This would let the PM verify a scenario's price basis and distinguish configurations that otherwise look like duplicate model choices.
 - **Priority:** medium
-- **Status:** open
+- **Status:** partially implemented locally — series labels and hover context now include tier, source and scope; a dedicated cross-view detail action remains open. Public deployment pending (2026-11-10).
 
 ### CR-08: Include the active workload in Sensitivity automatically
 
@@ -117,7 +117,7 @@ A filled request (from the class lottery app):
 - **Evidence:** I entered `us-east-1`, 1,000 input and 10,000 output tokens/request, and 100,000 Requests/month. With the unchanged Sensitivity field `500, 1000, 2000`, the chart stopped at 2,000 and omitted the workload used for the Compare shortlist. After I manually entered `1000, 10000, 100000`, that current workload appeared on the chart.
 - **Change:** Always add the active Requests/month value to the plotted scenarios and mark it as the base case, while retaining user-entered scenario values. Keep the chart and Compare shortlist tied to the same workload even when the scenario field is left at its default.
 - **Priority:** medium
-- **Status:** open
+- **Status:** implemented locally: active request volume included and marked; public deployment pending (2026-11-10).
 
 ### CR-09: Show numeric Sensitivity results beside the chart
 
@@ -126,7 +126,7 @@ A filled request (from the class lottery app):
 - **Evidence:** For Llama 3.2 1B in `us-east-1` at 50,000 requests/month, 1,000 input and 10,000 output tokens/request, the app calculated $55.00. My separate check of the original AWS input and output rates returned $5.00 plus $50.00, also $55.00. The Sensitivity view plots scenario amounts as lines but provides no table of exact values or differences from the active workload, making comparisons across overlapping lines depend on hovering each point.
 - **Change:** Add a scenario results table for the plotted configurations, with the request volume, exact estimated monthly USD, and change in USD from the active workload. Keep the chart for trends and the table for reading and comparing actual amounts.
 - **Priority:** medium
-- **Status:** open
+- **Status:** implemented locally: exact scenario amounts, deltas and budget flags shown; public deployment pending (2026-11-10).
 
 ### CR-10: Warn when processing location is unverified in the Bedrock cost comparison
 
@@ -144,4 +144,4 @@ A filled request (from the class lottery app):
 - **Evidence:** The live screenshot shows Gemma 3 4B in `eu-west-1`, standard tier, with input $0.05 and output $0.09 per million tokens, at 1,000 tokens in/out per request and 1,000 requests/month. `check_amy_cost.py` calculates $0.1400/month at 1,000 output tokens, $0.0950 at 500, and $0.0725 at 250. These are calculated scenarios, not screenshots of altered live inputs. `src/filter.py`, `evaluate()`, generates Sensitivity series by varying requests while holding both token counts fixed; `src/views.py` states that limitation.
 - **Change:** Add an optional output-tokens/request scenario mode. Hold the selected configuration, input tokens/request and requests/month fixed, show the exact input charge, output charge, total and savings for each scenario, and identify the configuration and assumptions. Label output tokens as assumed generated usage, not a guaranteed response length or a model setting. Preserve the existing request-volume mode and default behavior. This extends CR-04’s calculation breakdown to multiple answer-length scenarios; it does not duplicate CR-09’s table of request-volume scenarios.
 - **Priority:** medium
-- **Status:** open
+- **Status:** implemented locally: optional fixed-configuration output-token scenarios; tests and independent arithmetic included; public deployment pending (2026-11-10).

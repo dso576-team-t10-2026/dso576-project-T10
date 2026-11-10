@@ -65,6 +65,10 @@ class Result:
     scenarios: list
     excluded: dict
     page_number: int
+    input_tokens: int = 0
+    output_tokens: int = 0
+    requests: int = 0
+    budget: Decimal | None = None
 
 def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000, budget=None, scenarios=(500,1000,2000), page=1):
     it = integer(input_tokens,'Input tokens/request'); ot = integer(output_tokens,'Output tokens/request')
@@ -72,7 +76,8 @@ def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000
     volumes = sorted(set(integer(v,'Sensitivity scenarios') for v in scenarios))
     if not volumes: raise ValueError('Sensitivity scenarios: enter at least one request volume')
     if len(volumes)>30: raise ValueError('Sensitivity scenarios: use at most 30 request volumes')
-    if not regions: return Result([],0,[],[],{},1)
+    if not regions: return Result([],0,[],[],{},1,it,ot,volume,cap)
+    volumes = sorted(set(volumes + [volume]))
     selected = rows[rows.region_normalized.isin(regions)]
     # A source baseline cannot contain two offers for the same source file.
     if any(g.offer_version.nunique()>1 for _,g in selected.groupby('source_file')): raise ValueError('Mixed offer versions in source baseline; prepare one revision')
@@ -80,12 +85,63 @@ def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000
     priced = []
     for c in configs:
         c = c.copy(); c['monthly_cost_usd'] = cost(it*volume, ot*volume, c['input_usd_per_1m'], c['output_usd_per_1m'])
+        c['monthly_input_tokens'] = it * volume
+        c['monthly_output_tokens'] = ot * volume
+        c['input_cost_usd'] = cost(it*volume, 0, c['input_usd_per_1m'], c['output_usd_per_1m'])
+        c['output_cost_usd'] = cost(0, ot*volume, c['input_usd_per_1m'], c['output_usd_per_1m'])
         c['per_request_cost_usd'] = cost(it,ot,c['input_usd_per_1m'],c['output_usd_per_1m'])
         c['per_1000_requests_usd'] = cost(it*1000,ot*1000,c['input_usd_per_1m'],c['output_usd_per_1m'])
         if cap is None or c['monthly_cost_usd'] <= cap: priced.append(c)
         else: reasons['over_budget_configurations'] += 1
     priced.sort(key=lambda c:(c['monthly_cost_usd'],c['configuration_id']))
     page = max(1,min(integer(page,'Page'),max(1,(len(priced)+49)//50)))
-    series = [dict(configuration_id=c['configuration_id'], label=f'{c["model"]} · {c["region"]} · {c["source"]} · {c["serving_scope"]} · {c["configuration_id"][:6]}',
-                   requests=v, monthly_cost_usd=cost(it*v,ot*v,c['input_usd_per_1m'],c['output_usd_per_1m'])) for c in priced[:10] for v in volumes]
-    return Result(priced,len(priced),priced[(page-1)*50:page*50],series,dict(reasons),page)
+    series = []
+    for c in priced[:10]:
+        for v in volumes:
+            amount = cost(it*v, ot*v, c['input_usd_per_1m'], c['output_usd_per_1m'])
+            series.append(dict(configuration_id=c['configuration_id'], label=configuration_label(c),
+                model=c['model'], region=c['region'], tier=c['tier'], requests=v,
+                monthly_cost_usd=amount, difference_usd=difference(amount,c['monthly_cost_usd']),
+                is_base_case=v == volume, over_budget=cap is not None and amount > cap))
+    return Result(priced,len(priced),priced[(page-1)*50:page*50],series,dict(reasons),page,it,ot,volume,cap)
+
+
+def difference(a, b):
+    """Subtract finite Decimal amounts without rounding very large workloads."""
+    with localcontext() as ctx:
+        ctx.prec = max(100, sum(len(v.as_tuple().digits) + abs(v.as_tuple().exponent) for v in (a,b)) + 10)
+        return a-b
+
+
+def configuration_label(c):
+    """Identify the exact priced context rather than collapsing equal model labels."""
+    return f'{c["model"]} | {c["region"]} | {c["source"]} | {c["tier"]} | {c["serving_scope"]} | {c["configuration_id"][:6]}'
+
+
+def output_scenarios(configuration, input_tokens, requests, outputs, baseline_output):
+    """Compare assumed generated lengths for one fixed configuration and workload."""
+    it = integer(input_tokens, 'Input tokens/request')
+    volume = integer(requests, 'Requests/month')
+    baseline_output = integer(baseline_output, 'Baseline output tokens/request')
+    values = sorted(set(integer(v, 'Output-token scenarios') for v in outputs))
+    if not values:
+        raise ValueError('Output-token scenarios: enter at least one length')
+    if len(values) > 30:
+        raise ValueError('Output-token scenarios: use at most 30 lengths')
+    values = sorted(set(values + [baseline_output]))
+    a, b = configuration['input_usd_per_1m'], configuration['output_usd_per_1m']
+    baseline = cost(it*volume, baseline_output*volume, a, b)
+    records = []
+    for output in values:
+        input_charge = cost(it*volume, 0, a, b)
+        output_charge = cost(0, output*volume, a, b)
+        total = cost(it*volume, output*volume, a, b)
+        saving = difference(baseline, total)
+        with localcontext() as ctx:
+            ctx.prec = 100
+            percent = saving / baseline * 100 if baseline else None
+        records.append(dict(configuration_id=configuration['configuration_id'], input_tokens=it,
+            output_tokens=output, requests=volume, input_cost_usd=input_charge,
+            output_cost_usd=output_charge, monthly_cost_usd=total,
+            savings_usd=saving, savings_percent=percent, is_base_case=output == baseline_output))
+    return records

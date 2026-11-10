@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "command": "uv sync --locked",
+      "exit_code": 0,
+      "output": "warning: `VIRTUAL_ENV=/Users/tianna/dso576/dso576-project-T10/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.11.7 interpreter at: /opt/anaconda3/bin/python3\nCreating virtual environment at: .venv\nResolved 47 packages in 5ms\nInstalled 40 packages in 321ms\n + altair==6.3.0\n + anyio==4.15.1\n + attrs==26.1.0\n + certifi==2026.10.19\n + charset-normalizer==3.5.2\n + click==8.5.0\n + duckdb==2.0.0\n + h11==0.16.0\n + idna==3.20\n + iniconfig==2.3.1\n + itsdangerous==2.2.0\n + jinja2==3.1.6\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + markupsafe==3.0.4\n + narwhals==2.27.1\n + numpy==2.4.6\n + packaging==26.3\n + pandas==3.0.6\n + pillow==12.3.0\n + plotly==7.1.0\n + pluggy==1.7.0\n + protobuf==7.36.2\n + psutil==7.2.2\n + pyarrow==26.0.0\n + pydeck==0.9.3\n + pygments==2.21.0\n + pytest==9.1.1\n + python-dateutil==2.9.0.post0\n + python-multipart==0.0.32\n + referencing==0.37.0\n + requests==2.34.2\n + rpds-py==2026.9.1\n + six==1.17.0\n + starlette==1.9.0\n + streamlit==1.66.0\n + typing-extensions==4.16.0\n + urllib3==2.8.0\n + uvicorn==0.54.0\n + websockets==17.3\n"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "output": "......................................................                   [100%]\n54 passed in 41.50s\nwarning: `VIRTUAL_ENV=/Users/tianna/dso576/dso576-project-T10/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+    },
+    {
+      "command": "uv run python scripts/validate_numbers.py",
+      "exit_code": 0,
+      "output": "{\n  \"dataset_revision\": \"25cea5fdf07ef420553666eb8e58b38949adbc48291ae24b6bc1c234af737d0d\",\n  \"stored_price_rows\": 20341,\n  \"complete_configurations_all_regions\": 2048,\n  \"us_east_configurations\": 147,\n  \"us_east_distinct_model_labels\": 97,\n  \"eu_pair_configurations\": 214,\n  \"voxtral_default_monthly_usd\": \"0.0800000000\",\n  \"sophie\": [\n    {\n      \"requests\": 10000,\n      \"monthly_usd\": \"0.8000000000\",\n      \"configurations_within_5_usd\": 32\n    },\n    {\n      \"requests\": 50000,\n      \"monthly_usd\": \"4.0000000000\",\n      \"configurations_within_5_usd\": 2\n    },\n    {\n      \"requests\": 100000,\n      \"monthly_usd\": \"8.0000000000\",\n      \"configurations_within_5_usd\": 0\n    }\n  ],\n  \"marta\": [\n    {\n      \"region\": \"eu-west-1\",\n      \"monthly_usd\": \"0.2400000000\"\n    },\n    {\n      \"region\": \"eu-central-1\",\n      \"monthly_usd\": \"0.2400000000\"\n    }\n  ],\n  \"amy\": [\n    {\n      \"output_tokens\": 250,\n      \"input_usd\": \"0.0500000000\",\n      \"output_usd\": \"0.0225000000\",\n      \"total_usd\": \"0.0725000000\"\n    },\n    {\n      \"output_tokens\": 500,\n      \"input_usd\": \"0.0500000000\",\n      \"output_usd\": \"0.0450000000\",\n      \"total_usd\": \"0.0950000000\"\n    },\n    {\n      \"output_tokens\": 1000,\n      \"input_usd\": \"0.0500000000\",\n      \"output_usd\": \"0.0900000000\",\n      \"total_usd\": \"0.1400000000\"\n    }\n  ],\n  \"scope\": \"Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices.\"\n}\nINDEPENDENT NUMBER CHECKS: PASS\nwarning: `VIRTUAL_ENV=/Users/tianna/dso576/dso576-project-T10/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n"
+    }
+  ],
+  "tested_sources": {
+    "app.py": "7b0b8bab73793a6f53664490fec2b034bfd60a4679e4ccafb42c5aa02b38f1ce",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/config.py": "12278e833846ddb72cbc5613ea81425fdf4f4d7b891e1caee61b2d04e8faa6fe",
+    "src/data.py": "89230a6b3188da2d099f34316f8b517082dc5912f15a73df29d115c2bbfdbaea",
+    "src/filter.py": "385dde097e176e31fcec0bed88467682993345eeb20f97c465c829ff6c9b3fa1",
+    "src/loader.py": "806a96dc3823231979b115d56b5a9e137bb4b436f8855f87a47694a5b36d4119",
+    "src/setup.py": "3e7bb9bb6d997ccaf75b5eb5e08c718033cd952713889d747d13bf03eac02608",
+    "src/views.py": "020239cc424bc946c6b35240d2f38d78b9f1e89d457b90dc8df9f3cf8dbf3484",
+    "tests/conftest.py": "7b41bc6bac65133a95c93d6d7c1165633759935ef3a9f72b462bb1b84c7dcc7c",
+    "tests/test_data.py": "81afd8e9494497cacf7cd343908369e0a8091c6263f3a335540d42fb7cd25374",
+    "tests/test_download_outcomes.py": "a180cc4f5cce2e22b436e2497e46cace5c3fd34fcd50ddf5bbcec29484eae07e",
+    "tests/test_filter.py": "ae0575b4044316977b8801aecd95471530deed04b5a3166cac7548b9fd0bc7e1",
+    "tests/test_loader.py": "27c9bdbd2f61b3501b4b9bd29af9ff004eb35cd37e3e1f1ec7fd507f4390399b",
+    "tests/test_setup_ui.py": "3f2282afcda1b8575cfc1558b4eacd2659bc26e0c39a65b3ce676fafe900d07b",
+    "tests/test_team_decisions.py": "40ec41050e84e2bafd47127ede8b47721f2fec0a10fddd91845de8394b09fd41",
+    "pyproject.toml": "1bbb5fe187f0e4bc2af36c9cb8ffbfa76852c6c7f38e17c2012b33f549c7b0ba",
+    "uv.lock": "169d3d1c5169565b66dca0663f2e02bc03a1eb315b54e4130e5e0b75ff1eaee7"
+  },
+  "fresh_archive_check": "PASS"
+}

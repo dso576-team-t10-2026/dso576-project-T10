@@ -26,7 +26,7 @@ def test_real_ui():
     assert not app.exception
     assert app.title[0].value=='AWS Bedrock Model Cost Comparison'
     assert 'Published AWS list-price' in app.warning[0].value
-    assert len(app.tabs)==2 and app.metric[0].value!='0' and len(app.dataframe)==1 and len(app.get('plotly_chart'))==1
+    assert len(app.tabs)==2 and app.metric[0].value!='0' and len(app.dataframe)==2 and len(app.get('plotly_chart'))==1
     app.text_input[3].set_value('0').run()
     assert not app.exception and any(i.value=='No model configurations match the current filters.' for i in app.info)
     app.multiselect[0].set_value([]).run()

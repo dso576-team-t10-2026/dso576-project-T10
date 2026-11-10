@@ -1,65 +1,66 @@
 # Team T10 — AWS Bedrock Model Cost Comparison
 
-Our app helps AI product managers compare published AWS Bedrock token costs for a workload. Select regions, input/output tokens per request, monthly request volume, and an optional budget. The Compare tab lists compatible model configurations; Sensitivity shows costs at other request volumes.
+AI product managers and cloud teams use this app to shortlist model–region pricing configurations, compare assumed workloads and investigate budget or answer-length choices. A low token price is a starting point for evaluation: it does not establish model quality, processing location, account access or the actual AWS bill.
 
-This is the team's editable working copy, adopted from the [professor's starting build](https://github.com/USC-DSO-576-PS/project-prof-build-T10). Change `app.py` and the modules in `src/`; existing tests are in `tests/`.
+- **[Open the live app](https://t10-live-app-mv3yigjtbnysyuefumang9.streamlit.app/)**
+- **[Watch the five-minute demo](https://www.youtube.com/watch?v=78k570ANMDo)**
+- **[Read the team validation](validation.pdf)** — Design, Cases, Numbers and Tests.
 
-## Run locally
+## Use the app
 
-From the team repository folder, run one command per line:
+Select regions, assumed input/output tokens per request, monthly requests and an optional monthly budget. Compare shows priced configurations, a distinct-model-label count and an exact cost breakdown. Sensitivity includes the active request volume, numeric results and budget markers. Its optional answer-length comparison fixes one configuration and varies assumed output tokens/request. A token ceiling is not the same as average generated usage.
+
+The local MVP adds these decision views to the professor’s starting build. **Deployment status:** these additions are verified locally; public deployment of this revision has not been verified. The supplied case PDFs and video document the earlier live interface. Publish this revision and check the public link before submission; see [submission checks](submission-checklist.md).
+
+## Data and limits
+
+The app reads the committed processed snapshot in `data/snapshot/`. Its manifest records the source versions, publication dates and hashes for the full `AmazonBedrock` and `AmazonBedrockFoundationModels` offer files used to prepare it; `is_sample` is false. Normal startup does not download data or require the large original CSV files.
+
+This is a filtered pricing comparison, not all AWS products or all Bedrock purchase options. It pairs eligible standard, uncached input/output token rates, preserves source/tier/serving context and excludes incompatible, incomplete or ambiguous pairs. Batch, provisioned and caching alternatives are outside the comparison. Non-Bedrock course datasets are not used. The exclusions change the number of available configurations and can omit valid purchasing options; the app does not claim exhaustive model availability. Exact rules are in `src/data.py`, `src/filter.py`, the snapshot quality report and the app diagnostics.
+
+A distinct label is not a verified unique model ID. Serving scope may be unspecified and must be independently checked when processing location matters. Quality, latency, discounts, credits, taxes and other workload charges are not included. Prices are a dated snapshot, not a live AWS quote.
+
+## Run on a laptop
+
+Open a terminal in the team repository folder, then run each command separately:
 
 ```text
-uv sync
+uv sync --locked
 uv run streamlit run app.py
 ```
 
-To check the existing tests:
+Keep the terminal running while using the app; press Ctrl+C to stop it. Only the repository files and its own environment are needed.
+
+## Reproduce validation
+
+Run each command separately from this repository folder:
 
 ```text
 uv run pytest -q
+uv run python scripts/validate_numbers.py
+uv run python check_amy_cost.py
+uv run python scripts/smoke_server.py
 ```
 
-The app includes a processed real AWS price snapshot in `data/snapshot/`, with source dates and provenance in its manifest. Startup uses this snapshot without downloading data. These are published list-price estimates; quality, latency, discounts, credits, and taxes are not included. See [the starting build's detailed instructions](PROF-BUILD-README.md) for preparation and refresh steps.
+The independent audit uses SQL grouping and recalculates normalized rates from preserved original attributes. It checks the committed snapshot, not a fresh download or an actual invoice. The server check starts a temporary local server and stops it before exiting.
 
-This repository contains the app source. A public deployment link has not been added yet.
+To rebuild the PDF and package the current working tree:
 
-## Original dataset documentation
-
-# dataset_aws-price-list
-
-This repo holds everything your team needs to start on the AWS Price List Bulk API offer files, the
-machine-readable price sheet that Amazon Web Services publishes for everything it sells. One row is one
-price: one product, under one purchase term, at one rate, in one region, on the day the file was published.
-The EC2 compute price sheet for Northern Virginia alone is 394,515 rows by 93 columns, and Amazon's EC2
-version index lists 122 past versions of that sheet, the oldest in force from 1 December 2015. This repo
-holds the data overview document, a small sample of every table so you can start reading code before
-anything finishes downloading, and a script that downloads the real files.
-
-**A note on accuracy.** The documents here were written with AI assistance and then checked against the linked official sources. Linked sources are authoritative. Unlinked statements, and anything marked "(unverified)", should be checked before you rely on them. Report mistakes to the professor.
-
-## Files
-
-- `data_overview_aws-price-list.md`: the dataset description, covering industry context, possible
-  stakeholders and decisions (illustrative examples only), what is already known, download instructions,
-  the full data dictionary and the traps.
-- `download_data.py`: downloads the eleven data files into a `data` folder next to the script.
-- `sample/`: eleven small files, one per table, plus a README saying how they were drawn.
-- `.gitignore`: keeps the downloaded `data` folder out of Git.
-
-## Get the files
-
-```
-cd ~/dso576
-git clone https://github.com/USC-DSO-576-PS/dataset_aws-price-list.git
-cd dataset_aws-price-list
-uv run python download_data.py
+```text
+uv sync --locked --group docs
+uv run --group docs python scripts/build_validation.py
+uv run python scripts/package_submission.py
 ```
 
-If `git clone` asks for a username and password, you have not been added to the repo yet: use Route A and tell the professor. Route A is the browser download, described in section 4 of the data overview document. Use Route A as well if `download_data.py` fails or prints an HTTP error: some networks block scripted requests, and the browser route produces the same eleven files with the same names.
+The package tool includes the reviewed working-tree files, including uncommitted deliverables, and excludes environments, caches, raw downloads and the ZIP itself. A repository archive from GitHub includes only pushed commits; commit and push all intended files before relying on that route. Do not put credentials in the repository.
 
-That downloads 643 MB. Section 4 of the data overview document explains what it downloads, how long it takes,
-how much disk space you need, why one address on this endpoint is a 6 GB file you must not click, and how to
-open the files in pandas, including the two arguments they will not open correctly without.
+## Team evidence
 
-This repo is read-only for students: read it, clone it, but do not push to it. Copy
-`data_overview_aws-price-list.md` into your team's `project` folder as the Module 3 handout asks.
+- `validation.md` and `validation.pdf`: current team validation; embedded case PDFs remain as supplied.
+- `cases/`: Elena, Marta, Sophie and Amy case PDFs, with hashes confirming unchanged imports. Sophie’s supplied pages have not been corrected or rewritten.
+- `reports/independent-numbers.json`: current independent count and price checks.
+- `reports/test-results.txt`: current full-suite result and scope.
+- `reports/validation.md`: historical starting-build report, retained as history rather than presented as current team evidence.
+- `change-requests.md`: request status, including improvements built in this revision and remaining work.
+
+The app and video must be accessible without signing in. Keep the live app available until December 16, as required by the MVP handout.
