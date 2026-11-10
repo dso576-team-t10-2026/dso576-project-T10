@@ -1,0 +1,138 @@
+# Working case: Amy chooses an answer format
+
+## Revision and evidence trail
+
+The original region-selection case overlapped Marta’s case. Its working file and final artifacts are preserved in `case-history/`; its request is withdrawn. This revision changes the decision to answer length, holding the configuration and request volume fixed. The user authorized completing the revised case independently. All person, workload and decision circumstances are scenario assumptions, not claims about a real deployment.
+
+## Alternatives considered
+
+- Output length: compare concise and detailed generated answers at fixed input and request volume. Chosen because the existing live capture supports the price baseline and this decision differs from teammates’ decisions.
+- Retrieved-context length: compare how much document context is sent. Would require separate context-quality evidence.
+- Batch versus standard inference: would require evidence beyond this app’s standard-price comparison.
+
+## Completed five-part case
+
+# Amy: should the document assistant give shorter answers?
+
+**To Amy — Decision memo**
+
+Test a concise answer format before imposing a shorter response limit. For the fixed configuration and illustrative workload below, reducing assumed output from 1,000 to 250 tokens/request lowers estimated monthly token cost from **$0.1400 to $0.0725**: **$0.0675 saved, or 48.21%**. That is a small absolute saving at this volume. The calculation cannot show whether shorter answers remain useful or whether a lower token limit produces that average usage.
+
+## 1. The person and the decision
+
+Amy is a fictional product manager preparing an internal document assistant. Her decision is whether to keep a detailed answer format or test a concise format that generates fewer output tokens. The model, region, input size and request volume are held fixed. Cutting answers too far could omit information employees need, while longer answers incur more output-token charges.
+
+For the scenario calculation, use the app’s Gemma 3 4B configuration in Ireland (`eu-west-1`), Amazon-billed standard tier. This is a fixed pricing example, not an approval of that model or a claim about an existing production deployment.
+
+## 2. Real situation and alternatives
+
+Amy needs to distinguish assumed generated tokens from a response limit. Amazon Web Services’ [InferenceConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InferenceConfiguration.html) defines `maxTokens` as: “The maximum number of tokens to allow in the generated response.” A maximum is a ceiling; it does not establish average tokens actually generated. The comparison below assumes particular generated lengths rather than claiming a parameter change guarantees those lengths.
+
+To establish actual usage, Amy can inspect permitted invocation logs and evaluate representative short and detailed answers. AWS’s [Monitor model invocation using CloudWatch Logs and Amazon S3](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html) explains collection of model input and output data and token counts. Supporting sentence: “Model invocation logging is disabled by default.” No logs or answer evaluations were supplied here.
+
+Her alternatives to the app are a spreadsheet calculation using the official [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) page, plus usage measurement and answer review for the proposed formats. AWS states: “Pricing is dependent on the modality, provider, and model.” All three sources are free AWS publications. The app helps with the price comparison; it does not establish which answer format employees can use successfully.
+
+## 3. The app in use
+
+**Live app:** [AWS Bedrock Model Cost Comparison](https://t10-live-app-mv3yigjtbnysyuefumang9.streamlit.app/).
+
+The student’s real live-app capture uses Ireland and Frankfurt, 1,000 input tokens/request, 1,000 output tokens/request, 1,000 requests/month and no budget. Those are illustrative assumptions. The Ireland Gemma row provides the fixed baseline for this case; Frankfurt is incidental to the original capture and is not compared in the decision.
+
+![Original live-app region and workload settings, cropped for readability](screenshots/amy-settings-detail.png)
+
+The selected standard-tier Gemma 3 4B row in Ireland shows **$0.05 per million input tokens**, **$0.09 per million output tokens**, and **$0.14 monthly** for the baseline workload. A second row has a different tier context; it is not another candidate in this calculation.
+
+![Gemma baseline configuration and tier, cropped from the actual live table](screenshots/amy-gemma-detail.png)
+
+![Corresponding rates and monthly cost for the same Gemma rows](screenshots/amy-gemma-cost.png)
+
+The complete originals remain in `screenshots/amy-settings.png` and `screenshots/amy-results.png`. The shorter-output cases below were calculated from the captured rates; they were not tested through the live app or generated by a model.
+
+## 4. Reading the result for Amy’s decision
+
+**Calculation and result.** Hold requests/month and input tokens/request at 1,000. Input costs $0.0500/month throughout. Applying the captured output rate gives:
+
+- **1,000 output tokens/request:** output $0.0900; total **$0.1400**; baseline.
+
+- **500 output tokens/request:** output $0.0450; total **$0.0950**; saving **32.14%**.
+
+- **250 output tokens/request:** output $0.0225; total **$0.0725**; saving **48.21%**.
+
+All amounts are monthly USD. `check_amy_cost.py` independently calculates these results from the captured rates. It multiplies each token total by its respective per-million price. The baseline matches the screenshot; the shorter-output scenarios are arithmetic, not live tests. Current AWS rates and source-data preparation were not verified.
+
+**Does the number fit?** It measures the price consequence of assumed generated length, not answer usefulness or actual usage: kind 3, the real thing or a stand-in. In `src/filter.py`, `cost()` implements token arithmetic; `evaluate()` generates Sensitivity scenarios by varying requests while holding tokens/request fixed. That chart therefore does not itself compare answer lengths.
+
+**Which rows belong?** One Compare row pairs input/output rates for a pricing configuration. This check holds the Gemma standard configuration fixed. `PAIR_KEY` and `configurations()` exclude incomplete or ambiguous pairs and retain supported standard, uncached pricing. Batch, cached and provisioned alternatives are excluded. The rows contain no employee experiences or generated-answer evaluations.
+
+**What outside the data matters, and what could mislead?** Amy needs actual token counts and usable-answer evidence. Cutting assumed output 75% does not cut total cost 75%: input charges remain, and total savings are 48.21%. A maximum token limit is not average generated usage. Changed prompts, retries or follow-up questions could change savings. The app excludes quality, latency, discounts, credits and taxes; its estimate is not the whole assistant bill.
+
+## 5. Verdict and requested change
+
+Use the app and the calculation to price the proposed formats, then evaluate concise answers before changing the default or imposing a strict limit. The stated scenarios differ by only **$0.0675/month** at this volume. That small absolute saving does not establish a reason to sacrifice useful information. No answer-quality or actual-usage experiment was conducted.
+
+Compared with a spreadsheet using AWS rates, the app provides workload calculations and source context. It does not replace usage measurement or answer review. Its token fields permit individual scenarios, but Amy would benefit from viewing several output lengths together under the same fixed assumptions.
+
+**CR-11 — AWS Bedrock Model Cost Comparison: add output-token scenarios.** Add an optional Sensitivity mode varying output tokens/request while fixing the configuration, input tokens/request and monthly requests. Show exact input charge, output charge, total and savings, labeling generated lengths as assumptions. Preserve the existing request-volume mode and default behavior.
+
+This would help other users comparing concise and detailed formats without changing existing price rows or volume analysis. It extends a single-case breakdown to several answer lengths. CR-11 is open and has not been implemented.
+
+## Reproducibility
+
+Run from the team repo:
+
+```text
+uv run --no-sync python check_amy_cost.py
+```
+
+This uses only Python’s standard library. Rates are transcribed from the actual live screenshot, not fetched from current AWS prices. The original screenshots are retained without redraws. No additional live screenshots were fabricated.
+
+## Change request as recorded
+
+### CR-11: Compare output-token scenarios while holding the configuration fixed
+
+- **From:** Tianna (Amy answer-length case), 2026-11-09
+- **Part:** AWS Bedrock Model Cost Comparison — Sensitivity
+- **Evidence:** The live screenshot shows Gemma 3 4B in `eu-west-1`, standard tier, with input $0.05 and output $0.09 per million tokens, at 1,000 tokens in/out per request and 1,000 requests/month. `check_amy_cost.py` calculates $0.1400/month at 1,000 output tokens, $0.0950 at 500, and $0.0725 at 250. These are calculated scenarios, not screenshots of altered live inputs. `src/filter.py`, `evaluate()`, generates Sensitivity series by varying requests while holding both token counts fixed; `src/views.py` states that limitation.
+- **Change:** Add an optional output-tokens/request scenario mode. Hold the selected configuration, input tokens/request and requests/month fixed, show the exact input charge, output charge, total and savings for each scenario, and identify the configuration and assumptions. Label output tokens as assumed generated usage, not a guaranteed response length or a model setting. Preserve the existing request-volume mode and default behavior. This extends CR-04’s calculation breakdown to multiple answer-length scenarios; it does not duplicate CR-09’s table of request-volume scenarios.
+- **Priority:** medium
+- **Status:** open
+
+## Check code and recorded output
+
+```python
+"""Independent arithmetic using rates visible in Amy's live-app screenshot.
+No AWS calls, app functions, or private documents are used.
+This checks scenario arithmetic, not rate freshness or actual model usage.
+"""
+from decimal import Decimal
+
+requests = 1000
+input_tokens = 1000
+input_rate = Decimal("0.05")
+output_rate = Decimal("0.09")
+baseline = (Decimal(requests * input_tokens) * input_rate
+            + Decimal(requests * 1000) * output_rate) / Decimal(1000000)
+print("Gemma 3 4B | eu-west-1 | standard | amazon_billed")
+print("Rates from live screenshot: input $0.05/M; output $0.09/M")
+print("Fixed assumptions: 1000 requests/month; 1000 input tokens/request")
+print("output_tokens/request | input_USD | output_USD | total_USD | saving_USD | saving_percent")
+for output_tokens in [1000, 500, 250]:
+    input_charge = Decimal(requests * input_tokens) * input_rate / Decimal(1000000)
+    output_charge = Decimal(requests * output_tokens) * output_rate / Decimal(1000000)
+    total = input_charge + output_charge
+    saving = baseline - total
+    percent = saving / baseline * 100
+    print(f"{output_tokens} | {input_charge:.4f} | {output_charge:.4f} | {total:.4f} | {saving:.4f} | {percent:.2f}%")
+print("Scenario arithmetic only: actual usage, answer quality and current AWS rates are unverified.")
+```
+
+```text
+Gemma 3 4B | eu-west-1 | standard | amazon_billed
+Rates from live screenshot: input $0.05/M; output $0.09/M
+Fixed assumptions: 1000 requests/month; 1000 input tokens/request
+output_tokens/request | input_USD | output_USD | total_USD | saving_USD | saving_percent
+1000 | 0.0500 | 0.0900 | 0.1400 | 0.0000 | 0.00%
+500 | 0.0500 | 0.0450 | 0.0950 | 0.0450 | 32.14%
+250 | 0.0500 | 0.0225 | 0.0725 | 0.0675 | 48.21%
+Scenario arithmetic only: actual usage, answer quality and current AWS rates are unverified.
+```

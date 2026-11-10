@@ -135,4 +135,13 @@ A filled request (from the class lottery app):
 - **Evidence:** In the live app, selecting `eu-west-1` and `eu-central-1`, with 1,000 input tokens and 1,000 output tokens per request, 1,000 requests/month and no budget, returned 214 eligible configurations. The visible rows show “unspecified” serving scope. Amy’s company requires documents to stay within the EU, and she requires confirmation of processing location before choosing. Evidence is saved in `screenshots/amy-settings.png` and `screenshots/amy-results.png`.
 - **Change:** Show a warning beside configurations whose serving scope is “unspecified”: “Processing location unverified. Check the model’s AWS inference configuration before relying on it for a data-location requirement.” Link to AWS’s [Regional availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html). Keep these configurations visible for cost comparisons. Do not label an unknown processing location as verified.
 - **Priority:** medium
+- **Status:** withdrawn — Tianna’s original region case overlaps Marta’s case. The revised answer-length case uses CR-11. The evidence above remains historical.
+
+### CR-11: Compare output-token scenarios while holding the configuration fixed
+
+- **From:** Tianna (Amy answer-length case), 2026-11-09
+- **Part:** AWS Bedrock Model Cost Comparison — Sensitivity
+- **Evidence:** The live screenshot shows Gemma 3 4B in `eu-west-1`, standard tier, with input $0.05 and output $0.09 per million tokens, at 1,000 tokens in/out per request and 1,000 requests/month. `check_amy_cost.py` calculates $0.1400/month at 1,000 output tokens, $0.0950 at 500, and $0.0725 at 250. These are calculated scenarios, not screenshots of altered live inputs. `src/filter.py`, `evaluate()`, generates Sensitivity series by varying requests while holding both token counts fixed; `src/views.py` states that limitation.
+- **Change:** Add an optional output-tokens/request scenario mode. Hold the selected configuration, input tokens/request and requests/month fixed, show the exact input charge, output charge, total and savings for each scenario, and identify the configuration and assumptions. Label output tokens as assumed generated usage, not a guaranteed response length or a model setting. Preserve the existing request-volume mode and default behavior. This extends CR-04’s calculation breakdown to multiple answer-length scenarios; it does not duplicate CR-09’s table of request-volume scenarios.
+- **Priority:** medium
 - **Status:** open
