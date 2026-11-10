@@ -127,3 +127,12 @@ A filled request (from the class lottery app):
 - **Change:** Add a scenario results table for the plotted configurations, with the request volume, exact estimated monthly USD, and change in USD from the active workload. Keep the chart for trends and the table for reading and comparing actual amounts.
 - **Priority:** medium
 - **Status:** open
+
+### CR-10: Warn when processing location is unverified in the Bedrock cost comparison
+
+- **From:** Tianna (Amy case), 2026-11-09
+- **Part:** AWS Bedrock Model Cost Comparison — Compare table, Serving scope
+- **Evidence:** In the live app, selecting `eu-west-1` and `eu-central-1`, with 1,000 input tokens and 1,000 output tokens per request, 1,000 requests/month and no budget, returned 214 eligible configurations. The visible rows show “unspecified” serving scope. Amy’s company requires documents to stay within the EU, and she requires confirmation of processing location before choosing. Evidence is saved in `screenshots/amy-settings.png` and `screenshots/amy-results.png`.
+- **Change:** Show a warning beside configurations whose serving scope is “unspecified”: “Processing location unverified. Check the model’s AWS inference configuration before relying on it for a data-location requirement.” Link to AWS’s [Regional availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html). Keep these configurations visible for cost comparisons. Do not label an unknown processing location as verified.
+- **Priority:** medium
+- **Status:** open
