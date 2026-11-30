@@ -95,15 +95,36 @@ def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000
         else: reasons['over_budget_configurations'] += 1
     priced.sort(key=lambda c:(c['monthly_cost_usd'],c['configuration_id']))
     page = max(1,min(integer(page,'Page'),max(1,(len(priced)+49)//50)))
+    series = volume_scenarios(priced[:10], it, ot, volume, volumes, cap)
+    return Result(priced,len(priced),priced[(page-1)*50:page*50],series,dict(reasons),page,it,ot,volume,cap)
+
+
+def volume_scenarios(configurations, input_tokens, output_tokens, requests, volumes, budget):
+    """Use the same exact arithmetic for default and user-selected chart candidates."""
     series = []
-    for c in priced[:10]:
+    for c in configurations:
         for v in volumes:
-            amount = cost(it*v, ot*v, c['input_usd_per_1m'], c['output_usd_per_1m'])
+            amount = cost(input_tokens*v, output_tokens*v, c['input_usd_per_1m'], c['output_usd_per_1m'])
             series.append(dict(configuration_id=c['configuration_id'], label=configuration_label(c),
                 model=c['model'], region=c['region'], tier=c['tier'], requests=v,
                 monthly_cost_usd=amount, difference_usd=difference(amount,c['monthly_cost_usd']),
-                is_base_case=v == volume, over_budget=cap is not None and amount > cap))
-    return Result(priced,len(priced),priced[(page-1)*50:page*50],series,dict(reasons),page,it,ot,volume,cap)
+                is_base_case=v == requests, over_budget=budget is not None and amount > budget))
+    return series
+
+
+def pinned_scenarios(result, configuration_ids=()):
+    """Pin exact eligible configurations; empty selection retains the original default."""
+    selected = list(dict.fromkeys(configuration_ids))
+    if len(selected) > 10:
+        raise ValueError('Pin at most 10 configurations for Sensitivity')
+    if not selected:
+        return result.scenarios
+    choices = {c['configuration_id']: c for c in result.rows}
+    if any(key not in choices for key in selected):
+        raise ValueError('A pinned configuration is no longer in the current shortlist')
+    volumes = sorted({scenario['requests'] for scenario in result.scenarios})
+    return volume_scenarios([choices[key] for key in selected], result.input_tokens,
+        result.output_tokens, result.requests, volumes, result.budget)
 
 
 def difference(a, b):

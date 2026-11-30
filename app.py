@@ -3,7 +3,7 @@ from src.config import MANIFEST
 from src.loader import available_regions, validate
 from src.setup import run_comparison
 from src.filter import EMPTY_MESSAGE, integer
-from src.views import compare, sensitivity
+from src.views import PIN_STATE, compare, sensitivity
 
 st.set_page_config(page_title='Bedrock Model Cost Comparison',page_icon='☁️',layout='wide')
 st.title('AWS Bedrock Model Cost Comparison')
@@ -35,12 +35,15 @@ try:
     inputs = dict(input_tokens=it,output_tokens=ot,requests=volume,budget=budget,scenarios=scenario_values,page=page)
     response = run_comparison(MANIFEST,selected,inputs)
 except ValueError as e: st.error(str(e)); st.stop()
-if response is None: st.info(EMPTY_MESSAGE); st.stop()
+if response is None:
+    st.session_state.pop(PIN_STATE, None)
+    st.info(EMPTY_MESSAGE)
+    st.stop()
 loaded,result = response
 st.caption(f'Active workload: {integer(it,"Input tokens/request"):,} input + {integer(ot,"Output tokens/request"):,} output tokens/request × {integer(volume,"Requests/month"):,} requests/month. Budget: {budget or "unset"} USD.')
 comparison_tab, sensitivity_tab = st.tabs(['Compare','Sensitivity'])
-with comparison_tab: compare(result)
-with sensitivity_tab: sensitivity(result)
+with comparison_tab: pinned_ids = compare(result)
+with sensitivity_tab: sensitivity(result, pinned_ids)
 with st.expander('Exclusions and preparation diagnostics'):
     st.write('Pairing/filter exclusions in the selected regions'); st.json(result.excluded)
     st.write('Source-level accounting, excluded-rate reasons and detected columns'); st.json(loaded.quality_summary)

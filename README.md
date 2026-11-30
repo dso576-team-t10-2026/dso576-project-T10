@@ -10,6 +10,8 @@ AI product managers and cloud teams use this app to shortlist model–region pri
 
 Select regions, assumed input/output tokens per request, monthly requests and an optional monthly budget. Compare shows priced configurations, a distinct-model-label count and an exact cost breakdown. Sensitivity includes the active request volume, numeric results and budget markers. Its optional answer-length comparison fixes one configuration and varies assumed output tokens/request. A token ceiling is not the same as average generated usage.
 
+In Compare, use **Pin configurations for Sensitivity** to choose up to ten configurations from the full filtered shortlist, including rows on other pages or outside the cheapest ten. Sensitivity then charts exactly those configurations using the current workload. Pins remain selected across Compare pages and workload changes while they remain eligible. A message explains when changed filters remove a pin. Clear all pins to restore the default cheapest-ten chart. Different pricing contexts remain separate configurations.
+
 The local MVP adds these decision views to the professor’s starting build. **Deployment status:** these additions are verified locally; public deployment of this revision has not been verified. The supplied case PDFs and video document the earlier live interface. Publish this revision and check the public link before submission; see [submission checks](submission-checklist.md).
 
 ## Data and limits

@@ -90,7 +90,7 @@ A filled request (from the class lottery app):
 - **Evidence:** With the default `us-east-1` workload, Compare returned 147 eligible configurations. Sensitivity said it uses the lowest-cost 10 and provided no control to select rows. I expected to stress-test candidates chosen for product evaluation, including a candidate that may not rank in the cheapest ten; the app only plotted its automatic low-cost subset.
 - **Change:** Add a user-controlled selection or pin action to Compare and use those selected configurations in Sensitivity. Keep the full Compare results available and state any chart limit.
 - **Priority:** medium
-- **Status:** open
+- **Status:** implemented locally for Module 13 O5: Compare supports up to ten pinned configurations from the full filtered shortlist; volume Sensitivity uses those selections. Pins survive pagination and eligible workload changes, ineligible pins are removed with a message, and clearing pins restores the default. Regression tests are in `tests/test_candidate_pinning.py`. Personal review, publication and public deployment verification are pending.
 
 ### CR-06: Allow workload-specific sensitivity volumes
 
