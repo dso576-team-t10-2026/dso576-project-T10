@@ -69,6 +69,7 @@ class Result:
     output_tokens: int = 0
     requests: int = 0
     budget: Decimal | None = None
+    minimum_monthly_cost_usd: Decimal | None = None
 
 def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000, budget=None, scenarios=(500,1000,2000), page=1):
     it = integer(input_tokens,'Input tokens/request'); ot = integer(output_tokens,'Output tokens/request')
@@ -83,12 +84,15 @@ def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000
     if any(g.offer_version.nunique()>1 for _,g in selected.groupby('source_file')): raise ValueError('Mixed offer versions in source baseline; prepare one revision')
     configs, reasons = configurations(selected)
     priced = []
+    minimum_monthly_cost_usd = None
     for c in configs:
         c = c.copy(); c['monthly_cost_usd'] = cost(it*volume, ot*volume, c['input_usd_per_1m'], c['output_usd_per_1m'])
         c['monthly_input_tokens'] = it * volume
         c['monthly_output_tokens'] = ot * volume
         c['input_cost_usd'] = cost(it*volume, 0, c['input_usd_per_1m'], c['output_usd_per_1m'])
         c['output_cost_usd'] = cost(0, ot*volume, c['input_usd_per_1m'], c['output_usd_per_1m'])
+        if minimum_monthly_cost_usd is None or c['monthly_cost_usd'] < minimum_monthly_cost_usd:
+            minimum_monthly_cost_usd = c['monthly_cost_usd']
         c['per_request_cost_usd'] = cost(it,ot,c['input_usd_per_1m'],c['output_usd_per_1m'])
         c['per_1000_requests_usd'] = cost(it*1000,ot*1000,c['input_usd_per_1m'],c['output_usd_per_1m'])
         if cap is None or c['monthly_cost_usd'] <= cap: priced.append(c)
@@ -96,7 +100,7 @@ def evaluate(rows, regions, input_tokens=1000, output_tokens=1000, requests=1000
     priced.sort(key=lambda c:(c['monthly_cost_usd'],c['configuration_id']))
     page = max(1,min(integer(page,'Page'),max(1,(len(priced)+49)//50)))
     series = volume_scenarios(priced[:10], it, ot, volume, volumes, cap)
-    return Result(priced,len(priced),priced[(page-1)*50:page*50],series,dict(reasons),page,it,ot,volume,cap)
+    return Result(priced,len(priced),priced[(page-1)*50:page*50],series,dict(reasons),page,it,ot,volume,cap,minimum_monthly_cost_usd)
 
 
 def volume_scenarios(configurations, input_tokens, output_tokens, requests, volumes, budget):
