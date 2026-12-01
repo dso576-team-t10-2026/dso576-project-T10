@@ -1,7 +1,7 @@
 {
   "schema_revision": 1,
-  "transform_version": "1.0.0",
-  "dataset_revision": "25cea5fdf07ef420553666eb8e58b38949adbc48291ae24b6bc1c234af737d0d",
+  "transform_version": "1.0.1",
+  "dataset_revision": "3608dd05ef0e086dd49c52cfcc6c184d8b8d3d64aaa36cbdb5dd5014ef588568",
   "is_sample": false,
   "sources": [
     {
@@ -70,7 +70,7 @@
   "outputs": {
     "bedrock_prices.parquet": {
       "path": "bedrock_prices.parquet",
-      "sha256": "60c4c36e1f3724a09c798dc46964de9380ce5def0cccdb25c530e2cadce1a873"
+      "sha256": "14aabe2b70d3b28cf6610ffbd3b6c8b395bea7021d5fad7ee2be330dff588033"
     },
     "quarantine.parquet": {
       "path": "quarantine.parquet",
@@ -82,7 +82,7 @@
     },
     "quality.json": {
       "path": "quality.json",
-      "sha256": "867131cf1f3c80a9ce8921491e84feafe9e48c36741e6937da4e3eaa37376c28"
+      "sha256": "f2fda64397cb7aa8532fc37690aaf7e7069d4a3c699fdef0f6884f1b00df0cd5"
     }
   },
   "quality_checks": {

@@ -14,6 +14,8 @@ In Compare, use **Pin configurations for Sensitivity** to choose up to ten confi
 
 The local MVP adds these decision views to the professor’s starting build. **Deployment status:** these additions are verified locally; public deployment of this revision has not been verified. The supplied case PDFs and video document the earlier live interface. Publish this revision and check the public link before submission; see [submission checks](submission-checklist.md).
 
+The parser also recognizes the exact publisher labels **Input Token Count** and **Output Token Count** (feedback R3.1). Count-labelled pairs remain separate from other publisher label families even when their prices match. Compare shows both price dimensions; publisher details retain the exact input/output rate codes and source row IDs. The six recovered model/region configurations and before/after checks are recorded in [the R3.1 verification](reports/r3-1-token-count-aliases.md).
+
 ## Data and limits
 
 The app reads the committed processed snapshot in `data/snapshot/`. Its manifest records the source versions, publication dates and hashes for the full `AmazonBedrock` and `AmazonBedrockFoundationModels` offer files used to prepare it; `is_sample` is false. Normal startup does not download data or require the large original CSV files.
@@ -53,6 +55,14 @@ uv sync --locked --group docs
 uv run --group docs python scripts/build_validation.py
 uv run python scripts/package_submission.py
 ```
+
+To reapply the current parser to the snapshot's preserved original publisher rows, without downloading new prices:
+
+```text
+uv run python -m scripts.reprocess_snapshot
+```
+
+This validates the existing snapshot hashes, preserves the original source provenance, and updates the derived snapshot and transform revision. A fresh price download remains a separate operation.
 
 The package tool includes the reviewed working-tree files, including uncommitted deliverables, and excludes environments, caches, raw downloads and the ZIP itself. A repository archive from GitHub includes only pushed commits; commit and push all intended files before relying on that route. Do not put credentials in the repository.
 

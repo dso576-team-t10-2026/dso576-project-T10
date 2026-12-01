@@ -8,7 +8,7 @@ import pandas as pd
 PAIR_KEY = ['source_type','source_file','offer_version','model_raw','provider_raw','region_normalized',
             'pricing_mode','serving_scope','feature_raw','service_tier_raw','cache_status','commitment_context']
 COLUMNS = tuple(dict.fromkeys(PAIR_KEY + ['model_normalized','token_direction','price_usd_per_1m_tokens',
-    'rate_code','sku','source_row_id','publication_date','record_status','flag_reason']))
+    'rate_code','sku','source_row_id','publication_date','record_status','flag_reason','price_dimension_raw']))
 EMPTY_MESSAGE = 'No model configurations match the current filters.'
 
 def integer(value, field):
@@ -40,19 +40,28 @@ def configurations(rows):
                  rows.service_tier_raw.str.lower().isin(['','standard','global-standard']) &
                  rows.feature_raw.str.lower().isin(['','on-demand inference'])]
     reasons['nonstandard_or_incompatible_rate_rows'] = len(rows)-len(valid)
-    for identity, group in valid.groupby(PAIR_KEY, dropna=False, sort=True):
+    # Keep the exact Count-labelled publisher pair apart from other token labels.
+    # Equal rates alone are not evidence that two publisher configurations are one.
+    dimensions = valid.price_dimension_raw.str.lower().str.replace(r'\s+', ' ', regex=True)
+    valid = valid.assign(_dimension_family=dimensions.isin(
+        ['input token count', 'output token count']).map({True: 'Token Count', False: ''}))
+    for identity, group in valid.groupby(PAIR_KEY + ['_dimension_family'], dropna=False, sort=True):
         if group.offer_version.nunique() != 1: raise ValueError('Mixed offer versions')
         directions = {d: group[group.token_direction == d] for d in ('input','output')}
         if any(len(v) > 1 for v in directions.values()): reasons['ambiguous_configurations'] += 1; continue
         if any(len(v) == 0 for v in directions.values()): reasons['incomplete_or_mismatched_configurations'] += 1; continue
         a, b = directions['input'].iloc[0], directions['output'].iloc[0]
         config = {k: a[k] for k in PAIR_KEY}
-        config.update(configuration_id=hashlib.sha256('|'.join(str(v) for v in identity).encode()).hexdigest(),
+        # Do not change existing IDs; append a family only for the newly admitted pairs.
+        config_identity = identity if identity[-1] else identity[:-1]
+        config.update(configuration_id=hashlib.sha256('|'.join(str(v) for v in config_identity).encode()).hexdigest(),
             provider=a.provider_raw or 'Not available', model=a.model_normalized, region=a.region_normalized,
             source=a.source_type, tier=a.service_tier_raw or 'standard (explicit on-demand context)',
             input_usd_per_1m=Decimal(a.price_usd_per_1m_tokens), output_usd_per_1m=Decimal(b.price_usd_per_1m_tokens),
             input_rate_code=a.rate_code, output_rate_code=b.rate_code, input_sku=a.sku, output_sku=b.sku,
             input_source_row_id=a.source_row_id, output_source_row_id=b.source_row_id, publication_date=a.publication_date,
+            dimension_family=identity[-1], input_price_dimension=a.price_dimension_raw,
+            output_price_dimension=b.price_dimension_raw,
             quality='Not available', output_speed='Not available', latency='Not available')
         result.append(config)
     return result, reasons
@@ -136,7 +145,8 @@ def difference(a, b):
 
 def configuration_label(c):
     """Identify the exact priced context rather than collapsing equal model labels."""
-    return f'{c["model"]} | {c["region"]} | {c["source"]} | {c["tier"]} | {c["serving_scope"]} | {c["configuration_id"][:6]}'
+    family = ' | Token Count' if c.get('dimension_family') == 'Token Count' else ''
+    return f'{c["model"]} | {c["region"]} | {c["source"]} | {c["tier"]} | {c["serving_scope"]}{family} | {c["configuration_id"][:6]}'
 
 
 def output_scenarios(configuration, input_tokens, requests, outputs, baseline_output):

@@ -35,6 +35,9 @@ def normalize(raw, filename, metadata, number):
     # Whitelist text token dimensions: other modalities never become text comparisons.
     token_text = re.sub(r'\s+', ' ', dimension.lower())
     token_text = re.sub(r'^(million )batch ', r'\1', token_text) if market else token_text
+    # Exact publisher aliases only; cache, modality and context variants stay separate.
+    token_text = {'input token count': 'input tokens',
+                  'output token count': 'output tokens'}.get(token_text, token_text)
     direction = 'unknown'
     if re.fullmatch(r'(million )?(input|output|response) tokens?(?:[ ,\-]+(?:standard|global|regional|priority|flex|batch))*', token_text):
         direction = 'input' if 'input' in token_text else 'output'

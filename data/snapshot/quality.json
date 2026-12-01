@@ -7,7 +7,7 @@
       "quarantine": 0,
       "exact_duplicate_removed": 0,
       "reasons": {
-        "unrecognized_dimension": 4573,
+        "unrecognized_dimension": 4544,
         "unsupported_unit": 1431,
         "commitment": 1242
       },
@@ -87,7 +87,7 @@
     }
   },
   "status_counts": {
-    "retained_noncomparable": 8801,
-    "comparison_eligible": 11540
+    "retained_noncomparable": 8772,
+    "comparison_eligible": 11569
   }
 }

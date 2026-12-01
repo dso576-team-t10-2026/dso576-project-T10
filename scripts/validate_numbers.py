@@ -20,6 +20,8 @@ def main():
         assert hashlib.sha256((path.parent/name).read_bytes()).hexdigest()==meta['sha256'], name
     columns=','.join('"'+k+'"' for k in PAIR)
     query = f"""SELECT {columns}, first(model_normalized) AS model,
+       CASE WHEN lower(trim(price_dimension_raw)) IN ('input token count','output token count')
+            THEN 'Token Count' ELSE '' END AS publisher_dimension_family,
        count_if(token_direction='input') AS ni, count_if(token_direction='output') AS no,
        first(raw_attributes) FILTER (WHERE token_direction='input') AS input_raw,
        first(raw_attributes) FILTER (WHERE token_direction='output') AS output_raw,
@@ -30,7 +32,7 @@ def main():
        AND token_direction IN ('input','output')
        AND lower(service_tier_raw) IN ('','standard','global-standard')
        AND lower(feature_raw) IN ('','on-demand inference')
-       GROUP BY {columns} HAVING ni=1 AND no=1"""
+       GROUP BY {columns}, publisher_dimension_family HAVING ni=1 AND no=1"""
     with duckdb.connect(config={'threads':1}) as db:
         data=db.execute(query,[str(path)]).fetchdf().to_dict('records')
         stored_rows=db.execute('SELECT count(*) FROM read_parquet(?)',[str(path)]).fetchone()[0]
@@ -50,8 +52,18 @@ def main():
     gemma=next(c for c in eu if c['model']=='Gemma 3 4B' and c['region_normalized']=='eu-west-1' and c['source_type']=='amazon_billed' and c['service_tier_raw']=='standard')
     marta=[c for c in eu if c['model']=='Ministral 3B 3.0' and c['source_type']=='amazon_billed' and c['service_tier_raw']=='standard']
     assert len(marta)==2
+    recovered = [c for c in data if c['publisher_dimension_family'] == 'Token Count']
+    assert {(c['model'].strip(), c['region_normalized']) for c in recovered} == {
+        ('Claude Haiku 4.5 (Amazon Bedrock Edition)', region)
+        for region in ('ap-south-1', 'ap-south-2', 'ap-southeast-6')
+    } | {(model + ' (Amazon Bedrock Edition)', 'ap-southeast-6')
+         for model in ('Claude Sonnet 4.5', 'Claude Sonnet 4.6', 'Claude Opus 4.6')}
     output=dict(dataset_revision=manifest['dataset_revision'],stored_price_rows=stored_rows,
         complete_configurations_all_regions=len(data),
+        recovered_count_label_configurations=[dict(model=c['model'], region=c['region_normalized'],
+            input_usd_per_million=str(c['input_rate']), output_usd_per_million=str(c['output_rate']),
+            monthly_usd_at_1000_requests_and_1000_tokens_each=str(amount(c,1000,1000,1000)))
+            for c in sorted(recovered, key=lambda c: (c['model'], c['region_normalized']))],
         us_east_configurations=len(east),us_east_distinct_model_labels=len({c['model'] for c in east}),
         eu_pair_configurations=len(eu),
         voxtral_default_monthly_usd=str(amount(vox,1000,1000,1000)),

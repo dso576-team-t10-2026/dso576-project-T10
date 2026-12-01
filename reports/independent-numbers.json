@@ -1,7 +1,51 @@
 {
-  "dataset_revision": "25cea5fdf07ef420553666eb8e58b38949adbc48291ae24b6bc1c234af737d0d",
+  "dataset_revision": "3608dd05ef0e086dd49c52cfcc6c184d8b8d3d64aaa36cbdb5dd5014ef588568",
   "stored_price_rows": 20341,
-  "complete_configurations_all_regions": 2048,
+  "complete_configurations_all_regions": 2054,
+  "recovered_count_label_configurations": [
+    {
+      "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-south-1",
+      "input_usd_per_million": "1.1000000000",
+      "output_usd_per_million": "5.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "6.6000000000"
+    },
+    {
+      "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-south-2",
+      "input_usd_per_million": "1.1000000000",
+      "output_usd_per_million": "5.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "6.6000000000"
+    },
+    {
+      "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "1.1000000000",
+      "output_usd_per_million": "5.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "6.6000000000"
+    },
+    {
+      "model": "Claude Opus 4.6 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "5.5000000000",
+      "output_usd_per_million": "27.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "33.0000000000"
+    },
+    {
+      "model": "Claude Sonnet 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "3.3000000000",
+      "output_usd_per_million": "16.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "19.8000000000"
+    },
+    {
+      "model": "Claude Sonnet 4.6 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "3.3000000000",
+      "output_usd_per_million": "16.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "19.8000000000"
+    }
+  ],
   "us_east_configurations": 147,
   "us_east_distinct_model_labels": 97,
   "eu_pair_configurations": 214,

@@ -24,6 +24,7 @@ def compare(result):
         return []
     names = {'provider':'Provider','model':'Model','region':'Region','source':'Source','pricing_mode':'Inference mode',
              'serving_scope':'Serving scope','tier':'Tier','input_usd_per_1m':'Input USD/1M tokens', 'output_usd_per_1m':'Output USD/1M tokens',
+             'input_price_dimension':'Input price dimension','output_price_dimension':'Output price dimension',
              'per_request_cost_usd':'USD/request','per_1000_requests_usd':'USD/1,000 requests','monthly_cost_usd':'Monthly USD'}
     records = [{label: money(c[k], k=='monthly_cost_usd') if isinstance(c[k],Decimal) else c[k] for k,label in names.items()} for c in result.page]
     st.dataframe(pd.DataFrame(records), hide_index=True, width='stretch')
@@ -44,7 +45,7 @@ def compare(result):
     with st.expander('Publisher identifiers and offer details for this page'):
         for c in result.page:
             st.markdown(f'**{c["model"]} · {c["region"]} · {c["serving_scope"]}**')
-            st.json({k:c[k] for k in ['configuration_id','source_file','offer_version','publication_date','input_rate_code','output_rate_code','input_sku','output_sku','input_source_row_id','output_source_row_id']})
+            st.json({k:c[k] for k in ['configuration_id','source_file','offer_version','publication_date','input_price_dimension','output_price_dimension','input_rate_code','output_rate_code','input_sku','output_sku','input_source_row_id','output_source_row_id']})
     with st.expander('Monthly token and cost breakdown'):
         choices = {c['configuration_id']: c for c in result.page}
         selected = st.selectbox('Configuration for cost breakdown', list(choices),
