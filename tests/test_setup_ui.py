@@ -28,9 +28,9 @@ def test_real_ui():
     assert 'Published AWS list-price' in app.warning[0].value
     assert len(app.tabs)==2 and app.metric[0].value!='0' and len(app.dataframe)==2 and len(app.get('plotly_chart'))==1
     app.text_input[3].set_value('0').run()
-    assert not app.exception and any(i.value=='No model configurations match the current filters.' for i in app.info)
+    assert not app.exception and any('budget' in i.value.lower() for i in app.info)
     app.multiselect[0].set_value([]).run()
-    assert not app.exception and any(i.value=='No model configurations match the current filters.' for i in app.info)
+    assert not app.exception and any('Choose at least one region' in i.value for i in app.info)
     app.multiselect[0].set_value(['us-east-1']);app.text_input[0].set_value('-1').run()
     assert not app.exception and 'Input tokens/request' in app.error[0].value and len(app.dataframe)==0
 

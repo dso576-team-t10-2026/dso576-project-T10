@@ -3,7 +3,7 @@ from decimal import Decimal, localcontext
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from src.filter import EMPTY_MESSAGE, configuration_label, output_scenarios, pinned_scenarios
+from src.filter import EMPTY_MESSAGE, configuration_label, output_scenarios, pinned_scenarios, parse_scenarios
 
 PIN_STATE = 'sensitivity_pinned_configurations'
 
@@ -20,7 +20,7 @@ def compare(result):
     st.caption('A model label can occur in several priced configurations; labels are not verified unique model IDs.')
     if not result.total:
         st.session_state.pop(PIN_STATE, None)
-        st.info(EMPTY_MESSAGE)
+        st.info('No configurations fit the budget. Increase or clear the maximum monthly USD.' if result.excluded.get('over_budget_configurations') else EMPTY_MESSAGE)
         return []
     names = {'provider':'Provider','model':'Model','region':'Region','source':'Source','pricing_mode':'Inference mode',
              'serving_scope':'Serving scope','tier':'Tier','input_usd_per_1m':'Input USD/1M tokens', 'output_usd_per_1m':'Output USD/1M tokens',
@@ -98,9 +98,9 @@ def sensitivity(result, pinned_ids=()):
             key = st.selectbox('Fixed configuration for answer-length comparison', list(choices),
                 format_func=lambda key: configuration_label(choices[key]))
             values = st.text_input('Assumed output tokens/request (comma-separated)', '250, 500, 1000')
-            st.caption(f'Fixed: {result.input_tokens:,} input tokens/request and {result.requests:,} requests/month. The active output assumption is included as the baseline. These are assumed generated lengths, not guaranteed behavior or a maxTokens setting; review actual usage and answer usefulness separately.')
+            st.caption(f'Fixed: {result.input_tokens:,} input tokens/request and {result.requests:,} requests/month. Separate values with a comma and a space, without thousands separators. The active output assumption is included as the baseline. These are assumed generated lengths, not guaranteed behavior or a maxTokens setting; review actual usage and answer usefulness separately.')
             try:
-                outputs = [v.strip() for v in values.split(',')]
+                outputs = parse_scenarios(values, 'Output-token scenarios')
                 scenarios = output_scenarios(choices[key], result.input_tokens, result.requests, outputs, result.output_tokens)
             except ValueError as error:
                 st.error(str(error))

@@ -31,23 +31,46 @@ def normalize(raw, filename, metadata, number):
     dimension = parts[2].strip() if market and len(parts) == 3 else get('Inference Type') if not market else ''
     model = get('serviceName') if market else get('Model')
     feature, tier = get('Feature'), get('service_tier').lower()
+    usage = get('usageType').lower()
     context = ' '.join([dimension, feature, tier, get('Batch')]).lower()
     # Whitelist text token dimensions: other modalities never become text comparisons.
     token_text = re.sub(r'\s+', ' ', dimension.lower())
     token_text = re.sub(r'^(million )batch ', r'\1', token_text) if market else token_text
-    # Exact publisher aliases only; cache, modality and context variants stay separate.
-    token_text = {'input token count': 'input tokens',
-                  'output token count': 'output tokens'}.get(token_text, token_text)
+    # Normalize exact publisher aliases while preserving the original dimension for pairing.
+    token_text = {'input token count': 'input tokens', 'output token count': 'output tokens'}.get(token_text, token_text)
+    if market and re.fullmatch(r'(input|output)_tokens_(global_)?standard', token_text):
+        token_text = token_text.replace('_', ' ')
+    if market and re.fullmatch(r'(input|output) token count \(global\)', token_text):
+        token_text = token_text.replace(' (global)', ' global')
     direction = 'unknown'
-    if re.fullmatch(r'(million )?(input|output|response) tokens?(?:[ ,\-]+(?:standard|global|regional|priority|flex|batch))*', token_text):
+    if re.fullmatch(r'(million )?(input|output|response) tokens?(?: count)?(?:[ ,\-]+(?:standard|global|regional|cris|priority|flex|batch))*', token_text):
         direction = 'input' if 'input' in token_text else 'output'
+    if market and dimension.strip().lower() == 'input token count global':
+        direction = 'unknown'  # Do not infer an undocumented alias without a verified pair.
+    marketplace_price = re.fullmatch(r'price per 1 million (input|output) tokens?', token_text) if market else None
+    if marketplace_price:
+        direction = marketplace_price.group(1)
+    # Only recognize the publisher's explicit text-token usage types; the suffix
+    # distinguishes direct, global cross-region, and batch prices even when
+    # the Feature and tier fields are blank.
+    text_dimension = re.fullmatch(r'text (input|output) tokens?', token_text)
+    text_usage = re.search(r'-text-(input|output)-tokens(-cross-region-global)?(-batch)?$', usage)
+    explicit_text = bool(not market and text_dimension and text_usage and text_dimension.group(1) == text_usage.group(1))
+    if explicit_text:
+        direction = text_dimension.group(1)
+        context += ' ' + usage
+    global_usage = re.search(r'-(input|output)-tokens-cross-region-global(-batch)?$', usage)
+    explicit_global = bool(not market and re.fullmatch(r'(input|output) tokens?', token_text)
+                           and global_usage and token_text.startswith(global_usage.group(1)))
+    if explicit_global:
+        context += ' ' + usage
     cache = 'cache' if 'cache' in context else 'uncached'
     mode = next((v for v in ('batch', 'priority', 'flex') if v in context), '')
     if not mode:
-        if 'standard' in context or feature.lower() == 'on-demand inference' or (market and direction != 'unknown'):
+        if 'standard' in context or feature.lower() == 'on-demand inference' or (market and direction != 'unknown') or explicit_text or explicit_global:
             mode = 'standard'
         else: mode = 'unknown'
-    scope = 'global' if 'global' in context else 'regional' if 'regional' in context else 'unspecified'
+    scope = 'regional CRIS' if 'regional cris' in context else 'global' if 'global' in context else 'regional' if 'regional' in context else 'unspecified'
     commitment = get('TermType') + '|' + (feature if 'provision' in feature.lower() else '')
     reasons = []
     quarantine = False

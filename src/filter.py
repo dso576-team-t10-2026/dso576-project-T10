@@ -1,5 +1,6 @@
 """Pure matching, Decimal money, budget filtering and scenario preparation."""
 import hashlib
+import re
 from collections import Counter
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, localcontext
@@ -10,21 +11,44 @@ PAIR_KEY = ['source_type','source_file','offer_version','model_raw','provider_ra
 COLUMNS = tuple(dict.fromkeys(PAIR_KEY + ['model_normalized','token_direction','price_usd_per_1m_tokens',
     'rate_code','sku','source_row_id','publication_date','record_status','flag_reason','price_dimension_raw']))
 EMPTY_MESSAGE = 'No model configurations match the current filters.'
+MAX_INPUT = 10**12
+
+def provider_label(raw):
+    """Present publisher aliases consistently without merging price configurations."""
+    name = str(raw).strip()
+    return {'mistral': 'Mistral AI', 'mistral ai': 'Mistral AI',
+            'moonshot ai': 'Moonshot AI', 'kimi ai': 'Moonshot AI'}.get(name.lower(), name or 'Not available')
 
 def integer(value, field):
     try:
         n = Decimal(str(value))
         if not n.is_finite() or n < 0 or n != n.to_integral_value(): raise InvalidOperation
+        if n > MAX_INPUT: raise ValueError(f'{field}: maximum is {MAX_INPUT:,}')
         return int(n)
-    except (InvalidOperation, ValueError): raise ValueError(f'{field}: enter a nonnegative integer')
+    except InvalidOperation: raise ValueError(f'{field}: enter a nonnegative integer')
+
+def parse_scenarios(text, field='Sensitivity scenarios'):
+    if re.search(r',(?=\S)', text):
+        raise ValueError(f'{field}: separate values with a comma and a space; do not use thousands separators')
+    parts = text.split(',')
+    if len(parts) > 30:
+        raise ValueError(f'{field}: use at most 30 values')
+    for i, part in enumerate(parts, 1):
+        value = part.strip()
+        if not value:
+            raise ValueError(f'{field}: item {i} is blank; remove it or enter a value')
+        if not value.isascii() or not value.isdigit() or (len(value) > 1 and value.startswith('0')):
+            raise ValueError(f'{field}: item {i} ({value}) is invalid; use whole numbers without thousands separators')
+    return [integer(v.strip(), field) for v in parts]
 
 def budget_value(value):
     if value is None or str(value).strip() == '': return None
     try:
         n = Decimal(str(value).strip())
         if not n.is_finite() or n < 0: raise InvalidOperation
+        if n > Decimal('1000000000000000'): raise ValueError('Budget: maximum is 1,000,000,000,000,000 USD')
         return n
-    except (InvalidOperation, ValueError): raise ValueError('Budget: enter a finite nonnegative USD amount')
+    except InvalidOperation: raise ValueError('Budget: enter a finite nonnegative USD amount')
 
 def cost(input_total, output_total, input_rate, output_rate):
     with localcontext() as ctx:
@@ -52,10 +76,10 @@ def configurations(rows):
         if any(len(v) == 0 for v in directions.values()): reasons['incomplete_or_mismatched_configurations'] += 1; continue
         a, b = directions['input'].iloc[0], directions['output'].iloc[0]
         config = {k: a[k] for k in PAIR_KEY}
-        # Do not change existing IDs; append a family only for the newly admitted pairs.
+        # Keep original configuration IDs and distinguish Count-labelled pairs.
         config_identity = identity if identity[-1] else identity[:-1]
         config.update(configuration_id=hashlib.sha256('|'.join(str(v) for v in config_identity).encode()).hexdigest(),
-            provider=a.provider_raw or 'Not available', model=a.model_normalized, region=a.region_normalized,
+            provider=provider_label(a.provider_raw), model=a.model_normalized, region=a.region_normalized,
             source=a.source_type, tier=a.service_tier_raw or 'standard (explicit on-demand context)',
             input_usd_per_1m=Decimal(a.price_usd_per_1m_tokens), output_usd_per_1m=Decimal(b.price_usd_per_1m_tokens),
             input_rate_code=a.rate_code, output_rate_code=b.rate_code, input_sku=a.sku, output_sku=b.sku,

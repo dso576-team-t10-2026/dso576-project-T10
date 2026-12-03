@@ -1,7 +1,7 @@
 {
   "schema_revision": 1,
-  "transform_version": "1.0.1",
-  "dataset_revision": "3608dd05ef0e086dd49c52cfcc6c184d8b8d3d64aaa36cbdb5dd5014ef588568",
+  "transform_version": "1.6.1",
+  "dataset_revision": "fe19f087a57a6d4ece73eca109d3af0941cc3d3ee4b1f46fee22635faff6cbd1",
   "is_sample": false,
   "sources": [
     {
@@ -9,7 +9,7 @@
       "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.csv",
       "sha256": "d8aa334d1d474a596fb960d301ac963654cb1cc43fbae6ae179cb81b740c4ff7",
       "byte_size": 3254027,
-      "download_timestamp": "2026-10-20T19:20:23.214009+00:00",
+      "download_timestamp": "2026-12-03T23:00:41.468901+00:00",
       "metadata_rows": [
         [
           "FormatVersion",
@@ -40,7 +40,7 @@
       "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.csv",
       "sha256": "cd9e82b13ae7e9ec19f9597eb9fcb05303df7e38b25b1c98364b5ec2a4d07616",
       "byte_size": 6127209,
-      "download_timestamp": "2026-10-20T19:20:23.528249+00:00",
+      "download_timestamp": "2026-12-03T23:00:41.467798+00:00",
       "metadata_rows": [
         [
           "FormatVersion",
@@ -70,19 +70,19 @@
   "outputs": {
     "bedrock_prices.parquet": {
       "path": "bedrock_prices.parquet",
-      "sha256": "14aabe2b70d3b28cf6610ffbd3b6c8b395bea7021d5fad7ee2be330dff588033"
+      "sha256": "f4fd4b56c0b6c669af9419d5b9d52c1eb18555279ec3df159bf2941401744a5e"
     },
     "quarantine.parquet": {
       "path": "quarantine.parquet",
-      "sha256": "18e779124e5424ee4a4e71a55c849987a5c98202bade4b602987acb20300b50c"
+      "sha256": "e78f484047988729d3a16a87892e6dfa654197e0a9ad01359c5aa7cbe03cb1f8"
     },
     "provenance.json": {
       "path": "provenance.json",
-      "sha256": "faf0dbcf638d5f954e2ad1d51f57599b2da1e087cec8e25a4f0f936c8ef2e79a"
+      "sha256": "a2ce59c5374dd24dd3d0f476259df85e789f7610a1326fdc143cfe5403dedf42"
     },
     "quality.json": {
       "path": "quality.json",
-      "sha256": "f2fda64397cb7aa8532fc37690aaf7e7069d4a3c699fdef0f6884f1b00df0cd5"
+      "sha256": "8e6b798a83b0f9146d69f59623ff9289e195651ba0566ec4015e2578aa8a7085"
     }
   },
   "quality_checks": {

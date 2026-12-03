@@ -52,12 +52,13 @@ Run each command separately from this repository folder:
 
 ```text
 uv run pytest -q
+uv run python scripts/verify_original_rows.py
 uv run python scripts/validate_numbers.py
 uv run python check_amy_cost.py
 uv run python scripts/smoke_server.py
 ```
 
-The independent audit uses SQL grouping and recalculates normalized rates from preserved original attributes. It checks the committed snapshot, not a fresh download or an actual invoice. The server check starts a temporary local server and stops it before exiting.
+The first check compares every preserved source record with the unchanged historical AWS CSV files in `data/original/`, including file hashes and metadata. The second independently groups snapshot rows and recalculates prices using the verified original fields. These checks do not establish that all valid prices are included or predict an actual invoice. The server check starts a temporary local server and stops it before exiting.
 
 To rebuild the PDF and package the current working tree:
 

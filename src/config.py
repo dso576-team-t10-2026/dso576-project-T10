@@ -7,4 +7,4 @@ CLEAN_DIR = Path(os.getenv('AWS_CLEAN_DATA_DIR', ROOT / 'data' / 'snapshot'))
 MANIFEST = CLEAN_DIR / 'manifest.json'
 MAX_LOADED_ROWS = int(os.getenv('MAX_LOADED_ROWS', '100000'))
 SCHEMA_REVISION = 1
-TRANSFORM_VERSION = '1.0.1'
+TRANSFORM_VERSION = '1.6.1'

@@ -1,7 +1,7 @@
 {
-  "dataset_revision": "3608dd05ef0e086dd49c52cfcc6c184d8b8d3d64aaa36cbdb5dd5014ef588568",
+  "dataset_revision": "fe19f087a57a6d4ece73eca109d3af0941cc3d3ee4b1f46fee22635faff6cbd1",
   "stored_price_rows": 20341,
-  "complete_configurations_all_regions": 2054,
+  "complete_configurations_all_regions": 2223,
   "recovered_count_label_configurations": [
     {
       "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
@@ -46,15 +46,89 @@
       "monthly_usd_at_1000_requests_and_1000_tokens_each": "19.8000000000"
     }
   ],
-  "us_east_configurations": 147,
-  "us_east_distinct_model_labels": 97,
-  "eu_pair_configurations": 214,
+  "us_east_configurations": 170,
+  "us_east_distinct_model_labels": 115,
+  "eu_pair_configurations": 225,
   "voxtral_default_monthly_usd": "0.0800000000",
+  "elena_gemma_monthly_usd": "0.1200000000",
+  "elena_difference_usd": "0.0400000000",
+  "opening_cheapest": [
+    {
+      "model": "Voxtral Mini 1.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.0800000000"
+    },
+    {
+      "model": "Voxtral Mini 1.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.0800000000"
+    },
+    {
+      "model": "Gemma 3 4B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.1200000000"
+    },
+    {
+      "model": "google.gemma-4-e2b",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.1200000000"
+    },
+    {
+      "model": "Gemma 3 4B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.1200000000"
+    },
+    {
+      "model": "Nova Micro",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.1750000000"
+    },
+    {
+      "model": "Llama 3.2 1B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.2000000000"
+    },
+    {
+      "model": "Ministral 3B 3.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.2000000000"
+    },
+    {
+      "model": "Ministral 3B 3.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.2000000000"
+    },
+    {
+      "model": "GPT OSS Safeguard 20B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.2700000000"
+    }
+  ],
   "sophie": [
     {
       "requests": 10000,
       "monthly_usd": "0.8000000000",
-      "configurations_within_5_usd": 32
+      "configurations_within_5_usd": 33
     },
     {
       "requests": 50000,
@@ -97,5 +171,7 @@
       "total_usd": "0.1400000000"
     }
   ],
+  "amy_saving_usd": "0.0675000000",
+  "amy_saving_percent": "48.21428571428571428571428571",
   "scope": "Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices."
 }

@@ -7,7 +7,7 @@
       "quarantine": 0,
       "exact_duplicate_removed": 0,
       "reasons": {
-        "unrecognized_dimension": 4544,
+        "unrecognized_dimension": 4252,
         "unsupported_unit": 1431,
         "commitment": 1242
       },
@@ -42,7 +42,7 @@
       "quarantine": 0,
       "exact_duplicate_removed": 0,
       "reasons": {
-        "unrecognized_dimension": 4124,
+        "unrecognized_dimension": 3848,
         "unsupported_unit": 835,
         "missing_model": 854,
         "commitment": 122
@@ -87,7 +87,7 @@
     }
   },
   "status_counts": {
-    "retained_noncomparable": 8772,
-    "comparison_eligible": 11569
+    "retained_noncomparable": 8212,
+    "comparison_eligible": 12129
   }
 }

@@ -55,7 +55,8 @@ def test_budget_empty_state_explains_cause_and_recovers_only_on_click():
     app.button(key='clear_budget_filter').click().run()
     assert not app.exception
     assert app.text_input[3].value == ''
-    assert int(app.metric[0].value) == 147
+    # The expanded, versioned snapshot includes additional valid configurations.
+    assert int(app.metric[0].value) == 170
     restored = compare_table(app)
     assert restored.iloc[0]['Model'] == 'Voxtral Mini 1.0'
     assert restored.iloc[0]['Monthly USD'] == '$0.08'

@@ -1,5 +1,6 @@
 data/*
 !data/snapshot/
+!data/original/
 .DS_Store
 __pycache__/
 *.pyc

@@ -50,6 +50,7 @@ def main():
     east=subset(['us-east-1']);eu=subset(['eu-west-1','eu-central-1'])
     vox=next(c for c in east if c['model']=='Voxtral Mini 1.0' and c['source_type']=='amazon_billed' and c['service_tier_raw']=='standard')
     gemma=next(c for c in eu if c['model']=='Gemma 3 4B' and c['region_normalized']=='eu-west-1' and c['source_type']=='amazon_billed' and c['service_tier_raw']=='standard')
+    gemma_east=next(c for c in east if c['model']=='Gemma 3 4B' and c['source_type']=='amazon_billed' and c['service_tier_raw']=='standard')
     marta=[c for c in eu if c['model']=='Ministral 3B 3.0' and c['source_type']=='amazon_billed' and c['service_tier_raw']=='standard']
     assert len(marta)==2
     recovered = [c for c in data if c['publisher_dimension_family'] == 'Token Count']
@@ -67,6 +68,9 @@ def main():
         us_east_configurations=len(east),us_east_distinct_model_labels=len({c['model'] for c in east}),
         eu_pair_configurations=len(eu),
         voxtral_default_monthly_usd=str(amount(vox,1000,1000,1000)),
+        elena_gemma_monthly_usd=str(amount(gemma_east,1000,1000,1000)),
+        elena_difference_usd=str(amount(gemma_east,1000,1000,1000)-amount(vox,1000,1000,1000)),
+        opening_cheapest=[dict(model=c['model'], region=c['region_normalized'], source=c['source_file'], tier=c['service_tier_raw'], monthly_usd=str(amount(c,1000,1000,1000))) for c in sorted(east, key=lambda c: amount(c,1000,1000,1000))[:10]],
         sophie=[dict(requests=n,monthly_usd=str(amount(vox,1000,1000,n)),
                      configurations_within_5_usd=sum(amount(c,1000,1000,n)<=5 for c in east))
                 for n in [10000,50000,100000]],
@@ -74,9 +78,11 @@ def main():
         amy=[dict(output_tokens=n,input_usd=str(Decimal(1000000)*gemma['input_rate']/1000000),
                   output_usd=str(Decimal(1000*n)*gemma['output_rate']/1000000),
                   total_usd=str(amount(gemma,1000,n,1000))) for n in [250,500,1000]],
+        amy_saving_usd=str(amount(gemma,1000,1000,1000)-amount(gemma,1000,250,1000)),
+        amy_saving_percent=str((amount(gemma,1000,1000,1000)-amount(gemma,1000,250,1000))/amount(gemma,1000,1000,1000)*100),
         scope='Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices.')
-    assert output['us_east_configurations']==147
-    assert output['eu_pair_configurations']==214
+    assert output['us_east_configurations']==170
+    assert output['eu_pair_configurations']==225
     assert Decimal(output['voxtral_default_monthly_usd'])==Decimal('.08')
     assert [Decimal(x['total_usd']) for x in output['amy']]==[Decimal('.0725'),Decimal('.095'),Decimal('.14')]
     dest=ROOT/'reports/independent-numbers.json'
