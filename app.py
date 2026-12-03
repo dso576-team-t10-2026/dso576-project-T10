@@ -2,7 +2,7 @@ import streamlit as st
 from src.config import MANIFEST
 from src.loader import available_regions, validate
 from src.setup import run_comparison
-from src.filter import EMPTY_MESSAGE, integer
+from src.filter import EMPTY_MESSAGE, budget_value, integer
 from src.views import PIN_STATE, compare, sensitivity
 
 st.set_page_config(page_title='Bedrock Model Cost Comparison',page_icon='☁️',layout='wide')
@@ -22,12 +22,12 @@ with st.expander('Price snapshots and lineage'):
         st.markdown(f'[AWS source]({s["source_url"]})'); st.caption(f'SHA-256 {s["sha256"]} · Acquired {s["download_timestamp"]}')
 if not regions: st.error('No valid regions exist in this dataset. Prepare a full source with eligible token rates.'); st.stop()
 st.caption('Bedrock only · Standard, uncached, non-batch, non-provisioned pricing. Global and regional serving contexts remain separate.')
-selected = st.multiselect('Region(s)',regions,default=['us-east-1'] if 'us-east-1' in regions else [])
+selected = st.multiselect('Region(s)',regions,default=['us-east-1'] if 'us-east-1' in regions else [],key='regions')
 a,b,c,d = st.columns(4)
 it = a.text_input('Input tokens/request','1000')
 ot = b.text_input('Output tokens/request','1000')
 volume = c.text_input('Requests/month','1000')
-budget = d.text_input('Maximum monthly USD (optional)','')
+budget = d.text_input('Maximum monthly USD (optional)','',key='budget')
 scenarios = st.text_input('Sensitivity requests/month (comma-separated)','500, 1000, 2000')
 page = st.number_input('Compare page',min_value=1,value=1,step=1)
 try:
@@ -38,9 +38,24 @@ except ValueError as e: st.error(str(e)); st.stop()
 if response is None:
     st.session_state.pop(PIN_STATE, None)
     st.info(EMPTY_MESSAGE)
+    st.info('Choose a region to compare model costs.')
+    def choose_recovery_region():
+        if st.session_state.recovery_region:
+            st.session_state.regions = [st.session_state.recovery_region]
+    st.selectbox('Choose a region',regions,index=None,key='recovery_region',on_change=choose_recovery_region)
     st.stop()
 loaded,result = response
 st.caption(f'Active workload: {integer(it,"Input tokens/request"):,} input + {integer(ot,"Output tokens/request"):,} output tokens/request × {integer(volume,"Requests/month"):,} requests/month. Budget: {budget or "unset"} USD.')
+if not result.total and budget_value(budget) is not None and result.minimum_monthly_cost_usd is not None:
+    minimum_budget = format(result.minimum_monthly_cost_usd,'f').rstrip('0').rstrip('.') or '0'
+    st.info(f'Your monthly budget of {budget} USD excludes all model configurations in the selected region(s). '
+            f'The minimum estimated monthly cost is {minimum_budget} USD. Increase or clear the budget to see results.')
+    def use_minimum_budget():
+        st.session_state.budget = minimum_budget
+    def clear_budget_filter():
+        st.session_state.budget = ''
+    st.button('Use minimum budget',key='use_minimum_budget',on_click=use_minimum_budget)
+    st.button('Clear budget filter',key='clear_budget_filter',on_click=clear_budget_filter)
 comparison_tab, sensitivity_tab = st.tabs(['Compare','Sensitivity'])
 with comparison_tab: pinned_ids = compare(result)
 with sensitivity_tab: sensitivity(result, pinned_ids)
