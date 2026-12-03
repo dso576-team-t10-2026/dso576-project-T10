@@ -145,3 +145,12 @@ A filled request (from the class lottery app):
 - **Change:** Add an optional output-tokens/request scenario mode. Hold the selected configuration, input tokens/request and requests/month fixed, show the exact input charge, output charge, total and savings for each scenario, and identify the configuration and assumptions. Label output tokens as assumed generated usage, not a guaranteed response length or a model setting. Preserve the existing request-volume mode and default behavior. This extends CR-04’s calculation breakdown to multiple answer-length scenarios; it does not duplicate CR-09’s table of request-volume scenarios.
 - **Priority:** medium
 - **Status:** implemented locally: optional fixed-configuration output-token scenarios; tests and independent arithmetic included; public deployment pending (2026-11-10).
+
+### CR-12: Mark the budget threshold in volume Sensitivity
+
+- **From:** Sophie's submitted rollout-budget case; reconciled with the shared log on 2026-12-03 for R8.1(b). The submitted case called this CR-10, but that number already identifies the unrelated, withdrawn processing-location request above.
+- **Part:** Sensitivity budget reference line and over-budget markers.
+- **Evidence:** The original Sophie case describes a $5 monthly budget and Voxtral costs of $4.00 at 50,000 requests and $8.00 at 100,000 requests. Its requested chart crossing indicator is distinct from CR-03's affordable request capacity and CR-09's numeric table.
+- **Change:** Keep projected costs visible at all entered volumes, show the entered budget as a reference line, and mark scenario points whose exact cost exceeds it. Explain that the chart is a projection, not an AWS spending limit.
+- **Priority:** medium
+- **Status:** implemented in `src/views.py:sensitivity` and `src/filter.py:volume_scenarios` by the team decision-view work in commit `71818d6`; recorded under its correct shared-log number for R8. Public release verification is recorded separately in `reports/r1-r8-verification.md`.

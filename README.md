@@ -31,7 +31,7 @@ These instructions apply to **Windows PowerShell and macOS Terminal**. Install [
 For a fresh copy, run each command separately:
 
 ```text
-git clone https://github.com/mumaniu3/dso576-project-T10.git
+git clone https://github.com/dso576-team-t10-2026/dso576-project-T10.git
 cd dso576-project-T10
 ```
 
@@ -64,6 +64,7 @@ To rebuild the PDF and package the current working tree:
 
 ```text
 uv sync --locked --group docs
+uv run --group docs python -m scripts.build_cases
 uv run --group docs python scripts/build_validation.py
 uv run python scripts/package_submission.py
 ```
