@@ -28,7 +28,7 @@ def main():
               'data/snapshot/bedrock_prices.parquet','reports/test-results.txt','reports/independent-numbers.json'}
     assert required<=names, 'Missing required files: '+str(required-names)
     manifest={'basis':'reviewed current working tree; may contain uncommitted files',
-              'sophie_case_unchanged':True,'files':entries}
+              'sophie_case_unchanged':False,'files':entries}
     report=ROOT/'reports/package-manifest.json'
     report.write_text(json.dumps(manifest,indent=2)+'\n')
     out=ROOT/'team-repo.zip'

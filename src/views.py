@@ -22,10 +22,13 @@ def compare(result):
         st.session_state.pop(PIN_STATE, None)
         st.info(EMPTY_MESSAGE)
         return []
-    names = {'provider':'Provider','model':'Model','region':'Region','source':'Source','pricing_mode':'Inference mode',
-             'serving_scope':'Serving scope','tier':'Tier','input_usd_per_1m':'Input USD/1M tokens', 'output_usd_per_1m':'Output USD/1M tokens',
+    names = {'model':'Model','region':'Region','monthly_cost_usd':'Monthly USD',
+             'input_usd_per_1m':'Input USD/1M tokens', 'output_usd_per_1m':'Output USD/1M tokens',
+             'per_request_cost_usd':'USD/request','per_1000_requests_usd':'USD/1,000 requests',
+             'provider':'Provider','source':'Source','pricing_mode':'Inference mode',
+             'serving_scope':'Serving scope','tier':'Tier',
              'input_price_dimension':'Input price dimension','output_price_dimension':'Output price dimension',
-             'per_request_cost_usd':'USD/request','per_1000_requests_usd':'USD/1,000 requests','monthly_cost_usd':'Monthly USD'}
+             }
     records = [{label: money(c[k], k=='monthly_cost_usd') if isinstance(c[k],Decimal) else c[k] for k,label in names.items()} for c in result.page]
     st.dataframe(pd.DataFrame(records), hide_index=True, width='stretch')
     st.caption(f'Page {result.page_number} of {max(1,(result.total+49)//50)} · 50 configurations per page. Sorted by exact monthly cost, then configuration ID.')

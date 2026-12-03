@@ -1,0 +1,294 @@
+README setup (macos-latest)	Set up job	﻿2026-12-03T23:27:39.8256410Z Current runner version: '2.338.2'
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8274450Z ##[group]Runner Image Provisioner
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8275260Z Hosted Compute Agent
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8275870Z Version: 20261111.635
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8276370Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8276850Z Build Date: 2026-11-11T01:49:01Z
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8277280Z Worker ID: {a16a0914-56d0-479f-8341-1c045f37f898}
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8277740Z Region: westus
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8278080Z Cloud: MacCloud
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8278450Z ##[endgroup]
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8279410Z ##[group]Operating System
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8279810Z macOS
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8280150Z 26.7.2
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8280480Z 25G332
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8280820Z ##[endgroup]
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8281170Z ##[group]Runner Image
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8281570Z Image: macos-26-arm64
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8281950Z Version: 20261130.0538.1
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8282700Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8283850Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8284520Z ##[endgroup]
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8285270Z ##[group]GITHUB_TOKEN Permissions
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8286510Z Contents: read
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8286880Z Metadata: read
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8287250Z ##[endgroup]
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8288620Z Secret source: Actions
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8289190Z Cache mode: write
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8289640Z Prepare workflow directory
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8574680Z Prepare all required actions
+README setup (macos-latest)	Set up job	2026-12-03T23:27:39.8639180Z Complete job name: README setup (macos-latest)
+README setup (macos-latest)	Clone using platform-default line endings	﻿2026-12-03T23:27:39.9289360Z ##[group]Run if [ "$RUNNER_OS" = "Windows" ]; then
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9291270Z ^[[36;1mif [ "$RUNNER_OS" = "Windows" ]; then^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9291790Z ^[[36;1m  git config --global core.autocrlf true^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9292330Z ^[[36;1mfi^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9292820Z ^[[36;1mgit clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" checkout^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9293430Z ^[[36;1mcd checkout^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9293790Z ^[[36;1mgit fetch origin "$GITHUB_SHA"^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9294220Z ^[[36;1mgit checkout --detach "$GITHUB_SHA"^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.9294750Z ^[[36;1mgit config --show-origin --get core.autocrlf || true^[[0m
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:40.0458850Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:40.0459640Z ##[endgroup]
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:40.1532500Z Cloning into 'checkout'...
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.5080780Z From https://github.com/mumaniu3/dso576-project-T10
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.5088160Z  * branch            545e5277bf4264ea36600c10306d353c6cb96063 -> FETCH_HEAD
+README setup (macos-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.6788220Z HEAD is now at 545e527 Preserve snapshot hashes on Windows clones and verify README setup
+README setup (macos-latest)	Install uv	﻿2026-12-03T23:27:41.7141700Z ##[group]Run python -m pip install uv
+README setup (macos-latest)	Install uv	2026-12-03T23:27:41.7142660Z ^[[36;1mpython -m pip install uv^[[0m
+README setup (macos-latest)	Install uv	2026-12-03T23:27:41.7191740Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+README setup (macos-latest)	Install uv	2026-12-03T23:27:41.7192440Z ##[endgroup]
+README setup (macos-latest)	Install uv	2026-12-03T23:27:43.7885700Z Collecting uv
+README setup (macos-latest)	Install uv	2026-12-03T23:27:43.8752960Z   Downloading uv-0.13.12-py3-none-macosx_11_0_arm64.whl.metadata (11 kB)
+README setup (macos-latest)	Install uv	2026-12-03T23:27:43.9257710Z Downloading uv-0.13.12-py3-none-macosx_11_0_arm64.whl (14.8 MB)
+README setup (macos-latest)	Install uv	2026-12-03T23:27:44.0811220Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.8/14.8 MB 118.2 MB/s  0:00:00
+README setup (macos-latest)	Install uv	2026-12-03T23:27:44.2386370Z Installing collected packages: uv
+README setup (macos-latest)	Install uv	2026-12-03T23:27:44.3419580Z Successfully installed uv-0.13.12
+README setup (macos-latest)	Install locked project environment	﻿2026-12-03T23:27:44.4157650Z ##[group]Run uv sync --locked --python 3.12
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.4158080Z ^[[36;1muv sync --locked --python 3.12^[[0m
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.4195380Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.4195800Z ##[endgroup]
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9003820Z Using CPython 3.12.10 interpreter at: /usr/local/bin/python3.12
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9004520Z Creating virtual environment at: .venv
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9092310Z Resolved 47 packages in 5ms
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9678650Z Downloading pygments (1.2MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9823590Z Downloading pandas (9.6MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9825440Z Downloading pyarrow (34.7MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9826740Z Downloading pillow (4.6MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9827310Z Downloading pydeck (10.9MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9827760Z Downloading numpy (5.2MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9828700Z Downloading plotly (9.2MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9830540Z Downloading streamlit (9.9MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:44.9855500Z Downloading duckdb (16.8MiB)
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:45.3778540Z  Downloaded pygments
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:45.6409290Z  Downloaded pillow
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:45.8720430Z  Downloaded numpy
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.0744370Z  Downloaded plotly
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.1031430Z  Downloaded streamlit
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.1056410Z  Downloaded pydeck
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.1601960Z  Downloaded pandas
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.1618470Z  Downloaded duckdb
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.3709250Z  Downloaded pyarrow
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.3713000Z Prepared 40 packages in 1.45s
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5152880Z Installed 40 packages in 141ms
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5157750Z  + altair==6.3.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5159010Z  + anyio==4.15.1
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5173950Z  + attrs==26.1.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5195090Z  + certifi==2026.10.19
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5197040Z  + charset-normalizer==3.5.2
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5199230Z  + click==8.5.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5199730Z  + duckdb==2.0.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5199970Z  + h11==0.16.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5201030Z  + idna==3.20
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5201340Z  + iniconfig==2.3.1
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5203230Z  + itsdangerous==2.2.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5205620Z  + jinja2==3.1.6
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5208150Z  + jsonschema==4.26.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5210470Z  + jsonschema-specifications==2025.9.1
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5212050Z  + markupsafe==3.0.4
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5212330Z  + narwhals==2.27.1
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5213910Z  + numpy==2.5.4
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5215040Z  + packaging==26.3
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5215460Z  + pandas==3.0.6
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5216130Z  + pillow==12.3.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5216720Z  + plotly==7.1.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5217080Z  + pluggy==1.7.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5217370Z  + protobuf==7.36.2
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5218040Z  + psutil==7.2.2
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5218380Z  + pyarrow==26.0.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5218950Z  + pydeck==0.9.3
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5219280Z  + pygments==2.21.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5220010Z  + pytest==9.1.1
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5220580Z  + python-dateutil==2.9.0.post0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5220930Z  + python-multipart==0.0.32
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5221390Z  + referencing==0.37.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5221810Z  + requests==2.34.2
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5223970Z  + rpds-py==2026.9.1
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5224250Z  + six==1.17.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5228350Z  + starlette==1.9.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5228750Z  + streamlit==1.66.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5229200Z  + typing-extensions==4.16.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5229590Z  + urllib3==2.8.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5229990Z  + uvicorn==0.54.0
+README setup (macos-latest)	Install locked project environment	2026-12-03T23:27:46.5230340Z  + websockets==17.3
+README setup (macos-latest)	Validate the committed snapshot	﻿2026-12-03T23:27:46.5466380Z ##[group]Run uv run python -c "from src.config import MANIFEST; from src.loader import validate; print(validate(MANIFEST)['dataset_revision'])"
+README setup (macos-latest)	Validate the committed snapshot	2026-12-03T23:27:46.5467330Z ^[[36;1muv run python -c "from src.config import MANIFEST; from src.loader import validate; print(validate(MANIFEST)['dataset_revision'])"^[[0m
+README setup (macos-latest)	Validate the committed snapshot	2026-12-03T23:27:46.5499860Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+README setup (macos-latest)	Validate the committed snapshot	2026-12-03T23:27:46.5500250Z ##[endgroup]
+README setup (macos-latest)	Validate the committed snapshot	2026-12-03T23:27:48.4298330Z 3608dd05ef0e086dd49c52cfcc6c184d8b8d3d64aaa36cbdb5dd5014ef588568
+README setup (macos-latest)	Run the README test command	﻿2026-12-03T23:27:48.5018610Z ##[group]Run uv run pytest -q
+README setup (macos-latest)	Run the README test command	2026-12-03T23:27:48.5018890Z ^[[36;1muv run pytest -q^[[0m
+README setup (macos-latest)	Run the README test command	2026-12-03T23:27:48.5050900Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+README setup (macos-latest)	Run the README test command	2026-12-03T23:27:48.5051270Z ##[endgroup]
+README setup (macos-latest)	Run the README test command	2026-12-03T23:28:10.0346930Z ........................................................................ [ 81%]
+README setup (macos-latest)	Run the README test command	2026-12-03T23:28:11.2577230Z ................                                                         [100%]
+README setup (macos-latest)	Run the README test command	2026-12-03T23:28:11.2583250Z 88 passed in 21.69s
+README setup (macos-latest)	Start the app and check HTTP health	﻿2026-12-03T23:28:11.4614160Z ##[group]Run uv run python scripts/smoke_server.py
+README setup (macos-latest)	Start the app and check HTTP health	2026-12-03T23:28:11.4614700Z ^[[36;1muv run python scripts/smoke_server.py^[[0m
+README setup (macos-latest)	Start the app and check HTTP health	2026-12-03T23:28:11.4662450Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+README setup (macos-latest)	Start the app and check HTTP health	2026-12-03T23:28:11.4662920Z ##[endgroup]
+README setup (macos-latest)	Start the app and check HTTP health	2026-12-03T23:28:12.6536070Z {"port": 49209, "http_startup_seconds": 0.6893057500000026, "health": "ok", "root_status": 200}
+README setup (macos-latest)	Complete job	﻿2026-12-03T23:28:12.6697200Z Cleaning up orphan processes
+README setup (windows-latest)	Set up job	﻿2026-12-03T23:27:38.3792863Z Current runner version: '2.338.2'
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3852674Z ##[group]Runner Image Provisioner
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3853505Z Hosted Compute Agent
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3854057Z Version: 20261111.635
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3854647Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3855335Z Build Date: 2026-11-11T01:49:01Z
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3856014Z Worker ID: {cbefd996-23ba-4264-9969-3a1876b86f50}
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3856677Z Region: northcentralus
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3857193Z Cloud: Azure
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3857749Z ##[endgroup]
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3859038Z ##[group]Operating System
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3859663Z Microsoft Windows Server 2025
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3860212Z 10.0.26100
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3860662Z Datacenter
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3861140Z ##[endgroup]
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3861620Z ##[group]Runner Image
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3862200Z Image: windows-2025-vs2026
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3862752Z Version: 20261123.321.1
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3863893Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3865972Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3866964Z ##[endgroup]
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3867995Z ##[group]GITHUB_TOKEN Permissions
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3869876Z Contents: read
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3870375Z Metadata: read
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3870844Z ##[endgroup]
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3873402Z Secret source: Actions
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3874228Z Cache mode: write
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.3874982Z Prepare workflow directory
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.4227669Z Prepare all required actions
+README setup (windows-latest)	Set up job	2026-12-03T23:27:38.4288645Z Complete job name: README setup (windows-latest)
+README setup (windows-latest)	Clone using platform-default line endings	﻿2026-12-03T23:27:38.5688932Z ##[group]Run if [ "$RUNNER_OS" = "Windows" ]; then
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5690028Z ^[[36;1mif [ "$RUNNER_OS" = "Windows" ]; then^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5690765Z ^[[36;1m  git config --global core.autocrlf true^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5691566Z ^[[36;1mfi^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5692273Z ^[[36;1mgit clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" checkout^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5693178Z ^[[36;1mcd checkout^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5693696Z ^[[36;1mgit fetch origin "$GITHUB_SHA"^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5694385Z ^[[36;1mgit checkout --detach "$GITHUB_SHA"^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5695134Z ^[[36;1mgit config --show-origin --get core.autocrlf || true^[[0m
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5774186Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:38.5774908Z ##[endgroup]
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:39.4884226Z Cloning into 'checkout'...
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.3138863Z From https://github.com/mumaniu3/dso576-project-T10
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.3140208Z  * branch            545e5277bf4264ea36600c10306d353c6cb96063 -> FETCH_HEAD
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.5555700Z HEAD is now at 545e527 Preserve snapshot hashes on Windows clones and verify README setup
+README setup (windows-latest)	Clone using platform-default line endings	2026-12-03T23:27:41.5937062Z file:C:/Users/runneradmin/.gitconfig	true
+README setup (windows-latest)	Install uv	﻿2026-12-03T23:27:41.6150172Z ##[group]Run python -m pip install uv
+README setup (windows-latest)	Install uv	2026-12-03T23:27:41.6150531Z ^[[36;1mpython -m pip install uv^[[0m
+README setup (windows-latest)	Install uv	2026-12-03T23:27:41.6158967Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+README setup (windows-latest)	Install uv	2026-12-03T23:27:41.6159606Z ##[endgroup]
+README setup (windows-latest)	Install uv	2026-12-03T23:27:50.5215838Z Collecting uv
+README setup (windows-latest)	Install uv	2026-12-03T23:27:50.7642812Z   Downloading uv-0.13.12-py3-none-win_amd64.whl.metadata (11 kB)
+README setup (windows-latest)	Install uv	2026-12-03T23:27:51.0140918Z Downloading uv-0.13.12-py3-none-win_amd64.whl (15.8 MB)
+README setup (windows-latest)	Install uv	2026-12-03T23:27:51.4949850Z    ---------------------------------------- 15.8/15.8 MB 41.5 MB/s  0:00:00
+README setup (windows-latest)	Install uv	2026-12-03T23:27:55.2687466Z Installing collected packages: uv
+README setup (windows-latest)	Install uv	2026-12-03T23:27:55.5560373Z Successfully installed uv-0.13.12
+README setup (windows-latest)	Install locked project environment	﻿2026-12-03T23:27:55.6325105Z ##[group]Run uv sync --locked --python 3.12
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:55.6325474Z ^[[36;1muv sync --locked --python 3.12^[[0m
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:55.6334799Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:55.6336375Z ##[endgroup]
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.2745068Z Using CPython 3.12.10 interpreter at: C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.2746670Z Creating virtual environment at: .venv
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.5607211Z Resolved 47 packages in 1ms
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.7897536Z Downloading pydeck (10.9MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8082217Z Downloading plotly (9.2MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8128150Z Downloading streamlit (9.9MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8145458Z Downloading pillow (6.9MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8158699Z Downloading pygments (1.2MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8159333Z Downloading numpy (12.0MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8159817Z Downloading pandas (9.2MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.8379479Z Downloading duckdb (14.7MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:27:56.9090946Z Downloading pyarrow (27.2MiB)
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:04.8233028Z  Downloaded pygments
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:07.4384290Z  Downloaded pillow
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:07.6488426Z  Downloaded pydeck
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:07.6836838Z  Downloaded numpy
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:07.7065263Z  Downloaded streamlit
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:08.7032925Z  Downloaded duckdb
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.1803363Z  Downloaded pandas
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.2106664Z  Downloaded plotly
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.2487801Z  Downloaded pyarrow
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.2521929Z Prepared 43 packages in 13.68s
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.2548133Z warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.2549637Z          If the cache and target directories are on different filesystems, hardlinking may not be supported.
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:10.2550640Z          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2531416Z Installed 43 packages in 2.00s
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2532499Z  + altair==6.3.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2532687Z  + anyio==4.15.1
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2533652Z  + attrs==26.1.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2535047Z  + certifi==2026.10.19
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2535725Z  + charset-normalizer==3.5.2
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2536731Z  + click==8.5.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2538091Z  + colorama==0.4.6
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2538776Z  + duckdb==2.0.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2540263Z  + h11==0.16.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2540528Z  + idna==3.20
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2542673Z  + iniconfig==2.3.1
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2543062Z  + itsdangerous==2.2.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2543681Z  + jinja2==3.1.6
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2545221Z  + jsonschema==4.26.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2545885Z  + jsonschema-specifications==2025.9.1
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2546490Z  + markupsafe==3.0.4
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2547347Z  + narwhals==2.27.1
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2547604Z  + numpy==2.5.4
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2549234Z  + packaging==26.3
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2549513Z  + pandas==3.0.6
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2552357Z  + pillow==12.3.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2552601Z  + plotly==7.1.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2553584Z  + pluggy==1.7.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2553943Z  + protobuf==7.36.2
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2554519Z  + psutil==7.2.2
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2555268Z  + pyarrow==26.0.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2556059Z  + pydeck==0.9.3
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2556255Z  + pygments==2.21.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2557345Z  + pytest==9.1.1
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2558625Z  + python-dateutil==2.9.0.post0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2559255Z  + python-multipart==0.0.32
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2560525Z  + referencing==0.37.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2561274Z  + requests==2.34.2
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2562417Z  + rpds-py==2026.9.1
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2563903Z  + six==1.17.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2564310Z  + starlette==1.9.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2564910Z  + streamlit==1.66.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2565500Z  + typing-extensions==4.16.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2565742Z  + tzdata==2026.5
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2567026Z  + urllib3==2.8.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2567713Z  + uvicorn==0.54.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2570905Z  + watchdog==6.0.0
+README setup (windows-latest)	Install locked project environment	2026-12-03T23:28:12.2571111Z  + websockets==17.3
+README setup (windows-latest)	Validate the committed snapshot	﻿2026-12-03T23:28:12.2903855Z ##[group]Run uv run python -c "from src.config import MANIFEST; from src.loader import validate; print(validate(MANIFEST)['dataset_revision'])"
+README setup (windows-latest)	Validate the committed snapshot	2026-12-03T23:28:12.2905191Z ^[[36;1muv run python -c "from src.config import MANIFEST; from src.loader import validate; print(validate(MANIFEST)['dataset_revision'])"^[[0m
+README setup (windows-latest)	Validate the committed snapshot	2026-12-03T23:28:12.2914693Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+README setup (windows-latest)	Validate the committed snapshot	2026-12-03T23:28:12.2914965Z ##[endgroup]
+README setup (windows-latest)	Validate the committed snapshot	2026-12-03T23:28:15.8624262Z 3608dd05ef0e086dd49c52cfcc6c184d8b8d3d64aaa36cbdb5dd5014ef588568
+README setup (windows-latest)	Run the README test command	﻿2026-12-03T23:28:15.9690135Z ##[group]Run uv run pytest -q
+README setup (windows-latest)	Run the README test command	2026-12-03T23:28:15.9690412Z ^[[36;1muv run pytest -q^[[0m
+README setup (windows-latest)	Run the README test command	2026-12-03T23:28:15.9698860Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+README setup (windows-latest)	Run the README test command	2026-12-03T23:28:15.9699121Z ##[endgroup]
+README setup (windows-latest)	Run the README test command	2026-12-03T23:28:34.8559202Z ........................................................................ [ 81%]
+README setup (windows-latest)	Run the README test command	2026-12-03T23:28:37.4900771Z ................                                                         [100%]
+README setup (windows-latest)	Run the README test command	2026-12-03T23:28:37.4901120Z 88 passed in 19.87s
+README setup (windows-latest)	Start the app and check HTTP health	﻿2026-12-03T23:28:37.7808332Z ##[group]Run uv run python scripts/smoke_server.py
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:37.7808656Z ^[[36;1muv run python scripts/smoke_server.py^[[0m
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:37.7817035Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:37.7817328Z ##[endgroup]
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1410309Z {"port": 56807, "http_startup_seconds": 1.2313932999999793, "health": "ok", "root_status": 200}
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1411260Z 2026-12-03 23:28:38.724 Uvicorn server started on 127.0.0.1:56807
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1411610Z 
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1411831Z   You can now view your Streamlit app in your browser.
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1412107Z 
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1412608Z   URL: http://127.0.0.1:56807
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1412829Z 
+README setup (windows-latest)	Start the app and check HTTP health	2026-12-03T23:28:39.1412879Z 
+README setup (windows-latest)	Complete job	﻿2026-12-03T23:28:39.1790381Z Cleaning up orphan processes
