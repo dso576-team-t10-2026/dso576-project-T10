@@ -1,0 +1,46 @@
+name: Fresh clone setup
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme-setup:
+    name: README setup (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Clone using platform-default line endings
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            git config --global core.autocrlf true
+          fi
+          git clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" checkout
+          cd checkout
+          git fetch origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          git config --show-origin --get core.autocrlf || true
+      - name: Install uv
+        run: python -m pip install uv
+      - name: Install locked project environment
+        working-directory: checkout
+        run: uv sync --locked --python 3.12
+      - name: Validate the committed snapshot
+        working-directory: checkout
+        run: uv run python -c "from src.config import MANIFEST; from src.loader import validate; print(validate(MANIFEST)['dataset_revision'])"
+      - name: Run the README test command
+        working-directory: checkout
+        run: uv run pytest -q
+      - name: Start the app and check HTTP health
+        working-directory: checkout
+        run: uv run python scripts/smoke_server.py

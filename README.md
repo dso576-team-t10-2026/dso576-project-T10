@@ -12,7 +12,7 @@ Select regions, assumed input/output tokens per request, monthly requests and an
 
 In Compare, use **Pin configurations for Sensitivity** to choose up to ten configurations from the full filtered shortlist, including rows on other pages or outside the cheapest ten. Sensitivity then charts exactly those configurations using the current workload. Pins remain selected across Compare pages and workload changes while they remain eligible. A message explains when changed filters remove a pin. Clear all pins to restore the default cheapest-ten chart. Different pricing contexts remain separate configurations.
 
-The local MVP adds these decision views to the professor’s starting build. **Deployment status:** these additions are verified locally; public deployment of this revision has not been verified. The supplied case PDFs and video document the earlier live interface. Publish this revision and check the public link before submission; see [submission checks](submission-checklist.md).
+The team extends the professor's starting build with distinct-label counts, exact cost breakdowns, active-volume markers, budget lines and markers, numeric Sensitivity results, answer-length scenarios and candidate pinning.
 
 The parser also recognizes the exact publisher labels **Input Token Count** and **Output Token Count** (feedback R3.1). Count-labelled pairs remain separate from other publisher label families even when their prices match. Compare shows both price dimensions; publisher details retain the exact input/output rate codes and source row IDs. The six recovered model/region configurations and before/after checks are recorded in [the R3.1 verification](reports/r3-1-token-count-aliases.md).
 
@@ -26,14 +26,25 @@ A distinct label is not a verified unique model ID. Serving scope may be unspeci
 
 ## Run on a laptop
 
-Open a terminal in the team repository folder, then run each command separately:
+These instructions apply to **Windows PowerShell and macOS Terminal**. Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/) first, then open a new terminal so both commands are available. Python 3.11 or newer is required; uv can download a compatible Python automatically. Python 3.12 is used by the fresh-clone CI check.
+
+For a fresh copy, run each command separately:
+
+```text
+git clone https://github.com/mumaniu3/dso576-project-T10.git
+cd dso576-project-T10
+```
+
+From that repository folder, run:
 
 ```text
 uv sync --locked
 uv run streamlit run app.py
 ```
 
-Keep the terminal running while using the app; press Ctrl+C to stop it. Only the repository files and its own environment are needed.
+Open the Local URL printed in the terminal (normally http://localhost:8501). Keep the terminal running while using the app; press Ctrl+C to stop it. Only the repository files and its own environment are needed. No AWS account, credentials, raw-data download or course environment is needed.
+
+The committed snapshot is checked against its SHA-256 hashes. `.gitattributes` keeps its JSON files in LF form even with Git for Windows' default `core.autocrlf=true`; keep that file in the clone and do not edit the snapshot's files by hand. Changing line-ending settings globally is unnecessary.
 
 ## Reproduce validation
 
@@ -68,11 +79,11 @@ The package tool includes the reviewed working-tree files, including uncommitted
 
 ## Team evidence
 
-- `validation.md` and `validation.pdf`: current team validation; embedded case PDFs remain as supplied.
-- `cases/`: Elena, Marta, Sophie and Amy case PDFs, with hashes confirming unchanged imports. Sophie’s supplied pages have not been corrected or rewritten.
+- `validation.md` and `validation.pdf`: team design, cases, results, and tests.
+- `cases/`: Elena, Marta, Sophie and Amy case material, with hashes recorded in `cases/manifest.json`.
 - `reports/independent-numbers.json`: current independent count and price checks.
 - `reports/test-results.txt`: current full-suite result and scope.
 - `reports/validation.md`: historical starting-build report, retained as history rather than presented as current team evidence.
 - `change-requests.md`: request status, including improvements built in this revision and remaining work.
 
-The app and video must be accessible without signing in. Keep the live app available until December 16, as required by the MVP handout.
+The final live app must run the submitted code and data without signing in. Keep it running and unchanged until the team receives its grade by email, December 16 at the latest.

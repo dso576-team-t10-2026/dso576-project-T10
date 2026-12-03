@@ -1,2 +1,7 @@
 # Preserve PDF bytes and disable text whitespace/line-ending handling.
 *.pdf binary
+
+# R1.2: these published snapshot bytes are verified by SHA-256 on every startup.
+# Git for Windows must not rewrite LF JSON files to CRLF during checkout.
+/data/snapshot/*.json text eol=lf
+*.parquet binary
