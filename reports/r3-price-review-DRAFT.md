@@ -15,8 +15,8 @@ Of the 399 candidate rate rows:
 | TwelveLabs Pegasus output rates | 77 | The corresponding source inputs are priced in video seconds, outside the app's paired text-token workload. |
 | Region-labelled text rates | 18 | Nine input/output pairs for three already-listed Claude model labels across three regions; price labels include the region and the current parser excludes them. |
 | Latency-optimized rates | 6 | Three input/output pairs; decide whether this pricing context belongs in the stated scope and explain it. |
-| Unpaired Amazon input rates | 13 | No displayed paired configuration; review the original output records before deciding whether each is a valid omission. |
-| Mixed-label Claude rates | 2 | One Claude 3.5 Sonnet input/output candidate pair in us-gov-west-1 uses different label styles; verify context and pairability. |
+| Unpaired Amazon input rates | 13 | No standard on-demand output token rate was found under the same source model and region. One Nova Lite example has batch output only; one Nova Pro example has flex/priority outputs only. These input prices are not displayed; check publisher records for alternative aliases before concluding that no standard output exists. |
+| Mixed-label Claude rates | 2 | One Claude 3.5 Sonnet pair in us-gov-west-1 uses `InputTokenCount` and `Million Response Tokens`; source prices are $3.60 and $18.00 per million. Verify model identity and context before pairing. |
 
 These are disjoint review buckets for the candidate set, not a final valid-omission total. The candidate groups do not resolve whether every record is valid, in scope, or pairable. The candidate filters also do not guarantee that other label patterns, price units, or missing descriptors have been found. The professor's R3.3 requires a complete count of valid standard uncached prices that the app does not read, distinguishing models absent altogether from prices for models that do appear. The app's on-screen warning describes omitted long-context pricing; a complete report or code fix is still required.
 
