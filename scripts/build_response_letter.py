@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate
+from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate
 from scripts.build_validation import inline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,9 +27,7 @@ def main():
         if not block: continue
         if block.startswith('# '): flow.append(Paragraph(inline(block[2:]),title))
         elif block.startswith('## '): flow.append(Paragraph(inline(block[3:]),section))
-        elif block.startswith('### '):
-            if block.startswith('### R7.'): flow.append(PageBreak())
-            flow.append(Paragraph(inline(block[4:]),heading))
+        elif block.startswith('### '): flow.append(Paragraph(inline(block[4:]),heading))
         else: flow.append(KeepTogether([Paragraph(inline(block.replace('\n',' ')),body)]))
     def footer(canvas, doc):
         canvas.setFillColor(colors.HexColor('#666666')); canvas.setFont('Helvetica', 8)
