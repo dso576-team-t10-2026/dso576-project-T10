@@ -22,6 +22,7 @@ def main():
     query = f"""SELECT {columns}, first(model_normalized) AS model,
        CASE WHEN lower(trim(price_dimension_raw)) IN ('input token count','output token count')
             THEN 'Token Count' ELSE '' END AS publisher_dimension_family,
+       CASE WHEN trim(model_raw) = '' THEN model_normalized ELSE '' END AS inferred_model,
        count_if(token_direction='input') AS ni, count_if(token_direction='output') AS no,
        first(raw_attributes) FILTER (WHERE token_direction='input') AS input_raw,
        first(raw_attributes) FILTER (WHERE token_direction='output') AS output_raw,
@@ -32,7 +33,7 @@ def main():
        AND token_direction IN ('input','output')
        AND lower(service_tier_raw) IN ('','standard','global-standard')
        AND lower(feature_raw) IN ('','on-demand inference')
-       GROUP BY {columns}, publisher_dimension_family HAVING ni=1 AND no=1"""
+       GROUP BY {columns}, publisher_dimension_family, inferred_model HAVING ni=1 AND no=1"""
     with duckdb.connect(config={'threads':1}) as db:
         data=db.execute(query,[str(path)]).fetchdf().to_dict('records')
         stored_rows=db.execute('SELECT count(*) FROM read_parquet(?)',[str(path)]).fetchone()[0]
@@ -81,8 +82,8 @@ def main():
         amy_saving_usd=str(amount(gemma,1000,1000,1000)-amount(gemma,1000,250,1000)),
         amy_saving_percent=str((amount(gemma,1000,1000,1000)-amount(gemma,1000,250,1000))/amount(gemma,1000,1000,1000)*100),
         scope='Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices.')
-    assert output['us_east_configurations']==170
-    assert output['eu_pair_configurations']==225
+    assert output['us_east_configurations']==173
+    assert output['eu_pair_configurations']==231
     assert Decimal(output['voxtral_default_monthly_usd'])==Decimal('.08')
     assert [Decimal(x['total_usd']) for x in output['amy']]==[Decimal('.0725'),Decimal('.095'),Decimal('.14')]
     dest=ROOT/'reports/independent-numbers.json'

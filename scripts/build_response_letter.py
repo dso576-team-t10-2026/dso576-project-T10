@@ -20,14 +20,22 @@ def main():
     title = ParagraphStyle('LetterTitle', parent=sheet['Title'], fontName='Helvetica-Bold', fontSize=16, leading=19, spaceAfter=12)
     section = ParagraphStyle('LetterSection', parent=sheet['Heading2'], fontName='Helvetica-Bold', fontSize=12, leading=15, spaceBefore=10, spaceAfter=6, keepWithNext=True)
     heading = ParagraphStyle('LetterItem', parent=sheet['Heading3'], fontName='Helvetica-Bold', fontSize=10, leading=13, spaceBefore=8, spaceAfter=5, keepWithNext=True)
-    body = ParagraphStyle('LetterBody', parent=sheet['BodyText'], fontName='Helvetica', fontSize=10, leading=14, spaceAfter=8)
+    body = ParagraphStyle('LetterBody', parent=sheet['BodyText'], fontName='Helvetica', fontSize=9.5, leading=13, spaceAfter=7)
     flow=[]
-    for block in text.strip().split('\n\n'):
-        block=block.strip()
+    blocks = [b.strip() for b in text.strip().split('\n\n') if b.strip()]
+    index = 0
+    while index < len(blocks):
+        block = blocks[index]
+        index += 1
         if not block: continue
         if block.startswith('# '): flow.append(Paragraph(inline(block[2:]),title))
         elif block.startswith('## '): flow.append(Paragraph(inline(block[3:]),section))
-        elif block.startswith('### '): flow.append(Paragraph(inline(block[4:]),heading))
+        elif block.startswith('### '):
+            item = [Paragraph(inline(block[4:]), heading)]
+            if index < len(blocks) and not blocks[index].startswith('#'):
+                item.append(Paragraph(inline(blocks[index].replace('\n',' ')), body))
+                index += 1
+            flow.append(KeepTogether(item))
         else: flow.append(KeepTogether([Paragraph(inline(block.replace('\n',' ')),body)]))
     def footer(canvas, doc):
         canvas.setFillColor(colors.HexColor('#666666')); canvas.setFont('Helvetica', 8)

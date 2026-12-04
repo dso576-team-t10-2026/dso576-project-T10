@@ -1,7 +1,7 @@
 {
-  "dataset_revision": "fe19f087a57a6d4ece73eca109d3af0941cc3d3ee4b1f46fee22635faff6cbd1",
+  "dataset_revision": "4cd4dc6e9fa0eb1b7b009f4fe357b06d108cb48d70253b0ffdf1cd31e00d283e",
   "stored_price_rows": 20341,
-  "complete_configurations_all_regions": 2223,
+  "complete_configurations_all_regions": 2255,
   "recovered_count_label_configurations": [
     {
       "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
@@ -46,9 +46,9 @@
       "monthly_usd_at_1000_requests_and_1000_tokens_each": "19.8000000000"
     }
   ],
-  "us_east_configurations": 170,
-  "us_east_distinct_model_labels": 115,
-  "eu_pair_configurations": 225,
+  "us_east_configurations": 173,
+  "us_east_distinct_model_labels": 118,
+  "eu_pair_configurations": 231,
   "voxtral_default_monthly_usd": "0.0800000000",
   "elena_gemma_monthly_usd": "0.1200000000",
   "elena_difference_usd": "0.0400000000",
@@ -128,7 +128,7 @@
     {
       "requests": 10000,
       "monthly_usd": "0.8000000000",
-      "configurations_within_5_usd": 33
+      "configurations_within_5_usd": 34
     },
     {
       "requests": 50000,

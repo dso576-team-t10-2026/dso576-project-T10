@@ -7,7 +7,7 @@
       "quarantine": 0,
       "exact_duplicate_removed": 0,
       "reasons": {
-        "unrecognized_dimension": 4252,
+        "unrecognized_dimension": 4230,
         "unsupported_unit": 1431,
         "commitment": 1242
       },
@@ -44,7 +44,7 @@
       "reasons": {
         "unrecognized_dimension": 3848,
         "unsupported_unit": 835,
-        "missing_model": 854,
+        "missing_model": 810,
         "commitment": 122
       },
       "columns": [
@@ -87,7 +87,7 @@
     }
   },
   "status_counts": {
-    "retained_noncomparable": 8212,
-    "comparison_eligible": 12129
+    "retained_noncomparable": 8149,
+    "comparison_eligible": 12192
   }
 }

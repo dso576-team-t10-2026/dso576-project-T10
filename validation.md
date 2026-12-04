@@ -1,3 +1,5 @@
+> **Proposed pricing branch, not the final live release:** App data on this branch changes default and case counts. The existing live screenshots and PDF were captured from team main at dataset revision `fe19f087`, not this branch. Recheck the live deployment, replace affected screenshots, update the cases and rebuild this PDF before using the proposed branch for final submission.
+
 > **Team completion status:** R1 deployment/setup and R8 corrections are verified below. The price-coverage review, tool comparison, mutation demonstrations, full hardening report, optional-item decisions and final video remain separate team work. This PDF is the updated R1/R8 integration copy; the team must finish those sections before submission.
 
 # Team T10 — AWS Bedrock Model Cost Comparison
