@@ -1,5 +1,5 @@
 {
-  "pages": 17,
+  "pages": 22,
   "case_pages": {
     "elena.pdf": [
       4,
@@ -7,21 +7,21 @@
     ],
     "marta.pdf": [
       8,
-      9
+      10
     ],
     "sophie.pdf": [
-      10,
-      12
+      11,
+      15
     ],
     "amy.pdf": [
-      13,
-      15
+      16,
+      18
     ]
   },
-  "case_text_preserved": true,
-  "sophie_source_sha256": "ab7f5449a23529078d6c60a1c94033e34a72b0cb119f6aa332a97458ab614543",
-  "embedded_images": 12,
-  "links": 40,
+  "case_text_preserved_from_case_pdfs": true,
+  "sophie_source_sha256": "5f9c629acc5982cbb5b91c21c9651580ebeb365cf1ca75dcb918d8d2b820cd0c",
+  "embedded_images": 9,
+  "links": 37,
   "outline": [
     [
       1,
@@ -45,30 +45,23 @@
     ],
     [
       2,
-      "Sophie: rollout budget (as supplied)",
-      10
+      "Sophie: rollout budget",
+      11
     ],
     [
       2,
       "Amy: answer length",
-      13
-    ],
-    [
-      1,
-      "3. Numbers",
       16
     ],
     [
       1,
-      "4. Tests",
-      17
+      "3. Results",
+      19
+    ],
+    [
+      1,
+      "4. Tests and hardening",
+      21
     ]
-  ],
-  "case_renderings_identical": {
-    "elena.pdf": true,
-    "marta.pdf": true,
-    "sophie.pdf": true,
-    "amy.pdf": true
-  },
-  "generated_text_within_page_bounds": true
+  ]
 }

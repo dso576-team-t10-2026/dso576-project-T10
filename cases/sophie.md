@@ -16,7 +16,7 @@ The original case cites [AWS invocation logging](https://docs.aws.amazon.com/bed
 
 Use the live address in the root README. Select `us-east-1`, 1,000 input tokens/request, 1,000 output tokens/request, a maximum monthly budget of $5, and Sensitivity volumes `10000, 25000, 50000, 100000` (no thousands separators).
 
-At 10,000 requests/month, the merged local snapshot has 33 eligible configurations; verify this count on the final live app. Voxtral Mini 1.0 costs $0.80/month and Gemma 3 4B costs $1.20/month. At 50,000 requests/month, only two configurations remain, both Voxtral Mini 1.0 at $4.00/month. They have different tier contexts, and represent one model label, not two different models.
+At 10,000 requests/month, the final live app has 33 eligible configurations. Voxtral Mini 1.0 costs $0.80/month and Gemma 3 4B costs $1.20/month. At 50,000 requests/month, only two configurations remain, both Voxtral Mini 1.0 at $4.00/month. They have different tier contexts, and represent one model label, not two different models.
 
 ![Figure 1. Live pilot inputs and results: 10,000 monthly requests and a $5 budget.](../screenshots/final/sophie-pilot.png)
 
@@ -32,7 +32,7 @@ Sensitivity retains the base-case configurations at each scenario volume instead
 
 **Arithmetic cross-check.** Voxtral's displayed input and output rates are each $0.04 per million tokens. With 1,000 tokens of each per request, `(1000 * 0.04 + 1000 * 0.04) / 1000000 = 0.00008` USD/request. Therefore 10,000, 50,000 and 100,000 requests cost $0.80, $4.00 and $8.00. The $5 threshold is `5 / 0.00008 = 62500` requests, at these fixed assumptions. At 50,000 requests, $1.00 headroom buys 12,500 further requests at that rate. This arithmetic checks the displayed rates, not the completeness or current validity of AWS's catalog; the original-data audit belongs in validation part 3.
 
-**Who is included?** Each row is a pricing configuration with a complete input/output pair, not a unique model or a customer. The app limits the comparison to supported standard, uncached, non-batch, non-provisioned contexts. The local count drops from 33 configurations at 10,000 requests to two at 50,000; verify both on the final live app. Both remaining rows are Voxtral Mini 1.0. Listing a price does not establish account access, current lifecycle status, capacity or quotas.
+**Who is included?** Each row is a pricing configuration with a complete input/output pair, not a unique model or a customer. The app limits the comparison to supported standard, uncached, non-batch, non-provisioned contexts. The live count drops from 33 configurations at 10,000 requests to two at 50,000. Both remaining rows are Voxtral Mini 1.0. Listing a price does not establish account access, current lifecycle status, capacity or quotas.
 
 **What else matters?** Actual request/token volumes, answer usefulness, latency, model lifecycle, account access, quotas, and the dated snapshot can change the choice. A production decision needs those checks outside the price file. No new usage or answer-quality experiment was conducted for this case.
 

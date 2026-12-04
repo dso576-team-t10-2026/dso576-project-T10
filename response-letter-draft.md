@@ -6,19 +6,19 @@
 
 ### R1. Deploy the final app and use it for the hand-in
 
-**R1.1(a) — Outstanding.** The current README address did not open an app in our December 3 check. After deployment, open the final README address without signing in, compare its default screen, code/data revision and all opening results with the submitted app, and record the results here. Do not claim the link works until it has been checked.
+**R1.1(a) — Done.** The README now links to https://dso576-t10-final.streamlit.app/, deployed from the organization repository main/app.py on Python 3.12. It opened without signing in in private Safari. The default inputs, Compare/Sensitivity screens, 170 configurations, 115 labels, Voxtral $0.08 and Gemma $0.12 agree with the submitted code/snapshot. See `reports/r1-r8-verification.md`, `reports/live-captures.json` and validation pages 5 and 19–20.
 
-**R1.1(b) — Outstanding.** The editable case sources are in `cases/`. Their final screenshot paths are specified, but the final live captures have not been supplied. After deployment, take each screenshot on the final live app with selections visible and read every decision number from that app. Rebuild the cases and `validation.pdf`; record the final pages here.
+**R1.1(b) — Done.** All nine screenshots were replaced with captures from the final live app, with relevant inputs visible and decisive values read directly from the app. This includes Amy's live 500/250-output totals $0.0950/$0.0725. Validation cases: Elena pages 4–7, Marta 8–10, Sophie 11–15 and Amy 16–18. `reports/live-captures.json` records observed results, timestamps and hashes; the PDF build verifies them. All final pages were rendered and visually inspected.
 
-**R1.2 — Partly verified.** `.gitattributes` preserves the snapshot JSON files with LF line endings and Parquet bytes; original CSVs are protected from text conversion. `tests/test_windows_checkout.py` checks snapshot hashes after a Windows-style Git checkout. GitHub Actions run [47230964723](https://github.com/dso576-team-t10-2026/dso576-project-T10/actions/runs/47230964723) passed on actual Windows and macOS runners for merged commit `b3244fd`: each fresh checkout validated the snapshot, installed the locked environment, ran the README test command, and started the app for an HTTP health check. Repeat the checks if the final code changes, and include the final run here.
+**R1.2 — Done.** `.gitattributes` fixes the Windows line-ending hash failure and preserves original CSV bytes. README instructions cover prerequisites, fresh clone, locked install, startup and tests. [Run 47230964723](https://github.com/dso576-team-t10-2026/dso576-project-T10/actions/runs/47230964723) tested the final app code/snapshot at b3244fd on real Windows and macOS fresh clones: 99 tests passed on each, snapshot activation passed, health ok and root HTTP 200. Windows explicitly used core.autocrlf=true. Full logs: `reports/r1-fresh-clone-final-ci.txt`; regression: `tests/test_windows_checkout.py`. Later release changes concern documents/captures only.
 
 ### R2. Tell users which listed models they may not be able to start on
 
 **R2.1 — Code updated; live check outstanding.** `app.py` warns that a listed model may be Legacy, past end of life, or unavailable to the account or selected region. Verify the warning beside the list on the deployed app and identify the final screenshot or location.
 
-**R2.2(a) — Source updated; final PDF and live case outstanding.** `cases/elena.md` records the AWS model card and lifecycle guidance checked December 3, 2026: Voxtral Mini 3B 2507 is Legacy, with an end-of-life date of March 30, 2027. The source makes Elena's first-pilot recommendation conditional on account access and suitability. Build the final screenshot-bearing case and identify its PDF page.
+**R2.2(a) — Source and final case PDF updated.** Elena records the December 3, 2026 AWS model-card/lifecycle check, Legacy status and March 30, 2027 end of life. Her first-pilot recommendation is conditional on access and suitability. The lifecycle paragraph and verdict are in validation pages 4 and 7; the live case figures are pages 5–6. R2.1 warning verification remains separately listed above.
 
-**R2.2(b) — Source updated; final PDF and video check outstanding.** `cases/sophie.md` records that the model is speech-to-text focused and Legacy, the date checked and AWS sources. Sophie still postpones unconditional rollout; if her account cannot invoke Voxtral, the price rows do not give her a usable choice. Build and identify the final case page; if the video uses this case, include the same qualification in the video.
+**R2.2(b) — Final case PDF updated; video check outstanding.** Sophie records the dated AWS sources, speech-to-text focus and Legacy status (validation page 11). Her verdict on page 15 still postpones unconditional rollout and explains that unavailable Voxtral rows do not give her a usable choice. If the video uses this case, include the same qualification.
 
 ### R3. Admit the right rows, spell each maker one way, and say which prices are missing
 
@@ -44,9 +44,9 @@
 
 ### R6. Check the main results from the publisher's original file
 
-**R6.1 — Local check completed; final hand-in verification outstanding.** The historical AWS CSVs are in `data/original/`. `uv run python scripts/verify_original_rows.py` checks original file sizes and SHA-256 hashes, metadata and the preserved raw fields of all 20,341 snapshot records against those files. The script imports no app code. Its check establishes raw-record provenance, not correctness or completeness of the app's classifications. Confirm the unchanged original files and command are in the final ZIP and include the actual output in `validation.pdf`.
+**R6.1 — Original-file check completed; final ZIP assembly check outstanding.** The original CSVs are committed in data/original. The command `uv run python scripts/verify_original_rows.py` verified file sizes, SHA-256 hashes, metadata and all 20,341 raw records; zero unmatched records. Actual output is in `reports/r1-r8-original-rows.txt`, summarized in validation page 20. The script imports no app code and establishes raw-record provenance, not classification completeness. The final ZIP owner must confirm these files and command remain included.
 
-**R6.2(a–b) — Local calculations available; live comparisons outstanding.** `scripts/validate_numbers.py` prints the opening prices, Elena's $0.08 and $0.12 prices and $0.04 difference, Sophie's counts, Marta's prices, and Amy's $0.0675 and 48.21% saving. It imports no app code but uses the snapshot's classification and pairing fields; it does not prove catalog coverage. Compare each result with the same final live selection and show both values in the final PDF. Update the check if the final cases change.
+**R6.2(a–b) — Final live comparisons recorded.** The independent commands and side-by-side results for the opening view and every case are in validation pages 19–20. They agree with private-Safari observations, including Elena's $0.04 difference, Sophie's 33/2 counts and $0.80/$4/$8 projections, Marta's two $0.24 prices, and Amy's $0.0675/48.21% saving. Raw independent output: `reports/r1-r8-local-numbers.txt`; live figures and hashes: `reports/live-captures.json`. These checks do not certify the outstanding catalog-coverage review.
 
 ### R7. Record the video on the final live app
 
@@ -54,13 +54,13 @@
 
 ### R8. Correct these statements
 
-**R8.1(a) — Source changed; final check outstanding.** The current README no longer tells the team to deploy as an unfinished task. Confirm its final link and wording after deployment.
+**R8.1(a) — Done.** README has the tested final live URL and no unfinished deployment reminder. Private-Safari access succeeded; see `reports/r1-r8-verification.md`.
 
-**R8.1(b) — Editable source changed; final PDF outstanding.** `cases/sophie.md` identifies the budget-line request as CR-12, matching `change-requests.md`. Rebuild and inspect the final PDF page.
+**R8.1(b) — Done.** Sophie now cites CR-12 for the budget line and markers, matching `change-requests.md`. CR-10 remains the separate withdrawn request. See validation page 15 / Sophie page 5.
 
-**R8.1(c) — Editable source changed; final PDF outstanding.** `cases/sophie.md` removes the historical submission-check note. This does not establish public access; check it after deployment and rebuild the case.
+**R8.1(c) — Done.** The outdated submission/sign-in note was removed from Sophie after the final public app opened without authentication in private Safari. See validation pages 11–15 and the deployment evidence record.
 
-**R8.1(d) — Editable source changed; final PDF outstanding.** `cases/sophie.md` uses literal dollar amounts, and `scripts/build_cases.py` checks their extracted text. Build the screenshot-bearing PDF, render and visually inspect all affected pages before claiming completion.
+**R8.1(d) — Done.** The rebuilt Sophie PDF preserves literal dollar amounts and adjacent prose. The builder checks extracted monetary text; all five final Sophie pages were rendered and visually inspected. See validation pages 11–15, `cases/sophie.pdf` and `cases/manifest.json`.
 
 ## Optional items — team decisions required
 

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / 'response-letter-DRAFT.pdf'
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'response-letter-DRAFT.pdf'
     text = (ROOT / 'response-letter-draft.md').read_text(encoding='utf-8')
     sheet = getSampleStyleSheet()
     title = ParagraphStyle('LetterTitle', parent=sheet['Title'], fontName='Helvetica-Bold', fontSize=16, leading=19, spaceAfter=12)

@@ -18,7 +18,7 @@ Use the README's live link. Select `us-east-1`, 1,000 input tokens/request, 1,00
 
 ![Figure 1. Elena's live inputs, counts, and cheapest rows at the stated workload.](../screenshots/final/elena-compare.png)
 
-The merged local snapshot returns 170 eligible configurations and 115 distinct model labels; these counts must be verified on the final live deployment. Voxtral's two configurations each cost $0.08/month at input/output rates of $0.04/$0.04 per million tokens. Gemma 3 4B's two pricing contexts each cost $0.12/month at $0.04/$0.08 per million. Rows with repeated names preserve separate pricing contexts; they are not evidence of additional distinct models.
+The final live app shows 170 eligible configurations and 115 distinct model labels. Voxtral's two configurations each cost $0.08/month at input/output rates of $0.04/$0.04 per million tokens. Gemma 3 4B's two pricing contexts each cost $0.12/month at $0.04/$0.08 per million. Rows with repeated names preserve separate pricing contexts; they are not evidence of additional distinct models.
 
 ![Figure 2. Final live Sensitivity with identifiable series and the active-volume marker.](../screenshots/final/elena-sensitivity.png)
 

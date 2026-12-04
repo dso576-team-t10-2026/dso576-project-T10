@@ -2,9 +2,9 @@
 
 AI product managers and cloud teams use this app to shortlist model–region pricing configurations, compare assumed workloads and investigate budget or answer-length choices. A low token price is a starting point for evaluation: it does not establish model quality, processing location, account access or the actual AWS bill.
 
-- **[Open the live app](https://t10-live-app-mv3yigjtbnysyuefumang9.streamlit.app/)**
+- **[Open the live app](https://dso576-t10-final.streamlit.app/)**
 - **[Watch the five-minute demo](https://www.youtube.com/watch?v=78k570ANMDo)**
-- **[Read the team validation](validation.pdf)** — Design, Cases, Numbers and Tests.
+- **[Read the team validation](validation.pdf)** — Design, Cases, Results, Tests and hardening.
 
 ## Use the app
 
@@ -58,7 +58,7 @@ uv run python check_amy_cost.py
 uv run python scripts/smoke_server.py
 ```
 
-The first check compares every preserved source record with the unchanged historical AWS CSV files in `data/original/`, including file hashes and metadata. The second independently groups snapshot rows and recalculates prices using the verified original fields. These checks do not establish that all valid prices are included or predict an actual invoice. The server check starts a temporary local server and stops it before exiting.
+The original-row check compares every preserved source record with the unchanged historical AWS CSV files in `data/original/`, including file hashes and metadata. The number check independently groups snapshot rows and recalculates prices using the verified original fields. These checks do not establish that all valid prices are included or predict an actual invoice. The server check starts a temporary local server and stops it before exiting.
 
 To rebuild the PDF and package the current working tree:
 

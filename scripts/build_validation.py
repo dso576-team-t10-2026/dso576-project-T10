@@ -1,4 +1,4 @@
-"""Build the four-section team validation, inserting supplied case pages unchanged."""
+"""Build the four-section team validation, inserting the rebuilt final case pages."""
 from pathlib import Path
 import hashlib
 import json
@@ -91,7 +91,7 @@ def main():
             result.insert_pdf(doc)
             for i,p in enumerate(doc):
                 t=p.get_text()
-                for title in ['3. Numbers','4. Tests']:
+                for title in ['3. Results','4. Tests and hardening']:
                     if title in t:toc.append([1,title,start+i+1])
         result.set_toc(toc)
         result.set_metadata({'title':'Team T10 - final validation','author':'Team T10','subject':'Design, Cases, Results, Tests and hardening'})

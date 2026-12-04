@@ -1,18 +1,43 @@
 {
   "elena.pdf": {
-    "sha256": "41d1e96b105ca072dc0a63122e505cc0e7d00ed759e3d15a67244312d381972a",
-    "preserved_without_editing": true
-  },
-  "amy.pdf": {
-    "sha256": "fe0ec18a4177282a22e57e5f6a2f21da76deca34bd6ee2b526fae84481acdd29",
-    "preserved_without_editing": true
+    "sha256": "9f7ec232d3c92e1c48cf6ac93534dcc5c89051a2d00ef5c8683f855a691bc5b4",
+    "source": "cases/elena.md",
+    "preserved_without_editing": false,
+    "screenshots": [
+      "../screenshots/final/elena-compare.png",
+      "../screenshots/final/elena-sensitivity.png"
+    ],
+    "pages": 4
   },
   "marta.pdf": {
-    "sha256": "802f9580285f733954e3487d71c4564bef3bf7dba23fffcdf61564bd05f60df4",
-    "preserved_without_editing": true
+    "sha256": "8ebe2a359da970fdff048a89fb7bc020394b9d22fa872105d312424f461f9541",
+    "source": "cases/marta.md",
+    "preserved_without_editing": false,
+    "screenshots": [
+      "../screenshots/final/marta-settings.png",
+      "../screenshots/final/marta-results.png"
+    ],
+    "pages": 3
   },
   "sophie.pdf": {
-    "sha256": "ab7f5449a23529078d6c60a1c94033e34a72b0cb119f6aa332a97458ab614543",
-    "preserved_without_editing": true
+    "sha256": "5f9c629acc5982cbb5b91c21c9651580ebeb365cf1ca75dcb918d8d2b820cd0c",
+    "source": "cases/sophie.md",
+    "preserved_without_editing": false,
+    "screenshots": [
+      "../screenshots/final/sophie-pilot.png",
+      "../screenshots/final/sophie-rollout.png",
+      "../screenshots/final/sophie-sensitivity.png"
+    ],
+    "pages": 5
+  },
+  "amy.pdf": {
+    "sha256": "c26c0410e7ea76418c9986aece0d4b138fec7366bbbf1ffd820ebb591c06f453",
+    "source": "cases/amy.md",
+    "preserved_without_editing": false,
+    "screenshots": [
+      "../screenshots/final/amy-baseline.png",
+      "../screenshots/final/amy-output-scenarios.png"
+    ],
+    "pages": 3
   }
 }

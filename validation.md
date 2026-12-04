@@ -1,12 +1,12 @@
-> **Working draft — not ready for submission.** The case PDFs and historical figures below predate the current draft. Recheck the live app, replace all case screenshots, refresh counts and figures, and complete the price coverage review before making the final PDF.
+> **Team completion status:** R1 deployment/setup and R8 corrections are verified below. The price-coverage review, tool comparison, mutation demonstrations, full hardening report, optional-item decisions and final video remain separate team work. This PDF is the updated R1/R8 integration copy; the team must finish those sections before submission.
 
 # Team T10 — AWS Bedrock Model Cost Comparison
 
 Our app helps AI product managers and cloud teams compare published token prices for a defined workload before evaluating a model or deployment. It supports cost screening, budget projections and answer-length scenarios. It does not determine model quality, processing location, account access or the complete AWS bill.
 
-**Live link:** [AWS Bedrock Model Cost Comparison](https://t10-live-app-mv3yigjtbnysyuefumang9.streamlit.app/). **Demo:** [Team T10 five-minute video](https://www.youtube.com/watch?v=78k570ANMDo).
+**Live link:** [AWS Bedrock Model Cost Comparison](https://dso576-t10-final.streamlit.app/). **Demo:** [Team T10 five-minute video](https://www.youtube.com/watch?v=78k570ANMDo).
 
-**Evidence status — November 10, 2026.** The cases reproduce supplied live-app captures. Team enhancements are verified locally and included in this repository; their public deployment has not been verified. The supplied video’s public metadata reports playback OK and a 300-second duration; its full narration and readability have not been reviewed. These limits must be resolved before claiming a fully verified live release.
+**Release evidence — December 3, 2026.** The detailed release record is `reports/r1-r8-verification.md`. Local checks, actual Windows/macOS fresh-clone checks and public live captures are recorded separately. The final case sources are editable Markdown; their PDF build validates the recorded screenshot hashes and live URL. The video is a separately owned deliverable and is not certified by the setup and documentation checks below.
 
 The app uses a committed processed snapshot of the two full Bedrock offer files, not sample rows. Its source publications are October 12 and October 16, 2026. It compares supported standard, uncached token-rate pairs rather than all AWS services or all purchasing options. Snapshot lineage and exclusions are retained with the data.
 
@@ -36,9 +36,9 @@ AWS’s [model-selection guidance](https://docs.aws.amazon.com/wellarchitected/l
 
 An AWS price-table spreadsheet offers transparent manual calculation; our app automates a comparable workload over many supported configurations. Billing tools and invocation logs provide actual usage evidence, which our hypothetical scenarios do not replace. Task evaluations and AWS deployment documentation remain necessary for quality and location decisions.
 
-We considered candidate pinning, per-region model-availability summaries and maximum affordable request capacity. Those remain open in the request log. We added detailed labels and fixed-configuration answer scenarios without pretending to implement a general task-quality ranking. Batch, cached and provisioned pricing, automatic purchases, real-bill forecasts and a “best model” recommendation remain outside the supported comparison. Unsupported or incomplete rows are excluded with diagnostics rather than silently merged. These choices trade catalog breadth for traceable comparisons.
+Candidate pinning is implemented (CR-05), retaining exact configuration identities and allowing up to ten choices across Compare pages. Per-region availability summaries and maximum affordable request capacity remain separate requests. We added detailed labels and fixed-configuration answer scenarios without pretending to implement a general task-quality ranking. Batch, cached and provisioned pricing, automatic purchases, real-bill forecasts and a “best model” recommendation remain outside the supported comparison. Unsupported or incomplete rows are excluded with diagnostics rather than silently merged. These choices trade catalog breadth for traceable comparisons.
 
-The enhancements in this section are local repository changes. Existing case PDFs retain their original observations and request status as of capture; the following sections identify later local verification separately.
+These features are included in the submitted repository. Case evidence must come from the same code and snapshot on the README live link; `reports/live-captures.json` records the source and hash of each final screenshot.
 
 ## 2. Cases
 
@@ -48,20 +48,20 @@ The AWS price records identify Voxtral Mini 1.0 with usage types containing `mis
 
 **Elena:** The historical recommendation to test Voxtral first is conditional on existing access and evidence that this speech-focused model meets her text-summary requirements. If her account lacks access, she cannot use it as her first pilot; she should verify access and evaluate an accessible text model instead. The $0.08 amount is only a dated token-price estimate, not a quality or access result.
 
-**Sophie:** The historical $4.00 estimate at 50,000 requests describes Voxtral token pricing under the stated assumptions, not an available or suitable help-desk service. Her verdict to postpone unconditional rollout remains appropriate; if her account cannot invoke this Legacy model, the price alone gives her no usable model choice under the $5 assumption. She must verify account access and test a suitable alternative before approving rollout. These lifecycle notes supersede any unconditional recommendation in the historical case pages below; screenshots and counts must still be refreshed from the final live app.
+**Sophie:** The historical $4.00 estimate at 50,000 requests describes Voxtral token pricing under the stated assumptions, not an available or suitable help-desk service. Her verdict to postpone unconditional rollout remains appropriate; if her account cannot invoke this Legacy model, the price alone gives her no usable model choice under the $5 assumption. She must verify account access and test a suitable alternative before approving rollout. These lifecycle notes qualify the recommendations in the final case pages below, whose screenshots and counts were refreshed from the public live app.
 
-The four original case PDFs follow in full. They cover model evaluation, deployment location, budgeted scaling and answer format. The PDF build inserts their original pages with links and images retained; the corresponding files and SHA-256 hashes are in cases/manifest.json. Sophie’s supplied pages are unchanged, including their existing formatting, as requested.
+The four final cases follow. They cover model evaluation, deployment location, budgeted scaling and answer format. Editable text is in `cases/elena.md`, `cases/marta.md`, `cases/sophie.md` and `cases/amy.md`; the rendered PDFs and their SHA-256 hashes are recorded in `cases/manifest.json`. Each final screenshot is captured from the live app with the relevant selections visible. Sophie’s literal dollar amounts and change-request reference are corrected under R8.
 
-- **Elena — model pilot:** choose a model to test for customer-support summaries, then evaluate quality and access. [Original case](cases/elena.pdf).
-- **Marta — region deployment:** choose Frankfurt or Ireland for an already-approved extraction model, checking direct processing and account conditions. [Original case](cases/marta.pdf).
-- **Sophie — rollout budget:** consider expanding an internal help-desk assistant; the budget-qualified shortlist does not establish usable answers or control AWS spending. [Original case, unchanged](cases/sophie.pdf).
+- **Elena — model pilot:** choose a model to test for customer-support summaries, then evaluate quality and access. [Case](cases/elena.pdf).
+- **Marta — region deployment:** choose Frankfurt or Ireland for an already-approved extraction model, checking direct processing and account conditions. [Case](cases/marta.pdf).
+- **Sophie — rollout budget:** consider expanding an internal help-desk assistant; the budget-qualified shortlist does not establish usable answers or control AWS spending. [Corrected case](cases/sophie.pdf).
 - **Amy — answer format:** compare assumed generated answer lengths at a fixed configuration and request volume; savings alone do not establish usefulness. [Revised case](cases/amy.pdf).
 
 These decisions are distinct even though their cost model and general limitations are shared. Marta supplies the difficult case where price-region evidence is insufficient; Amy also tests the boundary between hypothetical token savings and a usable product change.
 
 <!-- INSERT_CASE_PDFS -->
 
-## 3. Numbers
+## 3. Results
 
 ### Definitions and a correct result
 
@@ -82,15 +82,28 @@ The current run found **20,341 stored price rows** and **2,223 complete configur
 - **Elena baseline:** Voxtral Mini 1.0 in us-east-1, 1,000 input/output tokens per request and 1,000 requests, costs **$0.08/month**, matching the supplied live case.
 - **Marta:** the selected standard Ministral configuration costs **$0.24/month** in each of the two regions at that workload. Price equality does not prove processing location.
 - **Sophie:** Voxtral costs **$0.80, $4.00 and $8.00** at 10,000, 50,000 and 100,000 monthly requests, respectively. Re-applying a $5 budget independently gives **33, 2 and 0** qualifying configurations. The live Sensitivity retains the base shortlist instead; its projected $8 point must remain visible and marked as over budget.
-- **Amy:** Gemma’s Ireland standard rates yield totals of **$0.0725, $0.0950 and $0.1400** at 250, 500 and 1,000 assumed output tokens, holding 1,000 input tokens and 1,000 requests fixed. Input remains $0.05/month. The independent screenshot-based `check_amy_cost.py` also gives a **48.21%** saving for the shortest versus longest stated scenario.
+- **Amy:** Gemma’s Ireland standard rates yield totals of **$0.0725, $0.0950 and $0.1400** at 250, 500 and 1,000 assumed output tokens, holding 1,000 input tokens and 1,000 requests fixed. Input remains $0.05/month. The arithmetic cross-check `check_amy_cost.py` also gives a **48.21%** saving; the final case reads the totals directly from the live answer-length table.
+
+### Original-file check and final live comparison
+
+Commands run on December 3, 2026: `uv run python scripts/verify_original_rows.py` and `uv run python scripts/validate_numbers.py`. The original-file command verified 7,026 foundation-model rows and 13,315 service rows against the downloaded historical CSV bytes, for 20,341 matched source records and no unmatched records. Original file hashes, sizes and download metadata are retained in `reports/r1-r8-original-rows.txt`. This checks preserved raw-field provenance, not the completeness of price classifications.
+
+The independent output in `reports/r1-r8-local-numbers.txt` was compared with the public final app in private Safari. The input selections and live screenshots are in the case pages; `reports/live-captures.json` records the screenshot hashes and observed values. Same snapshot revision: `fe19f087a57a6d4ece73eca109d3af0941cc3d3ee4b1f46fee22635faff6cbd1`.
+
+- Opening view / Elena, us-east-1, 1,000 input and output tokens, 1,000 requests, no budget: independent 170 configurations / 115 labels; live 170 / 115. Voxtral independent $0.08; live $0.08. Gemma independent $0.12; live $0.12. Difference $0.04 in both.
+- Marta, eu-central-1 plus eu-west-1, the same workload: independent 225 configurations; live 225. Standard Ministral 3B 3.0 independent $0.24 in each region; live $0.24 in each region.
+- Sophie, us-east-1, 1,000 input and output tokens, $5 budget: independent/live 33/33 configurations at 10,000 requests, Voxtral $0.80/$0.80; 2/2 configurations at 50,000 requests, $4.00/$4.00. The live Sensitivity projects $8.00 at 100,000 and marks it over budget, agreeing with the independent $8.00. The independent budget re-filter has zero configurations at that volume; Sensitivity deliberately retains the two base-case series.
+- Amy, eu-west-1 standard Gemma, 1,000 input tokens and requests: independent/live totals $0.0725/$0.0725 at 250 output tokens, $0.0950/$0.0950 at 500, and $0.1400/$0.1400 at 1,000. Independent/live savings at 250: $0.0675/$0.0675, 48.21%/48.21% after display rounding.
+
+No discrepancies were observed for these selections. This does not certify the still-incomplete catalog coverage review or establish current account access, model quality or actual bills.
 
 Results are saved in reports/independent-numbers.json; no discrepancies were found. These checks validate internal rate conversion, pairing and arithmetic. They do not redownload the original AWS offers, establish current rates, validate model quality or compare invoices. The older raw-file audit in reports/validation.md is historical, not new team evidence.
 
-## 4. Tests
+## 4. Tests and hardening
 
 ### Current run and evidence
 
-On December 3, 2026, the combined draft passed **99 tests** on this Mac using the existing Python 3.11 environment (`python -m pytest -q -p no:cacheprovider`). Repeat the README command on the final revision; `reports/test-results.txt` records an earlier run. A temporary server smoke check returned **health ok and HTTP 200** and stopped its server afterward. This verifies local startup and HTTP delivery, not public Streamlit deployment or browser responsiveness.
+`uv run pytest -q` completed with **99 passing checks** in the reconciled local environment. `reports/r1-r8-local-tests.txt` records the latest full run. On a fresh Windows Server 2025 checkout with Git for Windows and `core.autocrlf=true`, the same command reported **99 passed in 35.65s**; on a fresh macOS runner it reported **99 passed in 27.47s**. Both runners activated the committed snapshot and started the server with **health ok and root HTTP 200**. Full console output is in `reports/r1-fresh-clone-final-ci.txt`, and the run is linked from `reports/r1-r8-verification.md`. Local/server tests and browser/live checks are distinct evidence.
 
 ### What the tests protect
 
@@ -108,3 +121,12 @@ The team adds **11 decision-view checks** in tests/test_team_decisions.py:
 Two additional downloader-outcome checks exercise a simulated network failure and a changed upstream checksum without network access. They were present locally before this completion work and are now included as team evidence, not claimed as newly authored in this session. The existing UI test expectation was updated to account for the added numeric table.
 
 These additions prioritize decision errors that plausible-looking prices can hide: a missing base case, a silently dropped over-budget scenario, a misleading percentage and stale results after invalid input. Tests do not guarantee quality, latency, account quotas, processing location or future AWS price freshness. A changed runtime/deployment requires its own public check; local success must not be presented as a completed live deployment.
+
+
+### R1 setup regression and R8 document checks
+
+`tests/test_windows_checkout.py` first failed on `provenance.json` after an actual Git checkout with Windows-default line-ending conversion. Pinning snapshot JSON files to LF in `.gitattributes` made the regression pass without weakening SHA-256 validation. `.github/workflows/setup-check.yml` performs real Windows/macOS fresh-clone checks. No test was removed for this fix.
+
+R3.1 regression tests preserve exact Token Count publisher pairs and existing configuration identities. R5.2 tests exercise budget/no-region messages and their recovery controls. Candidate-pinning tests protect user-selected configurations across pages and eligible workload changes. These are reconciled teammate contributions, not newly claimed author decisions.
+
+For R8, `cases/sophie.md` uses CR-12, matching the budget-line/marker entry in `change-requests.md`. CR-10 remains the unrelated withdrawn processing-location request. Literal dollar signs are rendered as text rather than math delimiters. The PDF builder checks that the monetary amounts survive text extraction; rendered pages are also inspected for readability. The final build requires matching hashes for the live screenshot assets.

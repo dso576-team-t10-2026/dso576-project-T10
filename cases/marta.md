@@ -12,9 +12,9 @@ Marta can consult the [Ministral 3B model card](https://docs.aws.amazon.com/bedr
 
 ## 3. Final live app evidence
 
-Open the README's live address. Select `eu-central-1` and `eu-west-1`, 1,000 input tokens/request, 1,000 output tokens/request, 1,000 requests/month and no budget. These are scenario assumptions. The app returns 214 eligible configurations across both regions.
+Open the README's live address. Select `eu-central-1` and `eu-west-1`, 1,000 input tokens/request, 1,000 output tokens/request, 1,000 requests/month and no budget. These are scenario assumptions. The app returns 225 eligible configurations across both regions.
 
-![Figure 1. Marta's live region and workload selections and the 214-configuration result.](../screenshots/final/marta-settings.png)
+![Figure 1. Marta's live region and workload selections and the 225-configuration result.](../screenshots/final/marta-settings.png)
 
 The selected Amazon-billed standard Ministral rows have $0.12 input and $0.12 output per million tokens in both regions, with serving scope `unspecified`. Ireland also has a separate explicit on-demand context at the same rates.
 
@@ -24,7 +24,7 @@ The selected Amazon-billed standard Ministral rows have $0.12 input and $0.12 ou
 
 One million input tokens plus one million output tokens yield $0.12 + $0.12 = $0.24/month in each region. The comparison concerns standard, uncached token list prices, excluding discounts, credits, taxes, other workload charges and unsupported/incomplete pricing pairs. One row is a paired pricing configuration, not a distinct model or a set of customer outcomes.
 
-The two regions tie on exact listed prices for this configuration at this dated snapshot. No sample-size inference is needed to compare these two prices, but neither record measures processing location or endpoint capacity. The eligible count spans many other model and pricing contexts and is not evidence of 214 suitable choices for Marta.
+The two regions tie on exact listed prices for this configuration at this dated snapshot. No sample-size inference is needed to compare these two prices, but neither record measures processing location or endpoint capacity. The eligible count spans many other model and pricing contexts and is not evidence of 225 suitable choices for Marta.
 
 **What could mislead her?** `Unspecified` does not mean processing stays in the displayed Region. AWS routing documentation and the exact endpoint configuration must establish that separately. A matching list price does not prove access, capacity or an actual invoice.
 

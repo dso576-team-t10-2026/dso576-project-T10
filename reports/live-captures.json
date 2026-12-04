@@ -1,0 +1,213 @@
+{
+  "live_url": "https://dso576-t10-final.streamlit.app/",
+  "source_repository": "dso576-team-t10-2026/dso576-project-T10",
+  "source_branch": "main",
+  "dataset_revision": "fe19f087a57a6d4ece73eca109d3af0941cc3d3ee4b1f46fee22635faff6cbd1",
+  "captures": {
+    "screenshots/final/elena-compare.png": {
+      "sha256": "3d40e98f0e8944d845a825154a8df4f0c9ea8e4cfc7312da0acb0f0aee02fa64",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-03T23:54:17.109Z",
+      "observed": {
+        "regions": [
+          "us-east-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 1000,
+        "budget": null,
+        "configurations": 170,
+        "model_labels": 115,
+        "voxtral_monthly_usd": "0.08",
+        "gemma_monthly_usd": "0.12"
+      }
+    },
+    "screenshots/final/elena-sensitivity.png": {
+      "sha256": "67d0b304fdca01a11d32b19ae96d3cf09fd67a1b1d7a1a10f2c8efb34884bf45",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-03T23:55:21.783Z",
+      "observed": {
+        "regions": [
+          "us-east-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 1000,
+        "budget": null,
+        "scenarios": [
+          500,
+          1000,
+          2000
+        ],
+        "voxtral_monthly_usd": [
+          "0.04",
+          "0.08",
+          "0.16"
+        ],
+        "active_volume_marker": true
+      }
+    },
+    "screenshots/final/sophie-pilot.png": {
+      "sha256": "6087a36657a3e8a42dcc66868f772e6d393229f6022bcf6648bcd22e9b1bc67e",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-03T23:56:00.476Z",
+      "observed": {
+        "regions": [
+          "us-east-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 10000,
+        "budget": "5",
+        "configurations": 33,
+        "voxtral_monthly_usd": "0.80",
+        "gemma_monthly_usd": "1.20"
+      }
+    },
+    "screenshots/final/sophie-rollout.png": {
+      "sha256": "5940d8f6d69a2efea70ed8ba9d191c5a14dd3e61eb7f2ed3ec1fe8505898a648",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-03T23:56:17.786Z",
+      "observed": {
+        "regions": [
+          "us-east-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 50000,
+        "budget": "5",
+        "configurations": 2,
+        "model_labels": 1,
+        "voxtral_monthly_usd": "4.00"
+      }
+    },
+    "screenshots/final/sophie-sensitivity.png": {
+      "sha256": "215d484be9ccffcc5bbcd2b77a12e4aa0b196c1fcb04fb165d60103bd24a3548",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-03T23:56:30.635Z",
+      "observed": {
+        "regions": [
+          "us-east-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 50000,
+        "budget": "5",
+        "scenario_requests": [
+          10000,
+          25000,
+          50000,
+          100000
+        ],
+        "scenario_monthly_usd": [
+          "0.80",
+          "2.00",
+          "4.00",
+          "8.00"
+        ],
+        "over_budget_at_100000": true,
+        "budget_line": "5"
+      }
+    },
+    "screenshots/final/marta-settings.png": {
+      "sha256": "d53cd621a92a68a6b023633d284c6226118c00b57d9384abd4bb858db88574dc",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-04T00:00:07.678Z",
+      "observed": {
+        "regions": [
+          "eu-central-1",
+          "eu-west-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 1000,
+        "budget": null,
+        "configurations": 225,
+        "model_labels": 78
+      }
+    },
+    "screenshots/final/marta-results.png": {
+      "sha256": "de36540b0bfad771c260594287dbe516b7823b9b02011ccee231f2409f92815f",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-04T00:00:20.969Z",
+      "observed": {
+        "regions": [
+          "eu-central-1",
+          "eu-west-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 1000,
+        "model": "Ministral 3B 3.0",
+        "inference_mode": "standard",
+        "input_usd_per_million": 0.12,
+        "output_usd_per_million": 0.12,
+        "monthly_usd_each": 0.24
+      }
+    },
+    "screenshots/final/amy-baseline.png": {
+      "sha256": "b8e621b4b7930434f17c562fe7feb326f40d855c2354208cd0011801ad6a8d69",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-04T00:01:06.700Z",
+      "observed": {
+        "regions": [
+          "eu-west-1"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 1000,
+        "requests": 1000,
+        "model": "Gemma 3 4B",
+        "inference_mode": "standard",
+        "input_usd_per_million": 0.05,
+        "output_usd_per_million": 0.09,
+        "monthly_usd": 0.14
+      }
+    },
+    "screenshots/final/amy-output-scenarios.png": {
+      "sha256": "743f33a86bcef1ca1b1f0c0dfbaa7ca78936da9201afda2ac8ae0b45f2002c36",
+      "live_url": "https://dso576-t10-final.streamlit.app/",
+      "browser": "Safari",
+      "private_window": true,
+      "captured_at_utc": "2026-12-04T00:02:16.843Z",
+      "observed": {
+        "regions": [
+          "eu-west-1"
+        ],
+        "input_tokens": 1000,
+        "requests": 1000,
+        "model": "Gemma 3 4B",
+        "configuration_suffix": "cfa5b3",
+        "input_usd_per_million": 0.05,
+        "output_usd_per_million": 0.09,
+        "output_tokens": [
+          250,
+          500,
+          1000
+        ],
+        "monthly_usd": [
+          0.0725,
+          0.095,
+          0.14
+        ],
+        "savings_usd_250": 0.0675,
+        "savings_percent_250": 48.21
+      }
+    }
+  }
+}
