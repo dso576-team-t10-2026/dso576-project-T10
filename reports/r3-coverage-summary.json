@@ -1,0 +1,24 @@
+{
+  "snapshot_revision": "72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694",
+  "rate_rows_by_review": {
+    "in-scope long-context rate": 154,
+    "in-scope unpaired input rate": 13,
+    "outside scope: embedding": 95,
+    "outside scope: latency-optimized": 6,
+    "outside scope: video model": 77
+  },
+  "screened_text_like_unused_rows": 300,
+  "unreviewed_text_like_rows": 0,
+  "in_scope_rate_rows": 167,
+  "in_scope_rate_rows_for_labels_absent_from_comparison": 10,
+  "in_scope_rate_rows_for_labels_present_in_comparison": 157,
+  "absent_source_model_labels": [
+    "Claude 2.0",
+    "Claude 2.1",
+    "Claude 3 Haiku",
+    "Claude 3 Sonnet",
+    "Claude Instant"
+  ],
+  "unit": "AWS source rate rows; not unique model families or complete input/output configurations",
+  "limitation": "Counts cover the reviewed inventories and matching generic embedding dimensions, not a proof that no other source label is omitted."
+}

@@ -18,6 +18,7 @@ def compare(result):
     a.metric('Eligible configurations', result.total)
     b.metric('Distinct model labels', len({c['model'] for c in result.rows}))
     st.caption('A model label can occur in several priced configurations; labels are not verified unique model IDs.')
+    st.caption('Labels ending “(AWS usage type)” are recovered from the publisher usage type because the model field was blank; confirm the model identity before use.')
     if not result.total:
         st.session_state.pop(PIN_STATE, None)
         st.info('No configurations fit the budget. Increase or clear the maximum monthly USD.' if result.excluded.get('over_budget_configurations') else EMPTY_MESSAGE)

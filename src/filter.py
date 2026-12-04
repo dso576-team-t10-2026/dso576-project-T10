@@ -69,7 +69,8 @@ def configurations(rows):
     dimensions = valid.price_dimension_raw.str.lower().str.replace(r'\s+', ' ', regex=True)
     valid = valid.assign(_dimension_family=dimensions.isin(
         ['input token count', 'output token count']).map({True: 'Token Count', False: ''}))
-    for identity, group in valid.groupby(PAIR_KEY + ['_dimension_family'], dropna=False, sort=True):
+    valid = valid.assign(_inferred_model=valid.model_normalized.where(valid.model_raw.str.strip().eq(''), ''))
+    for identity, group in valid.groupby(PAIR_KEY + ['_dimension_family', '_inferred_model'], dropna=False, sort=True):
         if group.offer_version.nunique() != 1: raise ValueError('Mixed offer versions')
         directions = {d: group[group.token_direction == d] for d in ('input','output')}
         if any(len(v) > 1 for v in directions.values()): reasons['ambiguous_configurations'] += 1; continue
@@ -77,14 +78,15 @@ def configurations(rows):
         a, b = directions['input'].iloc[0], directions['output'].iloc[0]
         config = {k: a[k] for k in PAIR_KEY}
         # Keep original configuration IDs and distinguish Count-labelled pairs.
-        config_identity = identity if identity[-1] else identity[:-1]
+        family, inferred_model = identity[-2:]
+        config_identity = identity[:-2] + ((family,) if family else ()) + (('usage-model:' + inferred_model,) if inferred_model else ())
         config.update(configuration_id=hashlib.sha256('|'.join(str(v) for v in config_identity).encode()).hexdigest(),
             provider=provider_label(a.provider_raw), model=a.model_normalized, region=a.region_normalized,
             source=a.source_type, tier=a.service_tier_raw or 'standard (explicit on-demand context)',
             input_usd_per_1m=Decimal(a.price_usd_per_1m_tokens), output_usd_per_1m=Decimal(b.price_usd_per_1m_tokens),
             input_rate_code=a.rate_code, output_rate_code=b.rate_code, input_sku=a.sku, output_sku=b.sku,
             input_source_row_id=a.source_row_id, output_source_row_id=b.source_row_id, publication_date=a.publication_date,
-            dimension_family=identity[-1], input_price_dimension=a.price_dimension_raw,
+            dimension_family=family, input_price_dimension=a.price_dimension_raw,
             output_price_dimension=b.price_dimension_raw,
             quality='Not available', output_speed='Not available', latency='Not available')
         result.append(config)

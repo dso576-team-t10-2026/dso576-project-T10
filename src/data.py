@@ -32,6 +32,12 @@ def normalize(raw, filename, metadata, number):
     model = get('serviceName') if market else get('Model')
     feature, tier = get('Feature'), get('service_tier').lower()
     usage = get('usageType').lower()
+    # AWS leaves Model blank on these three known text offerings. Recover only
+    # exact publisher usage-type names, preserving the raw Model field below.
+    titan = re.fullmatch(r'[a-z0-9]+-(titantextg1-express|titantextg1-lite|titantext-premier)-(input|output)-tokens', usage)
+    if not market and not model and titan and get('Inference Type').lower() == titan.group(2) + ' tokens':
+        names = {'titantextg1-express': 'TitanTextG1-Express', 'titantextg1-lite': 'TitanTextG1-Lite', 'titantext-premier': 'TitanText-Premier'}
+        model = names[titan.group(1)] + ' (AWS usage type)'
     context = ' '.join([dimension, feature, tier, get('Batch')]).lower()
     # Whitelist text token dimensions: other modalities never become text comparisons.
     token_text = re.sub(r'\s+', ' ', dimension.lower())
@@ -42,6 +48,13 @@ def normalize(raw, filename, metadata, number):
         token_text = token_text.replace('_', ' ')
     if market and re.fullmatch(r'(input|output) token count \(global\)', token_text):
         token_text = token_text.replace(' (global)', ' global')
+    # Accept a publisher-supplied region suffix only when it agrees with the
+    # separately parsed price region; never fold latency or other contexts in.
+    region_suffix = re.fullmatch(r'(million (?:input|output|response) tokens) \(([a-z0-9-]+)\s*\)', token_text) if market else None
+    if region_suffix and region_suffix.group(2) == region:
+        token_text = region_suffix.group(1)
+    if market and token_text == 'inputtokencount':
+        token_text = 'input tokens'
     direction = 'unknown'
     if re.fullmatch(r'(million )?(input|output|response) tokens?(?: count)?(?:[ ,\-]+(?:standard|global|regional|cris|priority|flex|batch))*', token_text):
         direction = 'input' if 'input' in token_text else 'output'
@@ -63,6 +76,15 @@ def normalize(raw, filename, metadata, number):
     explicit_global = bool(not market and re.fullmatch(r'(input|output) tokens?', token_text)
                            and global_usage and token_text.startswith(global_usage.group(1)))
     if explicit_global:
+        context += ' ' + usage
+    # Some AWS records leave Inference Type blank but give an exact model,
+    # direction, serving scope and standard tier in the mantle usage type.
+    mantle = (re.fullmatch(r'[a-z0-9]+-' + re.escape(model.lower()) +
+              r'-mantle-(input|output)-tokens-(global-)?standard', usage)
+              if not market and model and not dimension else None)
+    expected_tier = 'global-standard' if mantle and mantle.group(2) else 'standard'
+    if mantle and tier == expected_tier:
+        direction = mantle.group(1)
         context += ' ' + usage
     cache = 'cache' if 'cache' in context else 'uncached'
     mode = next((v for v in ('batch', 'priority', 'flex') if v in context), '')

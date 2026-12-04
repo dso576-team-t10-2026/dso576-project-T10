@@ -51,6 +51,22 @@ def test_marketplace_global_aliases_preserve_scope_and_exclude_long_context():
     assert normalize(row, 'bedrock_foundation_models.csv', metadata, 1)['record_status'] != 'comparison_eligible'
 
 
+def test_region_label_and_mixed_alias_price_pairs():
+    rows = pd.read_parquet(ROOT / 'data/snapshot/bedrock_prices.parquet')
+    configs, _ = configurations(rows)
+    for model in ('Claude (Amazon Bedrock Edition)', 'Claude 3 Sonnet (Amazon Bedrock Edition)',
+                  'Claude Instant (Amazon Bedrock Edition)'):
+        for region in ('ap-northeast-1', 'ap-southeast-1', 'eu-central-1'):
+            assert any(c['model'] == model and c['region'] == region and
+                       '(' in c['input_price_dimension'] and '(' in c['output_price_dimension'] for c in configs)
+    assert any(c['model'] == 'Claude 3.5 Sonnet (Amazon Bedrock Edition)' and c['region'] == 'us-gov-west-1'
+               and c['input_usd_per_1m'] == Decimal('3.60') and c['output_usd_per_1m'] == Decimal('18') for c in configs)
+    raw = raw_row(serviceName='Test', Unit='1M tokens',
+                  PriceDescription='AWS Marketplace software usage|us-east-1|Million Input Tokens (eu-central-1)')
+    record = normalize(raw, 'bedrock_foundation_models.csv', {'Version':'1','Publication Date':'2026'}, 1)
+    assert record['token_direction'] == 'unknown'
+
+
 def test_cheapest_first_with_distinct_prices():
     cheap, expensive = pair('Cheap'), pair('Expensive')
     for row in expensive:
@@ -97,6 +113,35 @@ def test_nova_lite_global_rates_do_not_include_batch():
     used = {c[k] for c in selected for k in ('input_source_row_id', 'output_source_row_id')}
     batch = rows[rows.raw_attributes.str.contains('Nova2.0Lite-input-tokens-cross-region-global-batch', regex=False)]
     assert len(batch) > 0 and not set(batch.source_row_id) & used
+
+
+def test_titan_blank_model_fields_pair_only_exact_usage_type():
+    rows = pd.read_parquet(ROOT / 'data/snapshot/bedrock_prices.parquet')
+    configs, _ = configurations(rows)
+    counts = {'TitanTextG1-Express (AWS usage type)': 12,
+              'TitanTextG1-Lite (AWS usage type)': 9,
+              'TitanText-Premier (AWS usage type)': 1}
+    for model, count in counts.items():
+        assert sum(c['model'] == model for c in configs) == count
+    raw = raw_row(Model='', **{'Inference Type': 'Input tokens', 'usageType': 'USE1-TitanEmbeddingV2-Text-input-tokens'})
+    record = normalize(raw, 'bedrock_service_all.csv', {'Version': '1', 'Publication Date': '2026'}, 1)
+    assert record['model_normalized'] == '' and 'missing_model' in record['flag_reason']
+
+
+def test_blank_dimension_mantle_rates_preserve_tier_and_exclude_long_context():
+    rows = pd.read_parquet(ROOT / 'data/snapshot/bedrock_prices.parquet')
+    configs, _ = configurations(rows)
+    used = {c[k] for c in configs for k in ('input_source_row_id', 'output_source_row_id')}
+    import json
+    candidates = rows[rows.price_dimension_raw.eq('') & rows.unit_raw.isin(['1K tokens', '1M tokens'])].copy()
+    candidates['usage'] = candidates.raw_attributes.map(lambda r: json.loads(r).get('usageType', ''))
+    names = ['openai.gpt-5.4','openai.gpt-5.6-luna','openai.gpt-5.6-terra','xai.grok-4.3','xai.grok-4.6']
+    candidates = candidates[candidates.model_normalized.isin(names) & candidates.usage.str.contains(r'-mantle-(?:input|output)-tokens-(?:global-)?standard$', case=False, regex=True)]
+    assert len(candidates) == 162 and set(candidates.source_row_id).issubset(used)
+    long_rows = rows[rows.price_dimension_raw.eq('') & rows.model_normalized.isin(names) & rows.raw_attributes.str.contains('-tokens-long-ctx-standard', regex=False) & ~rows.raw_attributes.str.contains('-cache-read-tokens-long-ctx-standard', regex=False)]
+    assert len(long_rows) == 4 and not (set(long_rows.source_row_id) & used)
+    invalid = raw_row(Model='xai.grok-4.6', **{'Inference Type':'', 'usageType':'USE1-xai.grok-4.6-mantle-input-tokens-global-standard', 'service_tier':'standard'})
+    assert normalize(invalid, 'bedrock_service_all.csv', {'Version':'1', 'Publication Date':'2026'}, 1)['token_direction'] == 'unknown'
 
 
 def test_scenario_input_rejects_ambiguous_and_blank_items():
