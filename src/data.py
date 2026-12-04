@@ -77,6 +77,15 @@ def normalize(raw, filename, metadata, number):
                            and global_usage and token_text.startswith(global_usage.group(1)))
     if explicit_global:
         context += ' ' + usage
+    # Some AWS records leave Inference Type blank but give an exact model,
+    # direction, serving scope and standard tier in the mantle usage type.
+    mantle = (re.fullmatch(r'[a-z0-9]+-' + re.escape(model.lower()) +
+              r'-mantle-(input|output)-tokens-(global-)?standard', usage)
+              if not market and model and not dimension else None)
+    expected_tier = 'global-standard' if mantle and mantle.group(2) else 'standard'
+    if mantle and tier == expected_tier:
+        direction = mantle.group(1)
+        context += ' ' + usage
     cache = 'cache' if 'cache' in context else 'uncached'
     mode = next((v for v in ('batch', 'priority', 'flex') if v in context), '')
     if not mode:

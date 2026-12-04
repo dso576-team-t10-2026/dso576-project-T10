@@ -82,8 +82,8 @@ def main():
         amy_saving_usd=str(amount(gemma,1000,1000,1000)-amount(gemma,1000,250,1000)),
         amy_saving_percent=str((amount(gemma,1000,1000,1000)-amount(gemma,1000,250,1000))/amount(gemma,1000,1000,1000)*100),
         scope='Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices.')
-    assert output['us_east_configurations']==173
-    assert output['eu_pair_configurations']==231
+    assert output['us_east_configurations']==176
+    assert output['eu_pair_configurations']==235
     assert Decimal(output['voxtral_default_monthly_usd'])==Decimal('.08')
     assert [Decimal(x['total_usd']) for x in output['amy']]==[Decimal('.0725'),Decimal('.095'),Decimal('.14')]
     dest=ROOT/'reports/independent-numbers.json'

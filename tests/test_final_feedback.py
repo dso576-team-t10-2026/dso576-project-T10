@@ -128,6 +128,22 @@ def test_titan_blank_model_fields_pair_only_exact_usage_type():
     assert record['model_normalized'] == '' and 'missing_model' in record['flag_reason']
 
 
+def test_blank_dimension_mantle_rates_preserve_tier_and_exclude_long_context():
+    rows = pd.read_parquet(ROOT / 'data/snapshot/bedrock_prices.parquet')
+    configs, _ = configurations(rows)
+    used = {c[k] for c in configs for k in ('input_source_row_id', 'output_source_row_id')}
+    import json
+    candidates = rows[rows.price_dimension_raw.eq('') & rows.unit_raw.isin(['1K tokens', '1M tokens'])].copy()
+    candidates['usage'] = candidates.raw_attributes.map(lambda r: json.loads(r).get('usageType', ''))
+    names = ['openai.gpt-5.4','openai.gpt-5.6-luna','openai.gpt-5.6-terra','xai.grok-4.3','xai.grok-4.6']
+    candidates = candidates[candidates.model_normalized.isin(names) & candidates.usage.str.contains(r'-mantle-(?:input|output)-tokens-(?:global-)?standard$', case=False, regex=True)]
+    assert len(candidates) == 162 and set(candidates.source_row_id).issubset(used)
+    long_rows = rows[rows.price_dimension_raw.eq('') & rows.model_normalized.isin(names) & rows.raw_attributes.str.contains('-tokens-long-ctx-standard', regex=False) & ~rows.raw_attributes.str.contains('-cache-read-tokens-long-ctx-standard', regex=False)]
+    assert len(long_rows) == 4 and not (set(long_rows.source_row_id) & used)
+    invalid = raw_row(Model='xai.grok-4.6', **{'Inference Type':'', 'usageType':'USE1-xai.grok-4.6-mantle-input-tokens-global-standard', 'service_tier':'standard'})
+    assert normalize(invalid, 'bedrock_service_all.csv', {'Version':'1', 'Publication Date':'2026'}, 1)['token_direction'] == 'unknown'
+
+
 def test_scenario_input_rejects_ambiguous_and_blank_items():
     assert parse_scenarios('500, 1000, 2000') == [500, 1000, 2000]
     for value in ('500,', '10,000, 50,000, 100,000', '500,,1000'):
