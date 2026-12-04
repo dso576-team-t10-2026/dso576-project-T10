@@ -20,4 +20,10 @@ Of the 166 blank-dimension candidates above, 162 standard-rate rows form 81 inpu
 
 The proposed snapshot revision is now `72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694`. Its local default is 176 configurations and 120 labels; the Ireland/Frankfurt selection is 235 configurations; Sophie’s 10,000-request count is 34. These are not the final live figures. The independent calculation and original-row checks passed, as did 102 local tests. The existing live screenshots and final PDF still document the prior 170/115 revision; they need replacement if this branch is deployed.
 
-R3 remains unfinished: the other 335 candidates in the earlier inventory still need a complete scope and source-context review. The 150 long-context rows in that inventory plus these four new long-context rows are separate sets, but this does not establish an exhaustive total of all valid omitted prices.
+The 335 candidate rows were subsequently reviewed as summarized below. The 150 long-context rows in that inventory and the four blank-dimension long-context rows are separate sets.
+
+## Reviewed scope and counts
+
+The reviewed inventories contain 167 unrepresented in-scope AWS source rate rows: 154 conditional long-context prices for four labels already in the comparison, and 13 standard input prices without a matching same-source, same-model, same-region output in the source snapshot. Ten of the latter belong to five absent source labels (Claude 2.0, Claude 2.1, Claude 3 Haiku, Claude 3 Sonnet and Claude Instant); three belong to Nova Lite, Nova Micro and Nova Pro, which appear elsewhere. Model labels are counted as source labels, not deduplicated model families across publishers. The 178 other reviewed rows are 95 embeddings, 77 Pegasus video-model outputs, and six latency-optimized rates outside this comparison's standard text input/output scope.
+
+Run `uv run python -m scripts.audit_r3_coverage` after the two inventories and group summary to reproduce the record-level review and JSON counts. This counts the reviewed source rows, not a guaranteed exhaustive census of every possible publisher spelling. The proposed snapshot has not been deployed; R3.1/R3.2 need a final live check, and the validation cases and screenshots must be refreshed for the final snapshot.
