@@ -1,0 +1,398 @@
+URL: https://dso576-t10-final.streamlit.app/
+Observed December 3, 2026 Pacific
+heading AWS Bedrock Model Cost Comparison, Value: 1
+													33 text AWS Bedrock Model Cost Comparison
+													34 link Link to heading, Value: dso576-t10-final.streamlit.app/~/+/#aws-bedrock-model-cost-comparison
+												35 text Shortlist model–region configurations for a known workload, then stress-test monthly request volume.
+												36 text Published AWS list-price estimates only — not your actual bill; discounts, credits, taxes, quality and latency are excluded.
+												37 text A listed price does not guarantee access: a model may be Legacy, past end of life, or unavailable to your account or in your selected region. Check its current AWS model card and account access before choosing it.
+												38 text Activated dataset 72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694 · Schema 1 · Read-only snapshot; refresh only with explicit preparation.
+												39 disclosure triangle Price snapshots and lineage
+													40 text Price snapshots and lineage
+												41 text Bedrock only · Standard, uncached, non-batch, non-provisioned text-token pricing. Global and regional serving contexts remain separate. Audio, image and video token charges are excluded, including for multimodal and speech models.
+												42 text Some valid text-token prices are not included, including long-context rates. A missing price can hide a choice or make an estimate too low; check AWS pricing and context limits before deciding.
+												43 container
+													44 container Selected values
+														45 container us-east-1
+															46 text us-east-1
+															47 button Remove us-east-1
+													48 combo box (settable) Region(s)
+													49 button Clear all
+													50 pop-up button Open
+												51 container
+													52 text field (settable) Input tokens/request, Value: 1000
+												53 container
+													54 text field (settable) Output tokens/request, Value: 1000
+												55 container
+													56 text field (settable) Requests/month, Value: 10000
+												57 container
+													58 text field (settable) Maximum monthly USD (optional), Value: 5
+												59 container
+													60 text field (settable) Sensitivity requests/month (comma-separated), Value: 500, 1000, 2000
+												61 text Separate values with a comma and a space; do not use thousands separators. Maximum: 1,000,000,000,000 per input.
+												62 stepper (settable, float) Compare page, Value: 1
+												63 button (disabled) Decrement
+												64 button Increment
+												65 text Active workload: 1,000 input + 1,000 output tokens/request × 10,000 requests/month. Budget: 5 USD.
+												66 tab group
+													67 tab (selected) Compare, Value: 1
+														68 text Compare
+													69 tab (settable, integer) Sensitivity, Value: 0
+														70 text Sensitivity
+												71 container Compare
+													72 container
+														73 text Eligible configurations
+														74 text 34
+													75 container
+														76 text Distinct model labels
+														77 text 22
+													78 text A model label can occur in several priced configurations; labels are not verified unique model IDs.
+													79 text Labels ending “(AWS usage type)” are recovered from the publisher usage type because the model field was blank; confirm the model identity before use.
+													80 container
+														81 button Show/hide columns
+														82 button Download as CSV
+														83 button Search
+														84 button Fullscreen
+														85 container
+															86 table
+																87 row Model Region Monthly USD Input USD/1M tokens Output USD/1M tokens USD/request USD/1,000 requests Provider Source Inference mode Serving scope Tier
+																	88 column header
+																		89 text Model
+																	90 column header
+																		91 text Region
+																	92 column header
+																		93 text Monthly USD
+																	94 column header
+																		95 text Input USD/1M tokens
+																	96 column header
+																		97 text Output USD/1M tokens
+																	98 column header
+																		99 text USD/request
+																	100 column header
+																		101 text USD/1,000 requests
+																	102 column header
+																		103 text Provider
+																	104 column header
+																		105 text Source
+																	106 column header
+																		107 text Inference mode
+																	108 column header
+																		109 text Serving scope
+																	110 column header
+																		111 text Tier
+																112 row Voxtral Mini 1.0 us-east-1 $0.80 $0.0400000000 $0.0400000000 $0.0000800000 $0.0800000000 Mistral AI amazon_billed standard unspecified standard
+																	113 cell
+																		114 text Voxtral Mini 1.0
+																	115 cell
+																		116 text us-east-1
+																	117 cell
+																		118 text $0.80
+																	119 cell
+																		120 text $0.0400000000
+																	121 cell
+																		122 text $0.0400000000
+																	123 cell
+																		124 text $0.0000800000
+																	125 cell
+																		126 text $0.0800000000
+																	127 cell
+																		128 text Mistral AI
+																	129 cell
+																		130 text amazon_billed
+																	131 cell
+																		132 text standard
+																	133 cell
+																		134 text unspecified
+																	135 cell
+																		136 text standard
+																137 row Voxtral Mini 1.0 us-east-1 $0.80 $0.0400000000 $0.0400000000 $0.0000800000 $0.0800000000 Mistral AI amazon_billed standard unspecified standard (explicit on-demand context)
+																	138 cell
+																		139 text Voxtral Mini 1.0
+																	140 cell
+																		141 text us-east-1
+																	142 cell
+																		143 text $0.80
+																	144 cell
+																		145 text $0.0400000000
+																	146 cell
+																		147 text $0.0400000000
+																	148 cell
+																		149 text $0.0000800000
+																	150 cell
+																		151 text $0.0800000000
+																	152 cell
+																		153 text Mistral AI
+																	154 cell
+																		155 text amazon_billed
+																	156 cell
+																		157 text standard
+																	158 cell
+																		159 text unspecified
+																	160 cell
+																		161 text standard (explicit on-demand context)
+																162 row Gemma 3 4B us-east-1 $1.20 $0.0400000000 $0.0800000000 $0.0001200000 $0.1200000000 Google amazon_billed standard unspecified standard (explicit on-demand context)
+																	163 cell
+																		164 text Gemma 3 4B
+																	165 cell
+																		166 text us-east-1
+																	167 cell
+																		168 text $1.20
+																	169 cell
+																		170 text $0.0400000000
+																	171 cell
+																		172 text $0.0800000000
+																	173 cell
+																		174 text $0.0001200000
+																	175 cell
+																		176 text $0.1200000000
+																	177 cell
+																		178 text Google
+																	179 cell
+																		180 text amazon_billed
+																	181 cell
+																		182 text standard
+																	183 cell
+																		184 text unspecified
+																	185 cell
+																		186 text standard (explicit on-demand context)
+																187 row Gemma 3 4B us-east-1 $1.20 $0.0400000000 $0.0800000000 $0.0001200000 $0.1200000000 Google amazon_billed standard unspecified standard
+																	188 cell
+																		189 text Gemma 3 4B
+																	190 cell
+																		191 text us-east-1
+																	192 cell
+																		193 text $1.20
+																	194 cell
+																		195 text $0.0400000000
+																	196 cell
+																		197 text $0.0800000000
+																	198 cell
+																		199 text $0.0001200000
+																	200 cell
+																		201 text $0.1200000000
+																	202 cell
+																		203 text Google
+																	204 cell
+																		205 text amazon_billed
+																	206 cell
+																		207 text standard
+																	208 cell
+																		209 text unspecified
+																	210 cell
+																		211 text standard
+																212 row google.gemma-4-e2b us-east-1 $1.20 $0.0400000000 $0.0800000000 $0.0001200000 $0.1200000000 Google amazon_billed standard unspecified standard
+																	213 cell
+																		214 text google.gemma-4-e2b
+																	215 cell
+																		216 text us-east-1
+																	217 cell
+																		218 text $1.20
+																	219 cell
+																		220 text $0.0400000000
+																	221 cell
+																		222 text $0.0800000000
+																	223 cell
+																		224 text $0.0001200000
+																	225 cell
+																		226 text $0.1200000000
+																	227 cell
+																		228 text Google
+																	229 cell
+																		230 text amazon_billed
+																	231 cell
+																		232 text standard
+																	233 cell
+																		234 text unspecified
+																	235 cell
+																		236 text standard
+																237 row Nova Micro us-east-1 $1.75 $0.0350000000 $0.1400000000 $0.0001750000 $0.1750000000 Not available amazon_billed standard unspecified standard (explicit on-demand context)
+																	238 cell
+																		239 text Nova Micro
+																	240 cell
+																		241 text us-east-1
+																	242 cell
+																		243 text $1.75
+																	244 cell
+																		245 text $0.0350000000
+																	246 cell
+																		247 text $0.1400000000
+																	248 cell
+																		249 text $0.0001750000
+																	250 cell
+																		251 text $0.1750000000
+																	252 cell
+																		253 text Not available
+																	254 cell
+																		255 text amazon_billed
+																	256 cell
+																		257 text standard
+																	258 cell
+																		259 text unspecified
+																	260 cell
+																		261 text standard (explicit on-demand context)
+																262 row Llama 3.2 1B us-east-1 $2.00 $0.1000000000 $0.1000000000 $0.0002000000 $0.2000000000 Meta amazon_billed standard unspecified standard (explicit on-demand context)
+																	263 cell
+																		264 text Llama 3.2 1B
+																	265 cell
+																		266 text us-east-1
+																	267 cell
+																		268 text $2.00
+																	269 cell
+																		270 text $0.1000000000
+																	271 cell
+																		272 text $0.1000000000
+																	273 cell
+																		274 text $0.0002000000
+																	275 cell
+																		276 text $0.2000000000
+																	277 cell
+																		278 text Meta
+																	279 cell
+																		280 text amazon_billed
+																	281 cell
+																		282 text standard
+																	283 cell
+																		284 text unspecified
+																	285 cell
+																		286 text standard (explicit on-demand context)
+																287 row Ministral 3B 3.0 us-east-1 $2.00 $0.1000000000 $0.1000000000 $0.0002000000 $0.2000000000 Mistral AI amazon_billed standard unspecified standard (explicit on-demand context)
+																	288 cell
+																		289 text Ministral 3B 3.0
+																	290 cell
+																		291 text us-east-1
+																	292 cell
+																		293 text $2.00
+																	294 cell
+																		295 text $0.1000000000
+																	296 cell
+																		297 text $0.1000000000
+																	298 cell
+																		299 text $0.0002000000
+																	300 cell
+																		301 text $0.2000000000
+																	302 cell
+																		303 text Mistral AI
+																	304 cell
+																		305 text amazon_billed
+																	306 cell
+																		307 text standard
+																	308 cell
+																		309 text unspecified
+																	310 cell
+																		311 text standard (explicit on-demand context)
+																312 row Ministral 3B 3.0 us-east-1 $2.00 $0.1000000000 $0.1000000000 $0.0002000000 $0.2000000000 Mistral AI amazon_billed standard unspecified standard
+																	313 cell
+																		314 text Ministral 3B 3.0
+																	315 cell
+																		316 text us-east-1
+																	317 cell
+																		318 text $2.00
+																	319 cell
+																		320 text $0.1000000000
+																	321 cell
+																		322 text $0.1000000000
+																	323 cell
+																		324 text $0.0002000000
+																	325 cell
+																		326 text $0.2000000000
+																	327 cell
+																		328 text Mistral AI
+																	329 cell
+																		330 text amazon_billed
+																	331 cell
+																		332 text standard
+																	333 cell
+																		334 text unspecified
+																	335 cell
+																		336 text standard
+																337 row GPT OSS Safeguard 20B us-east-1 $2.70 $0.0700000000 $0.2000000000 $0.0002700000 $0.2700000000 OpenAI amazon_billed standard unspecified standard (explicit on-demand context)
+																	338 cell
+																		339 text GPT OSS Safeguard 20B
+																	340 cell
+																		341 text us-east-1
+																	342 cell
+																		343 text $2.70
+																	344 cell
+																		345 text $0.0700000000
+																	346 cell
+																		347 text $0.2000000000
+																	348 cell
+																		349 text $0.0002700000
+																	350 cell
+																		351 text $0.2700000000
+																	352 cell
+																		353 text OpenAI
+																	354 cell
+																		355 text amazon_billed
+																	356 cell
+																		357 text standard
+																	358 cell
+																		359 text unspecified
+																	360 cell
+																		361 text standard (explicit on-demand context)
+																362 row GPT OSS Safeguard 20B us-east-1 $2.70 $0.0700000000 $0.2000000000 $0.0002700000 $0.2700000000 OpenAI amazon_billed standard unspecified standard
+																	363 cell
+																		364 text GPT OSS Safeguard 20B
+																	365 cell
+																		366 text us-east-1
+																	367 cell
+																		368 text $2.70
+																	369 cell
+																		370 text $0.0700000000
+																	371 cell
+																		372 text $0.2000000000
+																	373 cell
+																		374 text $0.0002700000
+																	375 cell
+																		376 text $0.2700000000
+																	377 cell
+																		378 text OpenAI
+																	379 cell
+																		380 text amazon_billed
+																	381 cell
+																		382 text standard
+																	383 cell
+																		384 text unspecified
+																	385 cell
+																		386 text standard
+																387 row NVIDIA Nemotron Nano 2 us-east-1 $2.90 $0.0600000000 $0.2300000000 $0.0002900000 $0.2900000000 Nvidia amazon_billed standard unspecified standard (explicit on-demand context)
+																	388 cell
+																		389 text NVIDIA Nemotron Nano 2
+																	390 cell
+																		391 text us-east-1
+																	392 cell
+																		393 text $2.90
+																	394 cell
+																		395 text $0.0600000000
+																	396 cell
+																		397 text $0.2300000000
+																	398 cell
+																		399 text $0.0002900000
+																	400 cell
+																		401 text $0.2900000000
+																	402 cell
+																		403 text Nvidia
+																	404 cell
+																		405 text amazon_billed
+																	406 cell
+																		407 text standard
+																	408 cell
+																		409 text unspecified
+																	410 cell
+																		411 text standard (explicit on-demand context)
+															412 image
+													413 text Page 1 of 1 · 50 configurations per page. Sorted by exact monthly cost, then configuration ID.
+													414 container
+														415 combo box (settable) Pin configurations for Sensitivity, Placeholder: Choose options
+														416 pop-up button Open
+													417 text Choose up to 10 configurations from the full filtered shortlist, across all Compare pages. Pins stay selected when pages or workload inputs change, while the configuration remains eligible. Clear all pins to restore the lowest-cost 10. Different tiers remain separate configurations.
+													418 disclosure triangle Publisher identifiers and offer details for this page
+														419 text Publisher identifiers and offer details for this page
+													420 disclosure triangle Monthly token and cost breakdown
+														421 text Monthly token and cost breakdown
+													422 disclosure triangle Non-AWS evaluation metrics
+														423 text Non-AWS evaluation metrics
+												424 disclosure triangle Exclusions and preparation diagnostics
+													425 text Exclusions and preparation diagnostics
+										426 image
+							427

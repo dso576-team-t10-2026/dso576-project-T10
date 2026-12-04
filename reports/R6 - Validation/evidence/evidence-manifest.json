@@ -1,0 +1,40 @@
+{
+  "checked_date_pacific": "2026-12-03",
+  "repo_commit": "66fdf10db3122e08648a489749c7abea40334010",
+  "dataset_revision": "72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694",
+  "live_url": "https://dso576-t10-final.streamlit.app/",
+  "verified_live_text_files": [
+    "opening-ax.txt",
+    "marta-ax.txt",
+    "sophie-pilot-ax.txt",
+    "sophie-rollout-ax.txt",
+    "sophie-sensitivity-ax.txt",
+    "sophie-100k-ax.txt",
+    "amy-ax.txt"
+  ],
+  "files": {
+    "marta-prices.png": "c23fe2b4adb2d96a7e1eecec6c8f79192c999abd1c703285f1afb9aa77479a5e",
+    "original-data-check.txt": "66c7ae2dc8a2e0fe9a80c1632c9a8cc6a7e2bfe5f265af5964b3c7d0c43ef1a6",
+    "sophie-pilot.png": "3cee976d9ea472b6ed0e12489096d5be6192971da1f9614b740a69251088e905",
+    "marta-ax.txt": "5f8c5e4c61c5df83df14525b2202ece178b3c5418d06d145adc1b7bd32967196",
+    "direct-csv-check.txt": "256ef8c5432532656c50488e2f75c24f01afe30fefa994410bb411f2cdaa976f",
+    "sophie-pilot-ax.txt": "d4656c02498e520df973960c54f4238eca4e017fe39bd6e2078958a5e14feeff",
+    "amy.png": "9d46380e9e55dc5cb6edf2d89c1144f63aeec48d97e2ec69a871d484812e6173",
+    "opening-ax.txt": "5de3ee3325ea540e592e4bf5cd9db3fa925e981d3034f1ecc13f04849fd2fd84",
+    "independent-numbers.json": "3e89bc9a045ab980544080c930b0afb00ab343ea78ef45df3636563b2e47fad2",
+    "sophie-rollout.png": "cf90c9af72ea80536d4b96a424679f2483caadc6011ea878908786677413a4a7",
+    "calculation-check.txt": "f77ca565638417e0462b248dfbc6c5074a58ead09cf2a7b29ac5ddb6662a40b4",
+    "opening.png": "bb7cfa1504f214999363e37b52666a248c1063f8a604dcecd1fa25ecc719984a",
+    "sophie-100k-ax.txt": "1f8b678bfaf465a06a2c5741b06501db6398c1d0315a27171d45dcc474d31119",
+    "marta.png": "00f17697c2f855adb30f36658dcc5288429ff9f7a5ebbb50ca38e4f250e06373",
+    "amy-ax.txt": "9784874bb1211af6525688ba8820b12e522084a6a7ff555a1181865cc2b25679",
+    "sophie-sensitivity.png": "b90c397faadbb0906596556fd71df63984b9f01f0c0ba724b7e0a966d9541734",
+    "check_case_csv.py": "a56c89074faf1cd5a1955ada408c586b10d88ecfe5e658430ec2254174949793",
+    "sophie-rollout-ax.txt": "7308d38f5dbaf359c671b8657ae6bc5817119929d5200a01c70ca68010624997",
+    "sophie-100k.png": "a7d94b89296faa93bb5e3a570c7f202496c7ff54b22413b2319dc77f35ff9926",
+    "sophie-sensitivity-ax.txt": "518517c73c0d547d6a43bcd905ec62fccd39e787230b09633c27cc09f5b6d736",
+    "opening-prices.png": "d7f9d17d8bbf929faa9c3824f7b77a4ff295e9a25dd76ddf03884859f1836b56",
+    "repository-scripts/verify_original_rows.py": "9984b984b52ac6c503553912fa22135e4b0bde7952199b91d32c6762ab972ba3",
+    "repository-scripts/validate_numbers.py": "efa214e65d21646b45e442ff212183f48081501473dd8896c275311507a56f29"
+  }
+}

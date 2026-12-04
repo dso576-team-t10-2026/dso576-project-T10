@@ -1,0 +1,4 @@
+bedrock_foundation_models.csv: 3254027 bytes; SHA-256 d8aa334d1d474a596fb960d301ac963654cb1cc43fbae6ae179cb81b740c4ff7; source download recorded 2026-12-03T23:00:41.468901+00:00; 7026 original rows, 7026 matched, 0 exact duplicates
+bedrock_service_all.csv: 6127209 bytes; SHA-256 cd9e82b13ae7e9ec19f9597eb9fcb05303df7e38b25b1c98364b5ec2a4d07616; source download recorded 2026-12-03T23:00:41.467798+00:00; 13315 original rows, 13315 matched, 0 exact duplicates
+PASS: all 20341 stored source records match the original files field by field; no unmatched records.
+Scope: raw-field provenance only; this does not validate normalization, exclusions or pairing.

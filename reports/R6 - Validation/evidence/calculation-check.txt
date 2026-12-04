@@ -1,0 +1,178 @@
+{
+  "dataset_revision": "72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694",
+  "stored_price_rows": 20341,
+  "complete_configurations_all_regions": 2336,
+  "recovered_count_label_configurations": [
+    {
+      "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-south-1",
+      "input_usd_per_million": "1.1000000000",
+      "output_usd_per_million": "5.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "6.6000000000"
+    },
+    {
+      "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-south-2",
+      "input_usd_per_million": "1.1000000000",
+      "output_usd_per_million": "5.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "6.6000000000"
+    },
+    {
+      "model": "Claude Haiku 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "1.1000000000",
+      "output_usd_per_million": "5.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "6.6000000000"
+    },
+    {
+      "model": "Claude Opus 4.6 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "5.5000000000",
+      "output_usd_per_million": "27.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "33.0000000000"
+    },
+    {
+      "model": "Claude Sonnet 4.5 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "3.3000000000",
+      "output_usd_per_million": "16.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "19.8000000000"
+    },
+    {
+      "model": "Claude Sonnet 4.6 (Amazon Bedrock Edition)",
+      "region": "ap-southeast-6",
+      "input_usd_per_million": "3.3000000000",
+      "output_usd_per_million": "16.5000000000",
+      "monthly_usd_at_1000_requests_and_1000_tokens_each": "19.8000000000"
+    }
+  ],
+  "us_east_configurations": 176,
+  "us_east_distinct_model_labels": 120,
+  "eu_pair_configurations": 235,
+  "voxtral_default_monthly_usd": "0.0800000000",
+  "elena_gemma_monthly_usd": "0.1200000000",
+  "elena_difference_usd": "0.0400000000",
+  "opening_cheapest": [
+    {
+      "model": "Voxtral Mini 1.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.0800000000"
+    },
+    {
+      "model": "Voxtral Mini 1.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.0800000000"
+    },
+    {
+      "model": "Gemma 3 4B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.1200000000"
+    },
+    {
+      "model": "google.gemma-4-e2b",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.1200000000"
+    },
+    {
+      "model": "Gemma 3 4B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.1200000000"
+    },
+    {
+      "model": "Nova Micro",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.1750000000"
+    },
+    {
+      "model": "Llama 3.2 1B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.2000000000"
+    },
+    {
+      "model": "Ministral 3B 3.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.2000000000"
+    },
+    {
+      "model": "Ministral 3B 3.0",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "standard",
+      "monthly_usd": "0.2000000000"
+    },
+    {
+      "model": "GPT OSS Safeguard 20B",
+      "region": "us-east-1",
+      "source": "bedrock_service_all.csv",
+      "tier": "",
+      "monthly_usd": "0.2700000000"
+    }
+  ],
+  "sophie": [
+    {
+      "requests": 10000,
+      "monthly_usd": "0.8000000000",
+      "configurations_within_5_usd": 34
+    },
+    {
+      "requests": 50000,
+      "monthly_usd": "4.0000000000",
+      "configurations_within_5_usd": 2
+    },
+    {
+      "requests": 100000,
+      "monthly_usd": "8.0000000000",
+      "configurations_within_5_usd": 0
+    }
+  ],
+  "marta": [
+    {
+      "region": "eu-west-1",
+      "monthly_usd": "0.2400000000"
+    },
+    {
+      "region": "eu-central-1",
+      "monthly_usd": "0.2400000000"
+    }
+  ],
+  "amy": [
+    {
+      "output_tokens": 250,
+      "input_usd": "0.0500000000",
+      "output_usd": "0.0225000000",
+      "total_usd": "0.0725000000"
+    },
+    {
+      "output_tokens": 500,
+      "input_usd": "0.0500000000",
+      "output_usd": "0.0450000000",
+      "total_usd": "0.0950000000"
+    },
+    {
+      "output_tokens": 1000,
+      "input_usd": "0.0500000000",
+      "output_usd": "0.0900000000",
+      "total_usd": "0.1400000000"
+    }
+  ],
+  "amy_saving_usd": "0.0675000000",
+  "amy_saving_percent": "48.21428571428571428571428571",
+  "scope": "Independent SQL and preserved original-unit checks of the committed snapshot, not current AWS prices or real invoices."
+}
+INDEPENDENT NUMBER CHECKS: PASS

@@ -1,0 +1,362 @@
+URL: https://dso576-t10-final.streamlit.app/
+Observed December 3, 2026 Pacific
+heading AWS Bedrock Model Cost Comparison, Value: 1
+													35 text AWS Bedrock Model Cost Comparison
+													36 link Link to heading, Value: dso576-t10-final.streamlit.app/~/+/#aws-bedrock-model-cost-comparison
+												37 text Shortlist model–region configurations for a known workload, then stress-test monthly request volume.
+												38 text Published AWS list-price estimates only — not your actual bill; discounts, credits, taxes, quality and latency are excluded.
+												39 text A listed price does not guarantee access: a model may be Legacy, past end of life, or unavailable to your account or in your selected region. Check its current AWS model card and account access before choosing it.
+												40 text Activated dataset 72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694 · Schema 1 · Read-only snapshot; refresh only with explicit preparation.
+												41 disclosure triangle Price snapshots and lineage
+													42 text Price snapshots and lineage
+												43 text Bedrock only · Standard, uncached, non-batch, non-provisioned text-token pricing. Global and regional serving contexts remain separate. Audio, image and video token charges are excluded, including for multimodal and speech models.
+												44 text Some valid text-token prices are not included, including long-context rates. A missing price can hide a choice or make an estimate too low; check AWS pricing and context limits before deciding.
+												45 container
+													46 container Selected values
+														47 container eu-west-1
+															48 text eu-west-1
+															49 button Remove eu-west-1
+													50 combo box (settable) Region(s)
+													51 button Clear all
+													52 pop-up button Open
+												53 container
+													54 text field (settable) Input tokens/request, Value: 1000
+												55 container
+													56 text field (settable) Output tokens/request, Value: 1000
+												57 container
+													58 text field (settable) Requests/month, Value: 1000
+												59 container
+													60 text field (settable) Maximum monthly USD (optional)
+												61 container
+													62 text field (settable) Sensitivity requests/month (comma-separated), Value: 10000, 25000, 50000, 100000
+												63 text Separate values with a comma and a space; do not use thousands separators. Maximum: 1,000,000,000,000 per input.
+												64 stepper (settable, float) Compare page, Value: 1
+												65 button (disabled) Decrement
+												66 button Increment
+												67 text Active workload: 1,000 input + 1,000 output tokens/request × 1,000 requests/month. Budget: unset USD.
+												68 tab group
+													69 tab (settable, integer) Compare, Value: 0
+														70 text Compare
+													71 tab (selected) Sensitivity, Value: 1
+														72 text Sensitivity
+												73 container Sensitivity
+													74 text Lowest-cost 10 configurations in the current base-case shortlist. Tokens/request stay fixed; the base-case budget is not reapplied at each scenario. The active request volume is always included. This is a cost projection, not an AWS spending limit.
+													75 container
+														76 graphics symbol
+														77 graphics symbol
+														78 graphics symbol
+														79 graphics symbol
+														80 graphics symbol
+														81 graphics symbol
+														82 graphics symbol
+														83 graphics symbol
+														84 graphics symbol
+														85 graphics symbol
+														86 graphics symbol
+														87 text 0
+														88 text 20k
+														89 text 40k
+														90 text 60k
+														91 text 80k
+														92 text 100k
+														93 text 0
+														94 text 10
+														95 text 20
+														96 text 30
+														97 graphics symbol
+														98 text Model · region · source · scope
+														99 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210
+														100 graphics symbol
+														101 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570
+														102 graphics symbol
+														103 text Gemma 3 4B | eu-west-1 | amazon_billed | standard | unspecified | cfa5b3
+														104 graphics symbol
+														105 text Gemma 3 4B | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | d10491
+														106 graphics symbol
+														107 text Nova Micro | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 4c33c5
+														108 graphics symbol
+														109 text Llama 3.2 1B | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | bc8d03
+														110 graphics symbol
+														111 text Ministral 3B 3.0 | eu-west-1 | amazon_billed | standard | unspecified | 5af92b
+														112 graphics symbol
+														113 text Ministral 3B 3.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | c31ff0
+														114 graphics symbol
+														115 text GPT OSS Safeguard 20B | eu-west-1 | amazon_billed | standard | unspecified | 86e92e
+														116 graphics symbol
+														117 text GPT OSS Safeguard 20B | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | c8171a
+														118 graphics symbol
+														119 text Monthly requests
+														120 text Estimated monthly USD
+														121 text Active volume
+														122 toolbar
+															123 button Download plot as a PNG
+															124 container
+																125 button Zoom
+																126 button Pan
+															127 container
+																128 button Zoom in
+																129 button Zoom out
+																130 button Autoscale
+																131 button Reset axes
+															132 button Fullscreen
+													133 container
+														134 button Show/hide columns
+														135 button Download as CSV
+														136 button Search
+														137 button Fullscreen
+														138 container
+															139 table
+																140 row Configuration Requests/month Exact monthly USD Change from active workload USD Active workload Over budget
+																	141 column header
+																		142 text Configuration
+																	143 column header
+																		144 text Requests/month
+																	145 column header
+																		146 text Exact monthly USD
+																	147 column header
+																		148 text Change from active workload USD
+																	149 column header
+																		150 text Active workload
+																	151 column header
+																		152 text Over budget
+																153 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210 1000 $0.1000000000 $0.0000000000 true false
+																	154 cell
+																		155 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210
+																	156 cell
+																		157 text 1000
+																	158 cell
+																		159 text $0.1000000000
+																	160 cell
+																		161 text $0.0000000000
+																	162 cell
+																		163 text true
+																	164 cell
+																		165 text false
+																166 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210 10000 $1.0000000000 $0.9000000000 false false
+																	167 cell
+																		168 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210
+																	169 cell
+																		170 text 10000
+																	171 cell
+																		172 text $1.0000000000
+																	173 cell
+																		174 text $0.9000000000
+																	175 cell
+																		176 text false
+																	177 cell
+																		178 text false
+																179 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210 25000 $2.5000000000 $2.4000000000 false false
+																	180 cell
+																		181 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210
+																	182 cell
+																		183 text 25000
+																	184 cell
+																		185 text $2.5000000000
+																	186 cell
+																		187 text $2.4000000000
+																	188 cell
+																		189 text false
+																	190 cell
+																		191 text false
+																192 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210 50000 $5.0000000000 $4.9000000000 false false
+																	193 cell
+																		194 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210
+																	195 cell
+																		196 text 50000
+																	197 cell
+																		198 text $5.0000000000
+																	199 cell
+																		200 text $4.9000000000
+																	201 cell
+																		202 text false
+																	203 cell
+																		204 text false
+																205 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210 100000 $10.0000000000 $9.9000000000 false false
+																	206 cell
+																		207 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard | unspecified | 1dd210
+																	208 cell
+																		209 text 100000
+																	210 cell
+																		211 text $10.0000000000
+																	212 cell
+																		213 text $9.9000000000
+																	214 cell
+																		215 text false
+																	216 cell
+																		217 text false
+																218 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570 1000 $0.1000000000 $0.0000000000 true false
+																	219 cell
+																		220 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570
+																	221 cell
+																		222 text 1000
+																	223 cell
+																		224 text $0.1000000000
+																	225 cell
+																		226 text $0.0000000000
+																	227 cell
+																		228 text true
+																	229 cell
+																		230 text false
+																231 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570 10000 $1.0000000000 $0.9000000000 false false
+																	232 cell
+																		233 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570
+																	234 cell
+																		235 text 10000
+																	236 cell
+																		237 text $1.0000000000
+																	238 cell
+																		239 text $0.9000000000
+																	240 cell
+																		241 text false
+																	242 cell
+																		243 text false
+																244 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570 25000 $2.5000000000 $2.4000000000 false false
+																	245 cell
+																		246 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570
+																	247 cell
+																		248 text 25000
+																	249 cell
+																		250 text $2.5000000000
+																	251 cell
+																		252 text $2.4000000000
+																	253 cell
+																		254 text false
+																	255 cell
+																		256 text false
+																257 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570 50000 $5.0000000000 $4.9000000000 false false
+																	258 cell
+																		259 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570
+																	260 cell
+																		261 text 50000
+																	262 cell
+																		263 text $5.0000000000
+																	264 cell
+																		265 text $4.9000000000
+																	266 cell
+																		267 text false
+																	268 cell
+																		269 text false
+																270 row Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570 100000 $10.0000000000 $9.9000000000 false false
+																	271 cell
+																		272 text Voxtral Mini 1.0 | eu-west-1 | amazon_billed | standard (explicit on-demand context) | unspecified | 613570
+																	273 cell
+																		274 text 100000
+																	275 cell
+																		276 text $10.0000000000
+																	277 cell
+																		278 text $9.9000000000
+																	279 cell
+																		280 text false
+																	281 cell
+																		282 text false
+																283 row Gemma 3 4B | eu-west-1 | amazon_billed | standard | unspecified | cfa5b3 1000 $0.1400000000 $0.0000000000 true false
+																	284 cell
+																		285 text Gemma 3 4B | eu-west-1 | amazon_billed | standard | unspecified | cfa5b3
+																	286 cell
+																		287 text 1000
+																	288 cell
+																		289 text $0.1400000000
+																	290 cell
+																		291 text $0.0000000000
+																	292 cell
+																		293 text true
+																	294 cell
+																		295 text false
+																296 row Gemma 3 4B | eu-west-1 | amazon_billed | standard | unspecified | cfa5b3 10000 $1.4000000000 $1.2600000000 false false
+																	297 cell
+																		298 text Gemma 3 4B | eu-west-1 | amazon_billed | standard | unspecified | cfa5b3
+																	299 cell
+																		300 text 10000
+																	301 cell
+																		302 text $1.4000000000
+																	303 cell
+																		304 text $1.2600000000
+																	305 cell
+																		306 text false
+																	307 cell
+																		308 text false
+															309 image
+													310 container
+														311 disclosure triangle Compare answer lengths
+															312 text Compare answer lengths
+														313 container
+															314 Tick box Compare output-token scenarios, Value: 1
+															315 text Compare output-token scenarios
+														316 container
+															317 combo box (settable) Fixed configuration for answer-length comparison, Value: Gemma 3 4B | eu-west-1 | amazon_billed | standard | unspecified | cfa5b3, Placeholder: Choose an option
+															318 pop-up button Open
+														319 container
+															320 text field (settable) Assumed output tokens/request (comma-separated), Value: 250, 500, 1000
+														321 text Fixed: 1,000 input tokens/request and 1,000 requests/month. Separate values with a comma and a space, without thousands separators. The active output assumption is included as the baseline. These are assumed generated lengths, not guaranteed behavior or a maxTokens setting; review actual usage and answer usefulness separately.
+														322 container
+															323 button Show/hide columns
+															324 button Download as CSV
+															325 button Search
+															326 button Fullscreen
+															327 container
+																328 table
+																	329 row Output tokens/request Input USD Output USD Total USD Savings vs active USD Savings percent Active output assumption
+																		330 column header
+																			331 text Output tokens/request
+																		332 column header
+																			333 text Input USD
+																		334 column header
+																			335 text Output USD
+																		336 column header
+																			337 text Total USD
+																		338 column header
+																			339 text Savings vs active USD
+																		340 column header
+																			341 text Savings percent
+																		342 column header
+																			343 text Active output assumption
+																	344 row 250 $0.0500000000 $0.0225000000 $0.0725000000 $0.0675000000 48.21% false
+																		345 cell
+																			346 text 250
+																		347 cell
+																			348 text $0.0500000000
+																		349 cell
+																			350 text $0.0225000000
+																		351 cell
+																			352 text $0.0725000000
+																		353 cell
+																			354 text $0.0675000000
+																		355 cell
+																			356 text 48.21%
+																		357 cell
+																			358 text false
+																	359 row 500 $0.0500000000 $0.0450000000 $0.0950000000 $0.0450000000 32.14% false
+																		360 cell
+																			361 text 500
+																		362 cell
+																			363 text $0.0500000000
+																		364 cell
+																			365 text $0.0450000000
+																		366 cell
+																			367 text $0.0950000000
+																		368 cell
+																			369 text $0.0450000000
+																		370 cell
+																			371 text 32.14%
+																		372 cell
+																			373 text false
+																	374 row 1000 $0.0500000000 $0.0900000000 $0.1400000000 $0.0000000000 0.00% true
+																		375 cell
+																			376 text 1000
+																		377 cell
+																			378 text $0.0500000000
+																		379 cell
+																			380 text $0.0900000000
+																		381 cell
+																			382 text $0.1400000000
+																		383 cell
+																			384 text $0.0000000000
+																		385 cell
+																			386 text 0.00%
+																		387 cell
+																			388 text true
+																389 image
+												390 disclosure triangle Exclusions and preparation diagnostics
+													391 text Exclusions and preparation diagnostics
+										392 image
+							393

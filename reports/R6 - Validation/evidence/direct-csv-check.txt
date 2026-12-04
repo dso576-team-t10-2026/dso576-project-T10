@@ -1,0 +1,277 @@
+{
+  "source": "bedrock_service_all.csv",
+  "metadata": [
+    [
+      "FormatVersion",
+      "v1.0"
+    ],
+    [
+      "Disclaimer",
+      "This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/"
+    ],
+    [
+      "Publication Date",
+      "2026-10-16T21:08:06Z"
+    ],
+    [
+      "Version",
+      "20261016210806"
+    ],
+    [
+      "OfferCode",
+      "AmazonBedrock"
+    ]
+  ],
+  "checks": [
+    {
+      "model": "Voxtral Mini 1.0",
+      "region": "us-east-1",
+      "source_rows": {
+        "input": {
+          "original_row_number": 11894,
+          "sku": "WS67YY6G4ZQ6H736",
+          "rate_code": "WS67YY6G4ZQ6H736.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0000400000",
+          "usage_type": "USE1-mistral.voxtral-mini-3b-2507-mantle-input-tokens-standard",
+          "provider": "Mistral",
+          "term": "OnDemand",
+          "tier": "standard"
+        },
+        "output": {
+          "original_row_number": 2350,
+          "sku": "7CBDMBCVMEJYUJB8",
+          "rate_code": "7CBDMBCVMEJYUJB8.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0000400000",
+          "usage_type": "USE1-mistral.voxtral-mini-3b-2507-mantle-output-tokens-standard",
+          "provider": "Mistral",
+          "term": "OnDemand",
+          "tier": "standard"
+        }
+      },
+      "scenarios": [
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 1000,
+          "input_usd": "0.0400000000",
+          "output_usd": "0.0400000000",
+          "monthly_usd": "0.0800000000",
+          "per_request_usd": "0.0000800000"
+        },
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 10000,
+          "input_usd": "0.4000000000",
+          "output_usd": "0.4000000000",
+          "monthly_usd": "0.8000000000",
+          "per_request_usd": "0.0000800000"
+        },
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 25000,
+          "input_usd": "1.0000000000",
+          "output_usd": "1.0000000000",
+          "monthly_usd": "2.0000000000",
+          "per_request_usd": "0.0000800000"
+        },
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 50000,
+          "input_usd": "2.0000000000",
+          "output_usd": "2.0000000000",
+          "monthly_usd": "4.0000000000",
+          "per_request_usd": "0.0000800000"
+        },
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 100000,
+          "input_usd": "4.0000000000",
+          "output_usd": "4.0000000000",
+          "monthly_usd": "8.0000000000",
+          "per_request_usd": "0.0000800000"
+        }
+      ]
+    },
+    {
+      "model": "Gemma 3 4B",
+      "region": "us-east-1",
+      "source_rows": {
+        "input": {
+          "original_row_number": 3211,
+          "sku": "9E5YX7K8ZEAFZRC4",
+          "rate_code": "9E5YX7K8ZEAFZRC4.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0000400000",
+          "usage_type": "USE1-google.gemma-3-4b-it-mantle-input-tokens-standard",
+          "provider": "Google",
+          "term": "OnDemand",
+          "tier": "standard"
+        },
+        "output": {
+          "original_row_number": 13042,
+          "sku": "ZCDMM2PEJVU7TQQH",
+          "rate_code": "ZCDMM2PEJVU7TQQH.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0000800000",
+          "usage_type": "USE1-google.gemma-3-4b-it-mantle-output-tokens-standard",
+          "provider": "Google",
+          "term": "OnDemand",
+          "tier": "standard"
+        }
+      },
+      "scenarios": [
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 1000,
+          "input_usd": "0.0400000000",
+          "output_usd": "0.0800000000",
+          "monthly_usd": "0.1200000000",
+          "per_request_usd": "0.0001200000"
+        }
+      ]
+    },
+    {
+      "model": "Ministral 3B 3.0",
+      "region": "eu-central-1",
+      "source_rows": {
+        "input": {
+          "original_row_number": 11401,
+          "sku": "VKYRMVYQT448ARSW",
+          "rate_code": "VKYRMVYQT448ARSW.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0001200000",
+          "usage_type": "EUC1-mistral.ministral-3-3b-instruct-mantle-input-tokens-standard",
+          "provider": "Mistral",
+          "term": "OnDemand",
+          "tier": "standard"
+        },
+        "output": {
+          "original_row_number": 7283,
+          "sku": "JZNEJHPQFHKAA3U4",
+          "rate_code": "JZNEJHPQFHKAA3U4.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0001200000",
+          "usage_type": "EUC1-mistral.ministral-3-3b-instruct-mantle-output-tokens-standard",
+          "provider": "Mistral",
+          "term": "OnDemand",
+          "tier": "standard"
+        }
+      },
+      "scenarios": [
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 1000,
+          "input_usd": "0.1200000000",
+          "output_usd": "0.1200000000",
+          "monthly_usd": "0.2400000000",
+          "per_request_usd": "0.0002400000"
+        }
+      ]
+    },
+    {
+      "model": "Ministral 3B 3.0",
+      "region": "eu-west-1",
+      "source_rows": {
+        "input": {
+          "original_row_number": 9299,
+          "sku": "QJF4FKASDKHZAXEW",
+          "rate_code": "QJF4FKASDKHZAXEW.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0001200000",
+          "usage_type": "EU-mistral.ministral-3-3b-instruct-mantle-input-tokens-standard",
+          "provider": "Mistral",
+          "term": "OnDemand",
+          "tier": "standard"
+        },
+        "output": {
+          "original_row_number": 2635,
+          "sku": "7YREYR5KTSH9EUTU",
+          "rate_code": "7YREYR5KTSH9EUTU.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0001200000",
+          "usage_type": "EU-mistral.ministral-3-3b-instruct-mantle-output-tokens-standard",
+          "provider": "Mistral",
+          "term": "OnDemand",
+          "tier": "standard"
+        }
+      },
+      "scenarios": [
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 1000,
+          "input_usd": "0.1200000000",
+          "output_usd": "0.1200000000",
+          "monthly_usd": "0.2400000000",
+          "per_request_usd": "0.0002400000"
+        }
+      ]
+    },
+    {
+      "model": "Gemma 3 4B",
+      "region": "eu-west-1",
+      "source_rows": {
+        "input": {
+          "original_row_number": 5743,
+          "sku": "FC56AWRNWVRKTXZD",
+          "rate_code": "FC56AWRNWVRKTXZD.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0000500000",
+          "usage_type": "EU-google.gemma-3-4b-it-mantle-input-tokens-standard",
+          "provider": "Google",
+          "term": "OnDemand",
+          "tier": "standard"
+        },
+        "output": {
+          "original_row_number": 11083,
+          "sku": "UTFA74ZJKABT27JW",
+          "rate_code": "UTFA74ZJKABT27JW.JRTCKXETXF.6YS6EN2CT7",
+          "unit": "1K tokens",
+          "rate": "0.0000900000",
+          "usage_type": "EU-google.gemma-3-4b-it-mantle-output-tokens-standard",
+          "provider": "Google",
+          "term": "OnDemand",
+          "tier": "standard"
+        }
+      },
+      "scenarios": [
+        {
+          "input_tokens": 1000,
+          "output_tokens": 250,
+          "requests": 1000,
+          "input_usd": "0.0500000000",
+          "output_usd": "0.0225000000",
+          "monthly_usd": "0.0725000000",
+          "per_request_usd": "0.0000725000"
+        },
+        {
+          "input_tokens": 1000,
+          "output_tokens": 500,
+          "requests": 1000,
+          "input_usd": "0.0500000000",
+          "output_usd": "0.0450000000",
+          "monthly_usd": "0.0950000000",
+          "per_request_usd": "0.0000950000"
+        },
+        {
+          "input_tokens": 1000,
+          "output_tokens": 1000,
+          "requests": 1000,
+          "input_usd": "0.0500000000",
+          "output_usd": "0.0900000000",
+          "monthly_usd": "0.1400000000",
+          "per_request_usd": "0.0001400000"
+        }
+      ]
+    }
+  ]
+}
+DIRECT ORIGINAL-CSV CASE ARITHMETIC: PASS
