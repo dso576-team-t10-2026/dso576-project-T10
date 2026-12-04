@@ -1,0 +1,49 @@
+$ python -m pytest -vv --tb=short tests/test_filter.py::test_money_budget_scenarios
+============================= test session starts ==============================
+platform darwin -- Python 3.11.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/tianna/dso576/dso576-project-T10/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/var/folders/hf/1d4t01pn2ns9prdzbt46lr1r0000gn/T/t10-r5-mutations-einqxfrp
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 1 item
+
+tests/test_filter.py::test_money_budget_scenarios FAILED                 [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_money_budget_scenarios __________________________
+tests/test_filter.py:15: in test_money_budget_scenarios
+    assert [r.rows[0][k] for k in ('monthly_cost_usd','per_request_cost_usd','per_1000_requests_usd')]==[Decimal('4'),Decimal('.004'),Decimal('4')]
+E   AssertionError: assert [Decimal('4.000'), Decimal('4.000'), Decimal('4.000')] == [Decimal('4'), Decimal('0.004'), Decimal('4')]
+E     
+E     At index 1 diff: Decimal('4.000') != Decimal('0.004')
+E     
+E     Full diff:
+E       [
+E     -     Decimal('4'),
+E     -     Decimal('0.004'),
+E     ?              ^   ^
+E     +     Decimal('4.000'),
+E     ?              ^   ^
+E     -     Decimal('4'),
+E     +     Decimal('4.000'),
+E     ?               ++++
+E     +     Decimal('4.000'),
+E       ]
+=========================== short test summary info ============================
+FAILED tests/test_filter.py::test_money_budget_scenarios - AssertionError: assert [Decimal('4.000'), Decimal('4.000'), Decimal('4.000')] == [Decimal('4'), Decimal('0.004'), Decimal('4')]
+  
+  At index 1 diff: Decimal('4.000') != Decimal('0.004')
+  
+  Full diff:
+    [
+  -     Decimal('4'),
+  -     Decimal('0.004'),
+  ?              ^   ^
+  +     Decimal('4.000'),
+  ?              ^   ^
+  -     Decimal('4'),
+  +     Decimal('4.000'),
+  ?               ++++
+  +     Decimal('4.000'),
+    ]
+============================== 1 failed in 0.11s ===============================

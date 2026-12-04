@@ -1,0 +1,383 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:181: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:181: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:181: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+2026-12-03 22:16:37.898 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 22:16:39.183 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:41.777 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:42.845 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:43.455 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:44.023 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:44.602 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:45.160 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:46.233 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:47.266 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:47.300 The widget with key "regions" was created with a default value but also had its value set via the Session State API.
+Stack (most recent call last):
+  File "/opt/anaconda3/lib/python3.11/threading.py", line 1002, in _bootstrap
+    self._bootstrap_inner()
+  File "/opt/anaconda3/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "/opt/anaconda3/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/testing/v1/local_script_runner.py", line 144, in _run_script_thread
+    super()._run_script_thread()
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 436, in _run_script_thread
+    self._run_script(request.rerun_data)
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 949, in _run_script
+    ) = exec_func_with_error_handling(code_to_exec, ctx)
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+  File "/Users/tianna/dso576/dso576-project-T10/app.py", line 27, in <module>
+    selected = st.multiselect('Region(s)',regions,default=['us-east-1'] if 'us-east-1' in regions else [],key='regions')
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/runtime/metrics_util.py", line 725, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/elements/widgets/multiselect.py", line 676, in multiselect
+    return self._multiselect(
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/elements/widgets/multiselect.py", line 732, in _multiselect
+    check_widget_policies(
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/elements/lib/policies.py", line 146, in check_widget_policies
+    check_session_state_rules(
+  File "/Users/tianna/dso576/dso576-project-T10/.venv/lib/python3.11/site-packages/streamlit/elements/lib/policies.py", line 90, in check_session_state_rules
+    _LOGGER.warning(
+2026-12-03 22:16:47.396 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:16:53.982 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:00.226 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:06.371 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:12.542 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:19.025 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:25.263 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:31.320 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:37.443 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-03 22:17:38.006 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+{
+  "checked_at_utc": "2026-12-04T06:17:38.022842+00:00",
+  "dataset_revision": "72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694",
+  "source_sha256": {
+    "app.py": "69e69fd122da80355f3ad6ba5ddacb78057a9ccb30590acfba6568512e5b0634",
+    "src/filter.py": "ea6767abe73255463e6029a320d4efd41385fc19be85e1cc1397573bd95b8421",
+    "src/views.py": "3af6a12066312201fd8554ab17f43f4a6353c95d1ba0d2f15d727137f7941074",
+    "src/loader.py": "806a96dc3823231979b115d56b5a9e137bb4b436f8855f87a47694a5b36d4119"
+  },
+  "local_only": true,
+  "region_count": 36,
+  "eligible_rate_rows": 12354,
+  "all_region_configurations": 2336,
+  "tiny_region": {
+    "region": "ap-east-1",
+    "configurations": 4,
+    "distinct_model_labels": 2,
+    "models": [
+      "Kimi K3",
+      "xai.grok-4.6"
+    ]
+  },
+  "repeated_evaluations": 30,
+  "repeated_evaluation_median_seconds": 6.179726833011955,
+  "repeated_evaluation_max_seconds": 7.264238332980312,
+  "opening": {
+    "configurations": 176,
+    "model": "Voxtral Mini 1.0",
+    "monthly_usd": "0.0800000000",
+    "per_request_usd": "0.0000800000"
+  },
+  "cross_view_consistency": "Compare, exact breakdown and active Sensitivity agree with explicit arithmetic; opening table restored exactly",
+  "events": [
+    {
+      "action": "opening",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "500,",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [
+        "Sensitivity scenarios: item 2 is blank; remove it or enter a value"
+      ],
+      "info": []
+    },
+    {
+      "action": "500,,1000",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [
+        "Sensitivity scenarios: item 2 is blank; remove it or enter a value"
+      ],
+      "info": []
+    },
+    {
+      "action": "10,000, 50,000, 100,000",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [
+        "Sensitivity scenarios: separate values with a comma and a space; do not use thousands separators"
+      ],
+      "info": []
+    },
+    {
+      "action": "30 scenarios",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "31 scenarios rejected",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [
+        "Sensitivity scenarios: use at most 30 values"
+      ],
+      "info": []
+    },
+    {
+      "action": "field 2: 1000000000000000000000000000000",
+      "metrics": [],
+      "errors": [
+        "Requests/month: maximum is 1,000,000,000,000"
+      ],
+      "info": []
+    },
+    {
+      "action": "field 1: 1000000000000000000000000000000",
+      "metrics": [],
+      "errors": [
+        "Output tokens/request: maximum is 1,000,000,000,000"
+      ],
+      "info": []
+    },
+    {
+      "action": "field 0: -1",
+      "metrics": [],
+      "errors": [
+        "Input tokens/request: enter a nonnegative integer"
+      ],
+      "info": []
+    },
+    {
+      "action": "field 3: NaN",
+      "metrics": [],
+      "errors": [
+        "Budget: enter a finite nonnegative USD amount"
+      ],
+      "info": []
+    },
+    {
+      "action": "all workload fields at maximum",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "budget empties results",
+      "metrics": [
+        "0",
+        "0"
+      ],
+      "errors": [],
+      "info": [
+        "Your monthly budget of 0.05 USD excludes all model configurations in the selected region(s). The minimum estimated monthly cost is 0.08 USD. Increase or clear the budget to see results.",
+        "No configurations fit the budget. Increase or clear the maximum monthly USD.",
+        "No model configurations match the current filters."
+      ]
+    },
+    {
+      "action": "use minimum budget",
+      "metrics": [
+        "2",
+        "1"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "clear budget",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "no region",
+      "metrics": [],
+      "errors": [],
+      "info": [
+        "Choose at least one region to see matching configurations.",
+        "Choose a region to compare model costs."
+      ]
+    },
+    {
+      "action": "recover tiny region",
+      "metrics": [
+        "4",
+        "2"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "all regions",
+      "metrics": [
+        "2336",
+        "128"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "page two",
+      "metrics": [
+        "2336",
+        "128"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "pin from full shortlist",
+      "metrics": [
+        "2336",
+        "128"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "answer length enabled",
+      "metrics": [
+        "2336",
+        "128"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "invalid answer-length list",
+      "metrics": [
+        "2336",
+        "128"
+      ],
+      "errors": [
+        "Output-token scenarios: item 2 is blank; remove it or enter a value"
+      ],
+      "info": []
+    },
+    {
+      "action": "clear pins",
+      "metrics": [
+        "2336",
+        "128"
+      ],
+      "errors": [],
+      "info": []
+    },
+    {
+      "action": "restore opening selection",
+      "metrics": [
+        "176",
+        "120"
+      ],
+      "errors": [],
+      "info": []
+    }
+  ],
+  "seconds": 257.68742445798125,
+  "browser_status": "Not verified: CUA browser access host unavailable. Browser tabs, layout, live deployment and video remain release checks."
+}

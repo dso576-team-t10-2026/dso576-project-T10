@@ -1,0 +1,41 @@
+{
+  "checked_at_utc": "2026-12-04T06:13:27.718986+00:00",
+  "filter_sha256": "ea6767abe73255463e6029a320d4efd41385fc19be85e1cc1397573bd95b8421",
+  "checkout_untouched": true,
+  "clean_control_passed": true,
+  "restored_control_passed": true,
+  "mutations": [
+    {
+      "name": "monthly-cost",
+      "test": "tests/test_filter.py::test_money_budget_scenarios",
+      "before": "c['monthly_cost_usd'] = cost(it*volume, ot*volume,",
+      "after": "c['monthly_cost_usd'] = cost(it, ot,",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "name": "per-request-cost",
+      "test": "tests/test_filter.py::test_money_budget_scenarios",
+      "before": "c['per_request_cost_usd'] = cost(it,ot,",
+      "after": "c['per_request_cost_usd'] = cost(it*volume,ot*volume,",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "name": "cheapest-first",
+      "test": "tests/test_final_feedback.py::test_cheapest_first_with_distinct_prices",
+      "before": "priced.sort(key=lambda c:(c['monthly_cost_usd'],c['configuration_id']))",
+      "after": "priced.sort(key=lambda c:(c['monthly_cost_usd'],c['configuration_id']), reverse=True)",
+      "returncode": 1,
+      "killed": true
+    },
+    {
+      "name": "region-filter",
+      "test": "tests/test_final_feedback.py::test_region_filter_excludes_other_regions",
+      "before": "selected = rows[rows.region_normalized.isin(regions)]",
+      "after": "selected = rows",
+      "returncode": 1,
+      "killed": true
+    }
+  ]
+}

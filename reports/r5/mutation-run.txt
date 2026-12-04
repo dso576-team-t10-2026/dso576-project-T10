@@ -1,0 +1,4 @@
+monthly-cost: KILLED (assertion failed)
+per-request-cost: KILLED (assertion failed)
+cheapest-first: KILLED (assertion failed)
+region-filter: KILLED (assertion failed)

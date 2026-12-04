@@ -1,0 +1,35 @@
+$ python -m pytest -vv --tb=short tests/test_final_feedback.py::test_region_filter_excludes_other_regions
+============================= test session starts ==============================
+platform darwin -- Python 3.11.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/tianna/dso576/dso576-project-T10/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/var/folders/hf/1d4t01pn2ns9prdzbt46lr1r0000gn/T/t10-r5-mutations-einqxfrp
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 1 item
+
+tests/test_final_feedback.py::test_region_filter_excludes_other_regions FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_region_filter_excludes_other_regions ___________________
+tests/test_final_feedback.py:81: in test_region_filter_excludes_other_regions
+    assert [r['model'] for r in result.rows] == ['East']
+E   AssertionError: assert ['East', 'West'] == ['East']
+E     
+E     Left contains one more item: 'West'
+E     
+E     Full diff:
+E       [
+E           'East',
+E     +     'West',
+E       ]
+=========================== short test summary info ============================
+FAILED tests/test_final_feedback.py::test_region_filter_excludes_other_regions - AssertionError: assert ['East', 'West'] == ['East']
+  
+  Left contains one more item: 'West'
+  
+  Full diff:
+    [
+        'East',
+  +     'West',
+    ]
+============================== 1 failed in 0.57s ===============================

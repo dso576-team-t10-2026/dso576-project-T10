@@ -54,7 +54,9 @@ if response is None:
 loaded,result = response
 st.caption(f'Active workload: {integer(it,"Input tokens/request"):,} input + {integer(ot,"Output tokens/request"):,} output tokens/request × {integer(volume,"Requests/month"):,} requests/month. Budget: {budget or "unset"} USD.')
 if not result.total and budget_value(budget) is not None and result.minimum_monthly_cost_usd is not None:
-    minimum_budget = format(result.minimum_monthly_cost_usd,'f').rstrip('0').rstrip('.') or '0'
+    minimum_budget = format(result.minimum_monthly_cost_usd,'f')
+    if '.' in minimum_budget:
+        minimum_budget = minimum_budget.rstrip('0').rstrip('.')
     st.info(f'Your monthly budget of {budget} USD excludes all model configurations in the selected region(s). '
             f'The minimum estimated monthly cost is {minimum_budget} USD. Increase or clear the budget to see results.')
     def use_minimum_budget():

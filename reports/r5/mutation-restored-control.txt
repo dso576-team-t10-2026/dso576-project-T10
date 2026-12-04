@@ -1,0 +1,14 @@
+$ python -m pytest -vv --tb=short tests/test_filter.py::test_money_budget_scenarios tests/test_final_feedback.py::test_cheapest_first_with_distinct_prices tests/test_final_feedback.py::test_region_filter_excludes_other_regions
+============================= test session starts ==============================
+platform darwin -- Python 3.11.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/tianna/dso576/dso576-project-T10/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/var/folders/hf/1d4t01pn2ns9prdzbt46lr1r0000gn/T/t10-r5-mutations-einqxfrp
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 3 items
+
+tests/test_filter.py::test_money_budget_scenarios PASSED                 [ 33%]
+tests/test_final_feedback.py::test_cheapest_first_with_distinct_prices PASSED [ 66%]
+tests/test_final_feedback.py::test_region_filter_excludes_other_regions PASSED [100%]
+
+============================== 3 passed in 0.61s ===============================

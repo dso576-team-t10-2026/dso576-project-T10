@@ -1,0 +1,38 @@
+.F...F                                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_blank_scenario_identifies_item[500,,1000-2] _______________
+
+text = '500,,1000', item = 2
+
+    @pytest.mark.parametrize('text,item', [('500,', 2), ('500,,1000', 2), (', 500', 1), ('500, , 1000', 2)])
+    def test_blank_scenario_identifies_item(text, item):
+>       with pytest.raises(ValueError, match=f'item {item} is blank'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'item 2 is blank'
+E         Actual message: 'Sensitivity scenarios: separate values with a comma and a space; do not use thousands separators'
+
+tests/test_r5_hardening.py:10: AssertionError
+___________________ test_minimum_budget_with_integer_decimal ___________________
+
+    def test_minimum_budget_with_integer_decimal():
+        from decimal import Decimal
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from src.filter import Result
+        result = Result([], 0, [], [], {}, 1, budget=Decimal('50'), minimum_monthly_cost_usd=Decimal('100'))
+        with patch('src.setup.run_comparison', return_value=(SimpleNamespace(rows=[], quality_summary={}), result)):
+            app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30).run()
+            app.text_input[3].set_value('50').run()
+>           assert any('minimum estimated monthly cost is 100 USD' in v.value for v in app.info)
+E           assert False
+E            +  where False = any(<generator object test_minimum_budget_with_integer_decimal.<locals>.<genexpr> at 0x120c82260>)
+
+tests/test_r5_hardening.py:35: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-03 22:12:34.759 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ============================
+FAILED tests/test_r5_hardening.py::test_blank_scenario_identifies_item[500,,1000-2]
+FAILED tests/test_r5_hardening.py::test_minimum_budget_with_integer_decimal
+2 failed, 4 passed in 2.83s

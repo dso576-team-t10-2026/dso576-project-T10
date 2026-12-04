@@ -28,8 +28,6 @@ def integer(value, field):
     except InvalidOperation: raise ValueError(f'{field}: enter a nonnegative integer')
 
 def parse_scenarios(text, field='Sensitivity scenarios'):
-    if re.search(r',(?=\S)', text):
-        raise ValueError(f'{field}: separate values with a comma and a space; do not use thousands separators')
     parts = text.split(',')
     if len(parts) > 30:
         raise ValueError(f'{field}: use at most 30 values')
@@ -37,6 +35,10 @@ def parse_scenarios(text, field='Sensitivity scenarios'):
         value = part.strip()
         if not value:
             raise ValueError(f'{field}: item {i} is blank; remove it or enter a value')
+    if re.search(r',(?=\S)', text):
+        raise ValueError(f'{field}: separate values with a comma and a space; do not use thousands separators')
+    for i, part in enumerate(parts, 1):
+        value = part.strip()
         if not value.isascii() or not value.isdigit() or (len(value) > 1 and value.startswith('0')):
             raise ValueError(f'{field}: item {i} ({value}) is invalid; use whole numbers without thousands separators')
     return [integer(v.strip(), field) for v in parts]

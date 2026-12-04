@@ -1,0 +1,63 @@
+$ python -m pytest -vv --tb=short tests/test_final_feedback.py::test_cheapest_first_with_distinct_prices
+============================= test session starts ==============================
+platform darwin -- Python 3.11.7, pytest-9.1.1, pluggy-1.7.0 -- /Users/tianna/dso576/dso576-project-T10/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/var/folders/hf/1d4t01pn2ns9prdzbt46lr1r0000gn/T/t10-r5-mutations-einqxfrp
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 1 item
+
+tests/test_final_feedback.py::test_cheapest_first_with_distinct_prices FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_cheapest_first_with_distinct_prices ___________________
+tests/test_final_feedback.py:75: in test_cheapest_first_with_distinct_prices
+    assert [(r['model'], r['monthly_cost_usd']) for r in result.rows] == [('Cheap', Decimal('4')), ('Expensive', Decimal('8'))]
+E   AssertionError: assert [('Expensive', Decimal('8.000')), ('Cheap', Decimal('4.000'))] == [('Cheap', Decimal('4')), ('Expensive', Decimal('8'))]
+E     
+E     At index 0 diff: ('Expensive', Decimal('8.000')) != ('Cheap', Decimal('4'))
+E     
+E     Full diff:
+E       [
+E           (
+E     -         'Cheap',
+E     +         'Expensive',
+E     -         Decimal('4'),
+E     ?                  ^
+E     +         Decimal('8.000'),
+E     ?                  ^^^^^
+E           ),
+E           (
+E     -         'Expensive',
+E     +         'Cheap',
+E     -         Decimal('8'),
+E     ?                  ^
+E     +         Decimal('4.000'),
+E     ?                  ^^^^^
+E           ),
+E       ]
+=========================== short test summary info ============================
+FAILED tests/test_final_feedback.py::test_cheapest_first_with_distinct_prices - AssertionError: assert [('Expensive', Decimal('8.000')), ('Cheap', Decimal('4.000'))] == [('Cheap', Decimal('4')), ('Expensive', Decimal('8'))]
+  
+  At index 0 diff: ('Expensive', Decimal('8.000')) != ('Cheap', Decimal('4'))
+  
+  Full diff:
+    [
+        (
+  -         'Cheap',
+  +         'Expensive',
+  -         Decimal('4'),
+  ?                  ^
+  +         Decimal('8.000'),
+  ?                  ^^^^^
+        ),
+        (
+  -         'Expensive',
+  +         'Cheap',
+  -         Decimal('8'),
+  ?                  ^
+  +         Decimal('4.000'),
+  ?                  ^^^^^
+        ),
+    ]
+============================== 1 failed in 0.53s ===============================
