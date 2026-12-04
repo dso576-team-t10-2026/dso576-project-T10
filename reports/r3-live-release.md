@@ -1,0 +1,7 @@
+# R3 live release check
+
+On December 3, 2026 Pacific, pull request #2 was merged into team main. The public app was opened at https://dso576-t10-final.streamlit.app/. After the merge, the new snapshot revision appeared but the initial default results remained at 173 configurations and 117 labels. The user rebooted the Streamlit app; after reboot, the app showed snapshot `72c0721c147714aefdf70f7154802318051384eb59545a5fdddead5606558694` and the expected 176 configurations and 120 labels for the default us-east-1 workload. The observed $0.08 Voxtral and $0.12 Gemma opening prices agree with the independent check. The model-availability and omitted-price warnings were visible.
+
+A live selection of ap-southeast-6 displayed Claude Haiku 4.5 and Sonnet 4.5/4.6 entries, plus the newly recovered xai.grok-4.6 rows. The main branch's 102 local tests passed before release; `scripts/validate_numbers.py` and `scripts/verify_original_rows.py` passed. These observations do not establish that every R3.1 model/region example and R3.2 provider alias was individually checked on the live page.
+
+**Remaining submission evidence:** The case screenshots and case PDFs still document the earlier dataset and must be re-captured and rebuilt against this deployed snapshot. Update `validation.md`, `validation.pdf`, and the response letter after completing those live case checks. The original `reports/live-captures.json` identifies the older snapshot and must not be presented as current evidence. R4 and later feedback and the final video remain separate team work.
